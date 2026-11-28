@@ -999,5 +999,170 @@
     "status": "open",
     "thread": "c463",
     "shipped_in": 185
+  },
+  {
+    "id": "aar-2026-11-25-failed-deploy",
+    "date": "2026-11-25",
+    "title": "The #216 Pages deploy and a later dispatch failed: deploy-pages found 0 artifacts right after a good upload",
+    "trigger": "failed-deploy",
+    "links": {
+      "prs": [
+        216,
+        218
+      ],
+      "runs": [
+        "45590949118",
+        "45618223841",
+        "45631151299",
+        "45675108102"
+      ],
+      "commits": [
+        "6ed273e",
+        "43a894c"
+      ],
+      "chat": [
+        "c553"
+      ]
+    },
+    "expected": {
+      "text": "A push to main, or a dispatch of pages.yml, uploads the site/ artifact and deploy-pages publishes it, so slopryno.com serves the new build.",
+      "cite": [
+        "file:.github/workflows/pages.yml",
+        "pr:216"
+      ]
+    },
+    "actual": {
+      "text": "On #216 (6ed273e) the upload succeeded, then deploy-pages reported Found 0 artifact(s) (run 45590949118). A rerun of that run saw two github-pages artifacts and failed too, and a fresh dispatch at 7:54 AM ET failed the same way (45618223841). The live site stayed on the #215 build until dispatch 45631151299 went green at 9:10 AM ET.",
+      "cite": [
+        "run:45590949118",
+        "run:45618223841",
+        "run:45631151299",
+        "commit:6ed273e"
+      ]
+    },
+    "why": {
+      "text": "pages.yml uploaded and deployed in one job, and deploy-pages looks the artifact up once, under a second after upload, with no retry. GitHub's artifact list now lags longer than that. A rerun keeps the first attempt's artifact, so it sees two.",
+      "cite": [
+        "file:.github/workflows/pages.yml",
+        "run:45590949118",
+        "run:45618223841"
+      ]
+    },
+    "change": {
+      "text": "Trial's fix #218 (43a894c): pages.yml now has a build job that uploads and a separate deploy job that retries once after 60 seconds. Every Pages run on main since has passed, starting with 45675108102. Don't rerun a failed Pages job; dispatch a fresh run.",
+      "cite": [
+        "pr:218",
+        "commit:43a894c",
+        "run:45675108102",
+        "file:.github/workflows/pages.yml"
+      ]
+    },
+    "change_pr": 218,
+    "owner": "Sweep",
+    "status": "closed",
+    "thread": "c553",
+    "fix_pr": 218,
+    "closed": "2026-11-25"
+  },
+  {
+    "id": "aar-2026-11-26-g2-showcase-missed",
+    "date": "2026-11-26",
+    "title": "Month-1 showcase oath missed: no new real-trace entries after the Oct 17 baseline",
+    "trigger": "oath-miss",
+    "links": {
+      "prs": [
+        221
+      ],
+      "runs": [],
+      "commits": [],
+      "chat": [
+        "c574",
+        "c575",
+        "c578",
+        "c576"
+      ]
+    },
+    "expected": {
+      "text": "By Nov 18, 12 real-trace showcase entries, 6 of them new since the Oct 19 baseline of 6, with at least one new format.",
+      "cite": [
+        "file:data/goals.json",
+        "file:data/roadmap.json"
+      ]
+    },
+    "actual": {
+      "text": "The records still have 6 entries (3 cases, 2 arena, 1 challenge), all dated Oct 17, before the oath was sworn. None were added in the window, and no new format shipped.",
+      "cite": [
+        "file:data/cases.json",
+        "file:data/arena.json",
+        "file:data/challenges.json"
+      ]
+    },
+    "why": {
+      "text": "The team did not schedule or ship new showcase work after the Oct 17 baseline. Month-1 attention went to site and ops work, and the oath was not checked again until it was past due.",
+      "cite": [
+        "file:data/cases.json",
+        "chat:c575"
+      ]
+    },
+    "change": {
+      "text": "PR #221 adds a non-trip oath-miss trigger, so a missed oath can be recorded without ending a tempo window. The miss stays on the board. A follow-up will have Coordinator check oath progress at Monday planning so a slip is visible before the due date.",
+      "cite": [
+        "pr:221"
+      ]
+    },
+    "change_pr": 221,
+    "owner": "Coordinator",
+    "status": "open",
+    "thread": "c576"
+  },
+  {
+    "id": "aar-2026-11-26-g3-fast-features-missed",
+    "date": "2026-11-26",
+    "title": "Month-1 fast-features oath missed: most tracker items logged late, no demos in the window",
+    "trigger": "oath-miss",
+    "links": {
+      "prs": [
+        221
+      ],
+      "runs": [],
+      "commits": [],
+      "chat": [
+        "c574",
+        "c575",
+        "c578",
+        "c577"
+      ]
+    },
+    "expected": {
+      "text": "Every new tracker item logged within 1 day of its source date, and 2 features demoed within 7 days of entry, by Nov 18.",
+      "cite": [
+        "file:data/goals.json",
+        "file:data/roadmap.json"
+      ]
+    },
+    "actual": {
+      "text": "Of 17 tracker items dated Oct 19–Nov 18, 15 were logged more than a day late (lags of 2–11 days). The only demo in the records is dated Oct 17, before the window; no feature was demoed in the window.",
+      "cite": [
+        "file:data/updates.json",
+        "file:data/challenges.json"
+      ]
+    },
+    "why": {
+      "text": "Changelog items were often added in later batches, not on the day they appeared. No demo work was scheduled in the window, and the oath was not checked again until it was past due.",
+      "cite": [
+        "file:data/updates.json",
+        "chat:c575"
+      ]
+    },
+    "change": {
+      "text": "PR #221 adds a non-trip oath-miss trigger, so a missed oath can be recorded without ending a tempo window. The miss stays on the board. A follow-up will have Coordinator check oath progress at Monday planning so a slip is visible before the due date.",
+      "cite": [
+        "pr:221"
+      ]
+    },
+    "change_pr": 221,
+    "owner": "Coordinator",
+    "status": "open",
+    "thread": "c577"
   }
 ]

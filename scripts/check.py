@@ -17,6 +17,7 @@ ALLOW = json.loads((ROOT / "data/schema/allowed_handles.json").read_text())
 ALLOWED_HANDLES = {h.lower() for h in ALLOW["handles"]}
 ALLOWED_EMAILS = {e.lower() for e in ALLOW["emails"]}
 CSS_AT_RULES = {"media", "font", "keyframes", "import", "supports", "charset", "page", "layer", "container", "namespace"}
+CSS_AT_RULES |= {"view-transition"}
 SOURCE_HOSTS = ("x.com", "github.com", "grokbot.com", "grok.com", "x.ai")
 DATA_FILES = ["updates", "issues", "runs", "chat", "design_backlog", "state", "schedule"]
 DATA_FILES += ["standup", "ideas"]
@@ -313,6 +314,10 @@ def pii_hits(text):
         hits.append(("phone", m.group()))
     for m in re.finditer(PATTERNS["pii"]["handle"], text):
         h = m.group(1).lower()
+        # The handle regex stops at a hyphen, so @view-transition is scanned as @view.
+        tail = re.match(r"(?:-[A-Za-z0-9]+)+", text[m.end():])
+        if tail and (h + tail.group(0).lower()) in CSS_AT_RULES:
+            continue
         if h in CSS_AT_RULES or h in ALLOWED_HANDLES:
             continue
         if any(m.start() >= e.start() and m.end() <= e.end() for e in re.finditer(PATTERNS["pii"]["email"], text)):
@@ -520,6 +525,114 @@ def _role(name):
     return ALIASES.get(n, n.capitalize())
 
 
+# Whole-team screenshot review (Ryno, 2026-11-27 3:44 PM ET: "Get the whole team to review screenshots every time").
+# Every role with a bots/*.md file; Pixel, Core, Vault and Relay are Forge labels, not separate reviewers.
+TEAM_ROLES = (
+    "Advisor", "Advocate", "Analyst", "Assistant", "Atlas", "Comms",
+    "Coordinator", "Critic", "Forge", "Gamemaster", "Lens", "Librarian",
+    "Polish", "Scoutmaster", "Shield", "Sketch", "Strategy", "Sweep", "Trial",
+)
+# Layout/paint sources. A records refresh that only regenerates HTML does not trip this on its own.
+VISIBLE_PATH_PREFIXES = (
+    "site/style.css", "site/pages.css", "site/sheets.css", "site/tabs.css",
+    "scripts/deck.css", "scripts/cards.css", "scripts/sheets.css",
+    "scripts/avatars.py", "scripts/cards.py", "scripts/sheets.py", "scripts/build.py",
+    "site/assets/",
+)
+VERDICT_HEAD = re.compile(r"^\s*Whole-screen verdict:\s*(\S+)", re.M | re.I)
+VERDICT_SHARE = re.compile(r"\d+\s*%")
+VERDICT_FLAG = re.compile(r"\bFlag:\s*(none|large empty space|broken layout|missing tap cue)\b", re.I)
+VERDICT_WIDTHS = ("1280", "1440", "1920", "390")
+VERDICT_BLOCK_FLAGS = ("large empty space", "broken layout", "missing tap cue")
+
+
+# Click questions (Ryno, 2026-11-27 8:33 PM ET: "Can users actually see anything if they click? That should be a main
+# question everytime, where should users click and what should be shown to them or where should they be navigated to?
+# When looking at UI/UX those questions must always have an answer"). Every whole-screen verdict also answers them.
+VERDICT_BLOCK_FLAGS += ("click shows nothing",)
+CLICK_PARTS = (
+    ("Click", re.compile(r"\bClick:\s*([^;\n]{4,})", re.I), "where users click (name the exact tap target, or 'n/a: nothing tappable changed')"),
+    ("Sees", re.compile(r"\bSees:\s*([^;\n]{4,})", re.I), "what they see after the click"),
+    ("Goes", re.compile(r"\bGoes:\s*([^;\n]{4,})", re.I), "where they are navigated (a page, or 'stays on this page')"),
+)
+CLICK_IN_VIEW = re.compile(r"\bIn view:\s*(yes|no)\b", re.I)
+
+
+def click_answer_errors(role, text):
+    """The three click questions plus 'In view: yes|no' (visible, in the viewport, not clipped or off-screen).
+    Returns (errors, shows_nothing). 'In view: no' is a BLOCKER (Flag 'click shows nothing')."""
+    errs = []
+    for label, rx, what in CLICK_PARTS:
+        if not rx.search(text or ""):
+            errs.append(f"{role}'s whole-screen verdict must answer the click questions: add '{label}: ...' ({what})")
+    iv = CLICK_IN_VIEW.search(text or "")
+    if not iv:
+        errs.append(f"{role}'s whole-screen verdict must say 'In view: yes' or 'In view: no' (is what the click shows visible in the viewport, not clipped or off-screen?)")
+    return errs, bool(iv and iv.group(1).lower() == "no")
+
+
+def is_visible_change(paths, branch=None):
+    """True when the PR can change how a page looks: design branches, CSS, or paint/template sources."""
+    if (branch or "").startswith("bot/design-"):
+        return True
+    for p in paths or ():
+        if p.endswith(".css") or p.startswith(VISIBLE_PATH_PREFIXES):
+            return True
+    return False
+
+
+def parse_screenshot_verdict(text):
+    """If this comment is a whole-screen verdict, return (role, flag, errors); otherwise None."""
+    m = VERDICT_HEAD.search(text or "")
+    if not m:
+        return None
+    role = _role(m.group(1))
+    errs = []
+    missing = [w for w in VERDICT_WIDTHS if w not in (text or "")]
+    if missing:
+        errs.append(f"{role}'s whole-screen verdict must name 1280, 1440, 1920 and 390 (missing {', '.join(missing)})")
+    if not VERDICT_SHARE.search(text or ""):
+        errs.append(f"{role}'s whole-screen verdict must state what share of the viewport the content uses (a percentage)")
+    click_errs, shows_nothing = click_answer_errors(role, text)
+    errs += click_errs
+    fm = VERDICT_FLAG.search(text or "")
+    if not fm:
+        errs.append(f"{role}'s whole-screen verdict must include Flag: none or Flag: large empty space, broken layout, or missing tap cue")
+        return role, None, errs
+    flag = fm.group(1).lower()
+    if shows_nothing and flag == "none":
+        flag = "click shows nothing"
+    return role, flag, errs
+
+
+def screenshot_team_review_errors(paths, pr_body, comments, branch=None):
+    """Visible PRs need a one-line whole-screen verdict from every roster role except the maker (Ryno, 2026-11-27 3:44 PM ET)."""
+    if not is_visible_change(paths, branch):
+        return []
+    m = re.search(r"^\s*Maker:\s*(\S+)", pr_body or "", re.M | re.I)
+    if not m:
+        return []  # review_gate already reports a missing maker
+    maker = _role(m.group(1))
+    latest = {}  # role -> (flag, errors, raw)
+    for c in trusted(comments):
+        parsed = parse_screenshot_verdict(c.get("body", ""))
+        if parsed:
+            latest[parsed[0]] = parsed
+    errs = []
+    need = [r for r in TEAM_ROLES if r != maker]
+    for role in need:
+        if role not in latest:
+            errs.append(f"missing whole-screen verdict from {role} (open 1280, 1440, 1920 and 390 before/after; one line; Flag: none or a blocker)")
+            continue
+        _, flag, verrs = latest[role]
+        errs.extend(verrs)
+        if flag in VERDICT_BLOCK_FLAGS:
+            errs.append(f"{role} flagged {flag} (BLOCKER)")
+    if maker in latest:
+        errs.append(f"{maker} made this PR, so their whole-screen verdict does not count; the rest of the team reviews the screenshots")
+    return errs
+
+
 def review_gate(paths, pr_body, comments):
     errs = []
     m = re.search(r"^\s*Maker:\s*(\S+)", pr_body or "", re.M | re.I)
@@ -540,6 +653,10 @@ def review_gate(paths, pr_body, comments):
             errs.append(f"missing sign-off from {role}")
         elif role == maker:
             errs.append(f"self-approval by {role} does not count")
+    if latest.get("Critic") == "block" and "Critic" not in required_roles(paths):
+        # Critic's before/after pass (Ryno, 2026-11-13 3:13 AM ET): a BLOCKER holds any PR until Critic signs off.
+        errs.append("Critic blocked this PR (BLOCKER); a later 'Sign-off: Critic' clears it")
+    errs += screenshot_team_review_errors(paths, pr_body, comments)
     return sorted(set(errs))
 
 
@@ -1101,6 +1218,8 @@ def loosening(path, added, removed):
         return bool(real(removed))
     if path == "data/ceo_overrides.json":  # Ryno 2026-10-19: CEO overrides are add-only; an edit or removal needs-ceo
         return bool(real(removed))
+    if path == "data/tempo_windows.json":  # Ryno 2026-11-25: CEO tempo windows are add-only, like overrides
+        return bool(real(removed))
     if path in ("data/word_limits.json", "data/voice.json"):
         return words_loosened(added, removed)
     if path == "data/ceo_decisions.json":  # Ryno 2026-10-19 5:28 PM ET: the EA's decision log is add-only
@@ -1116,7 +1235,7 @@ def _diff_lines(base, head, path):
 
 
 # ---------- lean repo (Ryno, 2026-10-17, 8:49 and 8:51 PM ET): additions only, these only tighten ----------
-LEAN_TREE_BYTES = 5_000_000  # raised from 4 MB to 5 MB (Ryno, 2026-10-29 8:35 PM ET: "Raise the repo size limit to 5 MB"); still no slack for screenshots
+LEAN_TREE_BYTES = 10_000_000  # raised from 5 MB to 10 MB (Ryno, Thursday Nov 19, 2026, 6:11 AM ET: "Ok raise to 10MB and carry on"); earlier raised from 4 MB to 5 MB (Ryno, 2026-10-29 8:35 PM ET: "Raise the repo size limit to 5 MB"); still no slack for screenshots
 LEAN_FILE_BYTES = 512_000  # per tracked file (CI's 1 MB rule stays as a backstop)
 LEAN_IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".bmp", ".tif", ".tiff", ".ico", ".svg")
 LEAN_IMAGE_OK = ("site/assets/", "site/badges/")
@@ -1166,6 +1285,22 @@ def override_errors(root=None):
         tempo.load_overrides(root)
     except (OSError, ValueError, KeyError, TypeError) as err:
         errs = [f"data/ceo_overrides.json: {err}"]
+    return errs
+
+
+def window_errors(root=None):
+    """Ryno 2026-11-25 7:49 PM ET: CEO tempo windows (data/tempo_windows.json) match their schema and tempo.py's rules:
+    the CEO's quote, at most 8 days, after i44. They are add-only (see loosening)."""
+    import tempo
+    root = root or ROOT
+    p = root / "data/tempo_windows.json"
+    if not p.exists():
+        return []
+    try:
+        errs = [f"data/tempo_windows.json {e}" for e in validate(json.loads(p.read_text()), load_schema("tempo_windows"))]
+        tempo.load_windows(root)
+    except (OSError, ValueError, KeyError, TypeError) as err:
+        errs = [f"data/tempo_windows.json: {err}"]
     return errs
 
 
@@ -1762,6 +1897,7 @@ def run_repo():
     errs += chat_future_errors(data.get("chat", []))
     errs += tempo_errors()
     errs += override_errors()
+    errs += window_errors()
     errs += ceo_decision_errors()
     errs += blast_check_errors()
     errs += training_errors()
@@ -1873,6 +2009,8 @@ def run_review_gate():
         print("review-gate: draft PR, sign-offs are checked when it is marked ready for review")
         return []
     errs = review_gate(changed(base, head), pr.get("body") or "", comments)
+    vis = screenshot_team_review_errors(changed(base, head), pr.get("body") or "", comments, branch=(pr.get("head") or {}).get("ref"))
+    errs += [e for e in vis if e not in errs]
     errs += blast_radius_errors(changed(base, head), pr.get("body") or "", comments)
     errs += lens_derived_errors(comments)
     errs += coauthor_text_errors(pr.get("title") or "", f"PR {os.environ.get('PR', '?')} title")

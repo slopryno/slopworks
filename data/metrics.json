@@ -1,24 +1,24 @@
 {
-  "as_of": "2026-10-31T05:13-04:00",
-  "newest_day": "2026-10-31",
-  "days_of_history": 12,
-  "ci_window_start": "2026-10-17T13:28-04:00",
+  "as_of": "2026-11-27T09:24-05:00",
+  "newest_day": "2026-11-27",
+  "days_of_history": 24,
+  "ci_window_start": "2026-10-20T16:26-04:00",
   "totals": {
-    "prs": 179,
+    "prs": 219,
     "open_to_merge_min": 2,
-    "ci_catches": 19,
-    "main_failures": 0,
+    "ci_catches": 26,
+    "main_failures": 2,
     "reverts": 0,
-    "aars": 18,
+    "aars": 21,
     "escaped": 14,
     "blocks": 1,
-    "refusals": 25,
-    "blast_checked": 2,
-    "blast_matched": 2
+    "refusals": 45,
+    "blast_checked": 5,
+    "blast_matched": 5
   },
   "pace": {
     "mode": "slowed",
-    "clean_prs": 0,
+    "clean_prs": 9,
     "clean_needed": 10
   },
   "days": [
@@ -58,7 +58,7 @@
       "corrections": 4,
       "aars": 9,
       "ci_catches": 0,
-      "ci_recorded": true,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -71,8 +71,8 @@
       "escaped": 3,
       "corrections": 3,
       "aars": 3,
-      "ci_catches": 2,
-      "ci_recorded": true,
+      "ci_catches": 0,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -85,8 +85,8 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 1,
-      "ci_catches": 3,
-      "ci_recorded": true,
+      "ci_catches": 0,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -174,10 +174,24 @@
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
-      "refusals": 9
+      "refusals": 12
     },
     {
       "date": "2026-10-31",
+      "prs": 3,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 4,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 2
+    },
+    {
+      "date": "2026-11-01",
       "prs": 1,
       "open_to_merge_min": 2,
       "escaped": 0,
@@ -188,7 +202,161 @@
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
+      "refusals": 4
+    },
+    {
+      "date": "2026-11-03",
+      "prs": 3,
+      "open_to_merge_min": 6,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 1,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-13",
+      "prs": 3,
+      "open_to_merge_min": 52,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-14",
+      "prs": 4,
+      "open_to_merge_min": 243,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 3
+    },
+    {
+      "date": "2026-11-15",
+      "prs": 2,
+      "open_to_merge_min": 216,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-16",
+      "prs": 0,
+      "open_to_merge_min": null,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-17",
+      "prs": 2,
+      "open_to_merge_min": 404,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 1
+    },
+    {
+      "date": "2026-11-18",
+      "prs": 7,
+      "open_to_merge_min": 15,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 5,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 5
+    },
+    {
+      "date": "2026-11-19",
+      "prs": 3,
+      "open_to_merge_min": 7,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 1,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
       "refusals": 2
+    },
+    {
+      "date": "2026-11-25",
+      "prs": 5,
+      "open_to_merge_min": 245,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 1,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 2,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 2
+    },
+    {
+      "date": "2026-11-26",
+      "prs": 1,
+      "open_to_merge_min": 645,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 2,
+      "ci_catches": 1,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-27",
+      "prs": 7,
+      "open_to_merge_min": 1437,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
     }
   ],
   "sprints": [
@@ -269,26 +437,26 @@
     {
       "key": "prs",
       "label": "Merged PRs",
-      "prev": 16,
-      "new": 1,
-      "direction": "down",
+      "prev": 1,
+      "new": 7,
+      "direction": "up",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 13,
-      "new": 2,
-      "direction": "down",
+      "prev": 645,
+      "new": 1437,
+      "direction": "up",
       "verdict": null
     },
     {
       "key": "escaped",
       "label": "Incidents and data corrections per 10 PRs",
-      "prev": 0.6,
+      "prev": 0.0,
       "new": 0.0,
-      "direction": "down",
-      "verdict": "better"
+      "direction": "flat",
+      "verdict": null
     },
     {
       "key": "corrections",
@@ -301,7 +469,7 @@
     {
       "key": "aars",
       "label": "AARs per 10 PRs",
-      "prev": 0.6,
+      "prev": 20.0,
       "new": 0.0,
       "direction": "down",
       "verdict": "better"
@@ -309,7 +477,7 @@
     {
       "key": "ci_catches",
       "label": "CI catches before merge per 10 PRs",
-      "prev": 1.9,
+      "prev": 10.0,
       "new": 0.0,
       "direction": "down",
       "verdict": null
@@ -363,7 +531,7 @@
       "target": "Every new tracker item logged within 1 day, and 2 features demoed within 7 days of entry",
       "source": "data/updates.json, data/cases.json",
       "status": "in progress",
-      "now": "1 of 9 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
+      "now": "2 of 19 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
     }
   ]
 }

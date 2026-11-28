@@ -1141,5 +1141,447 @@
     "evidence": [
       "https://llmstxt.org/"
     ]
+  },
+  {
+    "id": "r-polish-2026-11-03-dated-headings",
+    "date": "2026-11-03",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-03",
+    "question": "Does our Timeline follow the changelog layout patterns that design write-ups recommend?",
+    "outcome": "finding",
+    "finding": "Mostly yes: one column, newest first, an ordered list, a time element with a machine date, a tag and a per-entry id. One gap: the day headings read 'Saturday, October 31' with no year, and the entries show only a clock time, so a saved or shared page is ambiguous later. Pitch: add the year to Timeline day headings (one template line in build.py).",
+    "facts": [
+      "Two changelog design guides (Wakelog, Screenrove) say every entry should show an absolute date with the year so it stays unambiguous later.",
+      "site/timeline/index.html uses ol.tl, li ids like tl-pr186, and time datetime attributes with full ISO dates.",
+      "Day headings are h2 like 'Saturday, October 31' (id d-2026-10-31); entries show only '05:13 ET'."
+    ],
+    "inferences": [
+      "The year matters most for archive pages and links shared after December, when October dates repeat ambiguity across years."
+    ],
+    "evidence": [
+      "https://wakelog.wakelog.workers.dev/guides/changelog-page-design",
+      "https://screenrove.com/blog/changelog-page-design-examples"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-11-03-text-wrap-pretty",
+    "date": "2026-11-03",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-03",
+    "question": "Is text-wrap: pretty safe to use for our body copy yet?",
+    "outcome": "finding",
+    "finding": "Yes as a progressive enhancement. Chrome/Edge 117+ and Safari 26+ (iOS included) support it, Firefox ignores it, so nothing breaks. We already balance headings; body paragraphs have no text-wrap. Pitch: one CSS line, p{text-wrap:pretty}, to cut one-word last lines on phones.",
+    "facts": [
+      "caniuse shows text-wrap: pretty at about 87.6% global usage (Firefox 159-162 unsupported); web-features lists it as limited availability, blocked from Baseline by Firefox since September 2025.",
+      "MDN: pretty favours layout over speed and is meant for body copy; balance is for short blocks like headings.",
+      "site/style.css line 37 sets text-wrap:balance on h1-h3; no other text-wrap rule."
+    ],
+    "inferences": [
+      "Our paragraphs are short, so WebKit's note that cost only shows on very long blocks suggests no measurable slowdown; not measured here."
+    ],
+    "evidence": [
+      "https://caniuse.com/wf-text-wrap-pretty",
+      "https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-pretty/",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap",
+      "https://webkit.org/blog/16547/better-typography-with-text-wrap-pretty/"
+    ]
+  },
+  {
+    "id": "r-advocate-2026-11-03-routine-runs",
+    "date": "2026-11-03",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2026-12-03",
+    "question": "What do Grok Bot users publicly struggle with around routines?",
+    "outcome": "finding",
+    "finding": "Three recurring forum threads: scheduled routines that start 10 to 37 minutes late or finish without a chat message, webhook URL and key missing for server-stored routines (staff say fixed in desktop 0.53.0), and a box that hung after an Oct 21 update. Idea: check these against our known issues and add any we can source, labeled reported.",
+    "facts": [
+      "forum.cursor.com thread 170358: staff said runs sat in a queue and began 10-37 minutes late; some runs finished without a chat message.",
+      "Threads 171324 and 171606: webhook URL/key not shown for server-stored routines; staff later said desktop 0.53.0 shows them.",
+      "Thread 175912: box commands hung after an automatic update early Oct 21; staff advised checking .profile/.bashrc for background-start lines."
+    ],
+    "inferences": [
+      "These are single-thread reports, so they qualify only as 'reported' unless the changelog confirms a fix."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/grok-bot-routines-dont-auto-run-on-schedule/170358",
+      "https://forum.cursor.com/t/grok-bot-cannot-use-routines-on-pro-cursor-plan/171606",
+      "https://forum.cursor.com/t/desktop-grok-bot-webhook-routine-shows-no-post-url-crsr-key-windows-0-47-0/171324",
+      "https://forum.cursor.com/t/grok-bot-computer-use-broken/175912"
+    ]
+  },
+  {
+    "id": "r-polish-2026-11-17-tabbar-safe-area",
+    "date": "2026-11-17",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-17",
+    "question": "Does our new five-tab bottom bar follow current guidance for web tab bars on phones?",
+    "outcome": "finding",
+    "finding": "Mostly yes: named nav of links, aria-current, visible labels, 52px targets, body padding. Two gaps: no viewport-fit=cover, so env(safe-area-inset-bottom) is 0 on notched iPhones and the bar can sit on the home indicator; no scroll-padding-bottom, so jump links or focus can land under the bar. Pitch: add both on phones; check landscape side insets first.",
+    "facts": [
+      "Guides say tab bars are links in a named nav with aria-current=page, never role=tablist, with 44px+ targets and env(safe-area-inset-bottom) padding.",
+      "Two guides say viewport-fit=cover is needed for the inset to be non-zero, and suggest scroll-padding-bottom equal to the bar height so focus is not obscured (WCAG 2.4.11).",
+      "Live slopryno.com on Nov 17: viewport meta is width=device-width, initial-scale=1 (no viewport-fit); site/tabs.css uses env(safe-area-inset-bottom) and has no scroll-padding."
+    ],
+    "inferences": [
+      "On phones without a notch nothing changes; the gap shows on notched iPhones only.",
+      "viewport-fit=cover can also expose side insets in landscape, so the header and cards need a quick look."
+    ],
+    "evidence": [
+      "https://useui.dev/elements/tab-bar",
+      "https://visor.design/docs/components/navigation/bottom-nav",
+      "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA26"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-11-17-content-visibility",
+    "date": "2026-11-17",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-17",
+    "question": "Should our long pages use content-visibility: auto now that it is Baseline?",
+    "outcome": "no-change",
+    "finding": "Not yet. content-visibility is Baseline newly available since Sept 15, 2025, but one measured test found the one-line snippet made a 200-item page slower; it only paid off on long lists with a measured contain-intrinsic-size. Our longest page today is Receipts at about 64 KB, so the win is unproven. No pitch; revisit only if a page grows long enough to measure a gain.",
+    "facts": [
+      "web.dev: content-visibility became Baseline newly available on Sept 15, 2025; MDN: skipped content under auto stays in the DOM and accessibility tree, findable and focusable.",
+      "RAXXO test (Chromium 145): at 200 cards, auto alone was slower than nothing; at 3,000 cards with a close height guess, layout fell from 81 ms to 9 ms.",
+      "Live sizes Nov 17: / 15 KB, /team/ 44 KB, /receipts/ 64 KB, /timeline/ 27 KB."
+    ],
+    "inferences": [
+      "Our pages are well under the size where the test showed gains."
+    ],
+    "evidence": [
+      "https://web.dev/blog/css-content-visibility-baseline",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility",
+      "https://raxxo.shop/blogs/lab/i-measured-content-visibility-auto-on-3-000-cards"
+    ]
+  },
+  {
+    "id": "r-advocate-2026-11-17-usage-meter",
+    "date": "2026-11-17",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2026-12-17",
+    "question": "What are readers publicly struggling with about Grok Bot this month?",
+    "outcome": "finding",
+    "finding": "Loudest November problem is usage: meters jumping to 100% around Nov 1, a weekly-limit reset for all users on Nov 9, and an efficiency update (about 7% more usage, up to 15% on routines). A forum thread reports bots not replying on Nov 13, stopped Nov 14. None is in our known issues. Pitch: Scout and Verify trace these to official sources first.",
+    "facts": [
+      "Tesla North (Nov 14) and Tao Media report the Nov 9 weekly-limit reset by the official account and the 7%/15% efficiency update.",
+      "A Cursor forum thread reports bots failing to reply on Nov 13; a reply in the thread says it stopped around Nov 14 morning.",
+      "data/issues.json on main (Nov 17) has 5 issues, none about usage meters or missed replies."
+    ],
+    "inferences": [
+      "These are second-hand reports; our sourcing rules need the official post before any confirmed label."
+    ],
+    "evidence": [
+      "https://teslanorth.com/2026/11/14/grok-bot-efficiency-more-usage/",
+      "https://www.tao.media/grok-bot-resets-weekly-limits-as-team-executes-usage-fixes/",
+      "https://forum.cursor.com/t/grok-bot-repeatedly-fails-to-wake-reply-on-nov-13-false-privacy-mode-block-on-feedback/178298"
+    ]
+  },
+  {
+    "id": "r-shield-2026-11-18-meta-csp",
+    "date": "2026-11-18",
+    "role": "Shield",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-18",
+    "question": "Can a script-free GitHub Pages site set a useful Content-Security-Policy, and is it worth it?",
+    "outcome": "finding",
+    "finding": "Yes, partly. Pages sends no CSP header, but a meta CSP works for script controls. Our built pages have no script tags, inline handlers or javascript: links, so script-src 'none' with object-src and base-uri 'none' would block injected script at no cost. frame-ancestors can't be set by meta, and 51 pages use style attributes, so leave style-src alone. Pitch for standup.",
+    "facts": [
+      "MDN: CSP can be delivered in a meta http-equiv element, but that option does not support all CSP features.",
+      "MDN: frame-ancestors is not supported in the meta element and does not fall back to default-src.",
+      "Built site Nov 18: 0 pages with script tags, inline on* handlers or javascript: links; 51 pages with style attributes. Live / response headers show no CSP or X-Frame-Options."
+    ],
+    "inferences": [
+      "A meta script-src 'none' is cheap hardening; clickjacking protection would need a host that sets headers."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors"
+    ]
+  },
+  {
+    "id": "r-trial-2026-11-18-tabbar-clearance",
+    "date": "2026-11-18",
+    "role": "Trial",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-18",
+    "question": "Can a test catch the fixed tab bar covering page content, without a real phone?",
+    "outcome": "finding",
+    "finding": "Partly. Safe-area insets are 0 on rectangular screens, so desktop and CI browsers never see the notch case; only a device or simulator does. What a static test can guard is our own math: body padding-bottom is 4.5rem and the bar is about 3.5rem (52px links plus padding and border). No test checks that the gap holds today. Pitch: a small test that fails if the bar outgrows the body padding.",
+    "facts": [
+      "MDN: safe-area-inset-* values are 0 when the viewport is a rectangle with nothing occupying it, otherwise a px value above 0.",
+      "WebKit: safe-area adoption was tested in the iPhone Simulator in Xcode.",
+      "site/tabs.css Nov 18: body padding-bottom calc(4.5rem + env(safe-area-inset-bottom,0px)); tab links min-height 52px; no test reads these values."
+    ],
+    "inferences": [
+      "A static CSS check is cheap and catches our own regressions; real notch checks need a device screenshot."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/env",
+      "https://webkit.org/blog/7929/designing-websites-for-iphone-x/"
+    ]
+  },
+  {
+    "id": "r-critic-2026-11-18-viewport-fit",
+    "date": "2026-11-18",
+    "role": "Critic",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-18",
+    "question": "Challenge: does the Polish tab-bar pitch (viewport-fit=cover) fix a real problem?",
+    "outcome": "no-change",
+    "finding": "Probably not as written. Without viewport-fit=cover, Safari already insets the page inside the safe area, so env() being 0 is expected, not a bug. Turning cover on is what lets content run under the corners and sensor, and then every edge needs inset padding, including landscape sides. Hold the cover change until a phone screenshot shows overlap; scroll-padding-bottom can be judged on its own.",
+    "facts": [
+      "WebKit: by default (viewport-fit auto) Safari insets content within the safe area and fills the inset with the page background.",
+      "WebKit: with viewport-fit=cover, content can be obscured by the sensor housing and the bottom nav becomes hard to use until safe-area padding is added.",
+      "No reader report or screenshot of the bar overlapping the home indicator is on file (Polish note r-polish-2026-11-17-tabbar-safe-area)."
+    ],
+    "inferences": [
+      "The failure mode is fixing an unobserved problem; the cheap test is one notched-phone screenshot before any change."
+    ],
+    "evidence": [
+      "https://webkit.org/blog/7929/designing-websites-for-iphone-x/"
+    ]
+  },
+  {
+    "id": "r-shield-2026-11-25-generic-secret-patterns",
+    "date": "2026-11-25",
+    "role": "Shield",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-25",
+    "question": "Is our public repo using every free secret-scanning guard GitHub offers?",
+    "outcome": "finding",
+    "finding": "Mostly. Secret scanning, push protection and Dependabot security updates are on. Generic patterns (private keys, connection strings, generic API keys) are off. GitHub turns that on per repo under Advanced Security. Whether it is offered free on a personal public repo is unknown until someone opens the settings page. It is a repo setting, so it is Ryno's to flip. Pitch for standup.",
+    "facts": [
+      "GitHub API Nov 25: secret scanning and push protection are on; generic patterns and validity checks are off; Dependabot security updates are on.",
+      "GitHub Docs: generic patterns are enabled under Settings > Advanced Security > Secret Protection > Generic patterns.",
+      "GitHub Docs: secret scanning scans the full Git history on all branches."
+    ],
+    "inferences": [
+      "Generic patterns would catch a pasted private key or connection string that provider patterns miss; cost is one settings click if available."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/non-provider-patterns/enabling-secret-scanning-for-non-provider-patterns",
+      "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+    ]
+  },
+  {
+    "id": "r-trial-2026-11-25-pages-split-job",
+    "date": "2026-11-25",
+    "role": "Trial",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-25",
+    "question": "Why couldn't today's failed Pages deploy be fixed by re-running it?",
+    "outcome": "finding",
+    "finding": "Our pages.yml uploads and deploys in one job. Today attempt 1 deployed 0 artifacts, and the re-run uploaded a second github-pages artifact, so deploy found 2 and failed. Both official actions recommend a build job that uploads and a separate deploy job with needs: build. Then a re-run of failed jobs would redo only the deploy and reuse the one artifact. Pitch for standup.",
+    "facts": [
+      "Pages run 45590949118 (Nov 25): attempt 1 'Found 0 artifact(s)'; attempt 2 'Multiple artifacts named github-pages'; single job named deploy.",
+      "actions/deploy-pages README: recommends a dedicated deploy job that needs the build job.",
+      "actions/upload-pages-artifact README: default artifact name github-pages, retention 1 day."
+    ],
+    "inferences": [
+      "A split workflow makes 're-run failed jobs' a working recovery; it does not prevent the first-attempt API lag."
+    ],
+    "evidence": [
+      "https://github.com/actions/deploy-pages",
+      "https://github.com/actions/upload-pages-artifact",
+      "https://github.com/slopryno/slopworks/actions/runs/45590949118"
+    ]
+  },
+  {
+    "id": "r-critic-2026-11-25-pages-split-premortem",
+    "date": "2026-11-25",
+    "role": "Critic",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-25",
+    "question": "Challenge: is splitting pages.yml worth changing the deploy path after one failure?",
+    "outcome": "no-change",
+    "finding": "Not yet. Pages has failed once in its last 200 runs (Oct 17 to Nov 25), and a fresh workflow_dispatch or the next merge already redeploys. The split only improves recovery, not the first failure, and it touches the one workflow that ships the live site. A premortem on the change finds more risk than the problem it fixes. Log it in the AAR and split only if Pages fails again.",
+    "facts": [
+      "gh run list pages.yml, last 200 runs since Oct 17: 199 success, 1 failure (45590949118, Nov 25).",
+      "Klein (HBR 2007): a premortem assumes the project has already failed and asks the team to list plausible reasons why.",
+      "Morning scan Nov 25 hand-off names gh workflow run pages.yml --ref main as the fix."
+    ],
+    "inferences": [
+      "Base rate is about 0.5% of runs; a runbook line is the cheaper first step."
+    ],
+    "evidence": [
+      "https://hbr.org/2007/09/performing-a-project-premortem",
+      "https://github.com/slopryno/slopworks/actions/workflows/pages.yml"
+    ]
+  },
+  {
+    "id": "r-scout-2026-11-26-changelog-feed-first",
+    "date": "2026-11-26",
+    "role": "Scout",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "reported",
+    "fresh_until": "2026-12-26",
+    "question": "Why did the Nov 25 morning scan miss Grok Bot 1.3.0, and which official channel should the scan read first?",
+    "outcome": "finding",
+    "finding": "The page and its RSS feed both list 1.3.0 dated Nov 24, yet the Nov 25 4:50 AM ET scan read the page and saw 1.2.3 as newest. Why is unknown: a cached fetch or a release posted after its date. Only fetch logs would confirm it. The feed puts the version in each title, and a named user agent gets a 200. Pitch for standup: read the feed first, keep the page as fallback, and log both.",
+    "facts": [
+      "Changelog page Nov 26: Latest v1.3.0, Nov 24, 2026; the entry before it is Nov 18 (1.2.3), so 1.3.0 is the only untracked release.",
+      "Feed /changelog/bot/rss.xml Nov 26 from the box: default curl 403; curl with a named user agent 200 application/rss+xml; top item title ends (1.3.0), pubDate 24 Nov 2026.",
+      "RUNLOG Nov 25 4:50 AM ET morning scan: page read via web fetch, newest still 1.2.3. updates.json leaves version empty on the 1.2.x entries."
+    ],
+    "inferences": [
+      "Reading two official channels and logging which one answered would catch a stale read the same morning instead of a day later."
+    ],
+    "evidence": [
+      "https://x.ai/changelog/bot",
+      "https://x.ai/changelog/bot/rss.xml"
+    ]
+  },
+  {
+    "id": "r-verify-2026-11-26-corrections-policy-page",
+    "date": "2026-11-26",
+    "role": "Verify",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-26",
+    "question": "Does our public site state its corrections policy the way fact-checkers' standards expect?",
+    "outcome": "finding",
+    "finding": "Not yet. The IFCN code asks for an easy-to-find corrections policy that says what it covers and how big mistakes are handled. Our rule (edit in place with a corrected note, never silently delete, verify reader mail first) lives in plans/tracker.md. The site footer Corrections link is only a mailto. Pitch for standup: a short Corrections section on /how/, with the footer link pointing to it.",
+    "facts": [
+      "IFCN Code of Principles: signatories publish an easily visible corrections policy that defines its scope and how major mistakes are handled, and correct openly.",
+      "Built site on bd7a9ea: the footer Corrections link on every page is mailto:slopryno+corrections@mail.grokbot.com; no page states the corrected-note rule.",
+      "plans/tracker.md: anything wrong or removed is edited in place with a corrected note; nothing is silently deleted."
+    ],
+    "inferences": [
+      "We aren't an IFCN applicant, but a visible policy lets readers check that a correction followed our own rule."
+    ],
+    "evidence": [
+      "https://ifcncodeofprinciples.poynter.org/the-commitments",
+      "https://slopryno.com/"
+    ]
+  },
+  {
+    "id": "r-comms-2026-11-26-sitemap-404-lastmod",
+    "date": "2026-11-26",
+    "role": "Comms",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-26",
+    "question": "Does our sitemap give search and answer engines honest signals?",
+    "outcome": "finding",
+    "finding": "Mostly. Google uses lastmod only when it is consistently accurate, and the protocol says it must be the page's real change date. Our build sets lastmod only where a record dates the page (67 of 151 URLs), which is honest. One slip: the sitemap lists /404.html, which loads with a 200, while Google says to list only pages you want in results. Pitch for standup: drop 404.html from the sitemap.",
+    "facts": [
+      "Google Search Central: lastmod is used only if consistently and verifiably accurate; list the URLs you want shown in search results.",
+      "sitemaps.org protocol: lastmod is the date the linked page was last modified, not when the sitemap was generated.",
+      "Live sitemap.xml Nov 26: 151 URLs, 67 with lastmod (newest 2026-11-19), includes https://slopryno.com/404.html, which returns 200 with no robots meta; llms.txt does not list it."
+    ],
+    "inferences": [
+      "Filtering 404.html in build.py's page list is a one-line change; the 404 page itself stays as it is."
+    ],
+    "evidence": [
+      "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "https://www.sitemaps.org/protocol.html",
+      "https://slopryno.com/sitemap.xml"
+    ]
+  },
+  {
+    "id": "r-atlas-2026-11-27-heartbeat-cron-coupling",
+    "date": "2026-11-27",
+    "role": "Atlas",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-27",
+    "question": "Why does the Missed-run heartbeat keep failing on days the daily runs did happen?",
+    "outcome": "finding",
+    "finding": "Two design causes. The heartbeat reads state.json on main, which only moves when a data PR merges, so a blocked data PR reads as a missed run (Nov 26). Its cron fires at :00, a high-load time: all 13 recent scheduled runs started 39 min to 11.6 h late. Pitch: move the cron off the hour and record runs apart from gated data.",
+    "facts": [
+      "GitHub Docs (scheduled workflows): runs can be delayed under high load, the start of every hour is high load, and a different minute lowers the chance of delay.",
+      "heartbeat.yml cron is 0 14 * * *. 13 scheduled runs Nov 14-26 started 14:39 UTC to 01:35 UTC next day; 9 failed. Run 45907719950 (Nov 26) saw no run recorded, though the morning scan and research ran.",
+      "Healthchecks.io: a cron monitor needs the cron, the time zone and a grace time, and alerts only after grace passes."
+    ],
+    "inferences": [
+      "A heartbeat that reads gated data measures 'data PR merged', not 'run happened'. That is the cause behind throughput-week item 13; the fix goes through the usual gates."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+      "https://healthchecks.io/docs/configuring_checks/"
+    ]
+  },
+  {
+    "id": "r-core-2026-11-27-feed-item-times",
+    "date": "2026-11-27",
+    "role": "Core",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-27",
+    "question": "Do our feeds give readers honest item times?",
+    "outcome": "finding",
+    "finding": "Not quite. RSS pubDate and JSON Feed date_published are the item's publish time, but build.py stamps every feed item at 12:00 UTC (7 AM ET). All 50 items in feed.xml and chat.xml show the same clock time, dropping the HH:MM ET each message already has. Pitch: use each message's own ET time; date-only records stay at noon.",
+    "facts": [
+      "RSS 2.0 spec (RSS Advisory Board): item pubDate indicates when the item was published; dates follow RFC 822.",
+      "JSON Feed 1.1: date_published is RFC 3339; feeds should be served as application/feed+json, with application/json as a fallback.",
+      "Live Nov 27: all 50 items in feed.xml and chat.xml have pubDate 12:00:00 +0000; feed.json is application/json. build.py sets hour=12 UTC and sorts by (date, id) as text; chat.json already has HH:MM ET."
+    ],
+    "inferences": [
+      "Sorting by the real time would also stop text sorting from ranking standup items above handoffs on a busy day, where the 50-item cap trims handoffs first. Pages sets the MIME type."
+    ],
+    "evidence": [
+      "https://www.rssboard.org/rss-specification",
+      "https://www.jsonfeed.org/version/1.1/",
+      "https://slopryno.com/chat.xml"
+    ]
+  },
+  {
+    "id": "r-gamemaster-2026-11-27-flat-pr-xp-share",
+    "date": "2026-11-27",
+    "role": "Gamemaster",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-27",
+    "question": "In a throughput week with no daily PR ceiling, where could a role farm XP without making the work better?",
+    "outcome": "finding",
+    "finding": "The merged-PR count. Half of all approved XP (5,150 of 10,240) is the flat 25 per merged PR, the reviewer quality grades planned for Week 2 never shipped (every entry is at 100%), and only one Block proven right was ever paid. Goodhart's law says a count that becomes a target stops measuring. Pitch: no rule change mid-week; Analyst reports PRs per role per day at the Dec 3 readout.",
+    "facts": [
+      "Goodhart's law (Wikipedia): 'When a measure becomes a target, it ceases to be a good measure', with the example of pay per car sold leading to cars sold at a loss.",
+      "data/xp_ledger.json on main f7a28cc (ledger through #215): 746 approved entries, 10,240 XP; pr_merged 206 entries, 5,150 XP (50.3%); signoff 414, 2,070 XP; block_upheld 1, 60 XP; quality_pct is 100 on every entry.",
+      "data/progression.json: pr_merged pays 25 with no daily cap; signoff is capped at 6 a day; the quality note says reviewers grade 50% to 150% from Week 2. The throughput plan's anti-gaming rule says don't split work to raise the count."
+    ],
+    "inferences": [
+      "The plan's rule guards the PR count but nothing checks it in XP. Measuring split risk with real data first fits 'explain the number'; any rule change goes through Team chat with Critic first."
+    ],
+    "evidence": [
+      "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+      "https://slopryno.com/team/forge/"
+    ]
   }
 ]
