@@ -193,12 +193,14 @@ def _run(exe, jobs, dark):
 
 
 def measure(widths, dark=False, only=None, font=None, workers=None):
-    """Rows for every page at every width, in job order. The jobs are split across up to 4 Chrome processes that run at
-    once (each has its own profile and harness), which cuts the CI test time without changing what is measured."""
+    """Rows for every page at every width, in job order. On a machine with 8+ cores the jobs are split across Chrome
+    processes that run at once (each has its own profile and harness); the split never changes what is measured.
+    One Chrome per 4 cores: each Chrome uses several processes itself, and 4 at once on a 4-core CI runner made the
+    suite slower (#241: 85 s to 100 s on CI), so a 4-core runner keeps the single Chrome it had before."""
     exe = chrome()
     if not exe: raise RuntimeError("no Chrome or Chromium found")
     jobs = [{"page": k, "width": w, "fold": FOLD.get(w, 800), "url": (SITE / k).as_uri(), "font": font} for w in widths for k in (only or pages())]
-    n = max(1, min(workers or min(4, os.cpu_count() or 1), len(jobs) // 20 or 1))
+    n = max(1, min(workers or min(4, (os.cpu_count() or 1) // 4), len(jobs) // 20 or 1))
     size = -(-len(jobs) // n)
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(n) as pool:
