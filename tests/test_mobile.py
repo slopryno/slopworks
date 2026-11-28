@@ -128,5 +128,17 @@ class At200PercentZoom(unittest.TestCase):
         self.assertEqual({r["page"]: r["past_right_edge"][:2] for r in self.rows if r["past_right_edge"]}, {})
 
 
+class ParallelAudit(unittest.TestCase):
+    """measure() splits the pages across several Chrome processes (2026-11-28, track 1: faster CI). The split must not
+    change a single measured number or the row order."""
+    def test_split_run_matches_one_chrome(self):
+        if not mobile_audit.chrome():
+            if os.environ.get("CI"):
+                raise AssertionError("CI needs headless Chrome")
+            self.skipTest("no Chrome on this box")
+        pages = mobile_audit.pages()[:40]
+        self.assertEqual(mobile_audit.measure([360], only=pages, workers=2), mobile_audit.measure([360], only=pages, workers=1))
+
+
 if __name__ == "__main__":
     unittest.main()
