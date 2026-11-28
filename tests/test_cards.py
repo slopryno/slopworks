@@ -142,6 +142,8 @@ class Cards(unittest.TestCase):
         # Desktop: several capped cards at once in a scrolling grid, not one 100cqw slide (Ryno, Nov 27 3:01 PM ET).
         self.assertIn("grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))", css)
         self.assertIn(".deck-browse[open] .deck-wrap{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}", css)
+        # Short viewports: the card height follows the deck area so Flip and Character sheet stay in view (F2, Ryno Nov 27 8:33 PM ET).
+        self.assertIn("height:max(24rem,min(40rem,calc(100dvh - 9rem)))", css)
 
     def test_team_does_not_load_page_only_css(self):
         """pages.css holds rules Team never matches. Team must not link it, or the 100 KB budget pays for Home/Receipts/chat styles."""
