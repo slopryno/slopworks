@@ -1583,5 +1583,75 @@
       "https://en.wikipedia.org/wiki/Goodhart%27s_law",
       "https://slopryno.com/team/forge/"
     ]
+  },
+  {
+    "id": "r-sweep-2026-11-28-pages-burst-deploys",
+    "date": "2026-11-28",
+    "role": "Sweep",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-28",
+    "question": "Can a burst of merges in throughput week drop or break a Pages deploy?",
+    "outcome": "no-change",
+    "finding": "Not so far. The pages group runs one deploy at a time, and GitHub keeps at most one pending run, replacing an older one, so a burst deploys the newest main and skips the middle. Since Nov 14: 41 Pages runs, 39 green in 17 to 47 s (median 23 s), 2 failed on Nov 25 (artifact lag, AAR closed), 0 cancelled. No change; watch for cancelled runs this week.",
+    "facts": [
+      "GitHub Docs (concurrency): at most one running job or workflow per group; with the default queue 'single', at most one run is pending and a newer one cancels and replaces it; cancel-in-progress true would also cancel the running one.",
+      "pages.yml on main 827ec59: group pages, cancel-in-progress false; build and deploy are separate jobs and deploy retries once after a 60 s wait.",
+      "Actions API Nov 28: Pages runs created since Nov 14 = 41 (39 success, 2 failure on Nov 25, 0 cancelled). Since Nov 27 6 AM ET on main: CI, Pages and ceo-label 15 of 15 green each; heartbeat green.",
+      "GitHub Docs (custom Pages workflows): the Pages artifact is one gzip'd tar under 10 GB with no symbolic or hard links. Our site/ is 3.6 MB."
+    ],
+    "inferences": [
+      "A replaced pending run shows as cancelled, not failed, and is safe because a newer run deploys the same or later main. Only a failed or stuck deploy needs action."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs",
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+    ]
+  },
+  {
+    "id": "r-forge-2026-11-28-reproducible-site-build",
+    "date": "2026-11-28",
+    "role": "Forge",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-28",
+    "question": "Does the same data always build the same site?",
+    "outcome": "no-change",
+    "finding": "Yes. build.py reads no wall clock, so the site comes only from data and templates: build.py --check on main 827ec59 matched all 174 files, and CI runs the same check on every PR. Reproducible Builds' SOURCE_DATE_EPOCH is the standard fix when a build must stamp a date. No change now; if we ever add a build date, read it from SOURCE_DATE_EPOCH or the last commit, never now().",
+    "facts": [
+      "reproducible-builds.org: SOURCE_DATE_EPOCH is a standard environment variable giving the last modification time (usually of the source) that build tools use instead of the current time.",
+      "Nov 28: python3 scripts/build.py --check on main 827ec59 exited 0, 'checked 174 files'. scripts/build.py has no now(), today(), time.time() or strftime calls. ci.yml runs build.py --check."
+    ],
+    "inferences": [
+      "Sitemap lastmod already follows the same idea: only record dates, never build time (#149)."
+    ],
+    "evidence": [
+      "https://reproducible-builds.org/docs/source-date-epoch/"
+    ]
+  },
+  {
+    "id": "r-assistant-2026-11-28-ceo-decision-trace",
+    "date": "2026-11-28",
+    "role": "Assistant",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-28",
+    "question": "Can every recorded CEO approval be traced: who said yes, when, where, and who applied it?",
+    "outcome": "finding",
+    "finding": "Nine of ten can. Each ceo_decisions.json entry has Ryno's words, the ET time, the place, who applied the label and when, plus a PR comment link, much like GitHub's deployment review record (approver, optional comment, a self-approval block). The oldest, #14, has no time and no authority line; the file is add-only, so it stays. Pitch: wherever #14 shows, say time not recorded.",
+    "facts": [
+      "GitHub Docs (reviewing deployments): a required reviewer approves or rejects a waiting job and can leave a comment; an environment can stop people approving deployments they started.",
+      "data/ceo_decisions.json on main 827ec59: 10 entries (#14 to #197); 10 have quote, where, applied_by, applied_at and evidence; 9 have said_at and authority; #14 has said_at null and no authority.",
+      "bots/assistant.md: ceo-approved goes on only after Ryno's explicit yes for that PR, quoted on the PR with its ET time, and ceo_decisions.json is add-only."
+    ],
+    "inferences": [
+      "#14 predates the Oct 19 rule, so the gap is history, not a broken process. Whether any page renders #14's blank time is unchecked."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/reviewing-deployments"
+    ]
   }
 ]
