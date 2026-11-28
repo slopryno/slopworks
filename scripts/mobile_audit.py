@@ -177,10 +177,8 @@ def chrome():
     return None
 
 
-def measure(widths, dark=False, only=None, font=None):
-    exe = chrome()
-    if not exe: raise RuntimeError("no Chrome or Chromium found")
-    jobs = [{"page": k, "width": w, "fold": FOLD.get(w, 800), "url": (SITE / k).as_uri(), "font": font} for w in widths for k in (only or pages())]
+def _run(exe, jobs, dark):
+    """One headless Chrome over a slice of the jobs; returns that slice's rows in job order."""
     with tempfile.TemporaryDirectory() as tmp:
         h = Path(tmp) / "harness.html"
         h.write_text(HARNESS % (json.dumps(jobs), MIN_TAP))
@@ -192,6 +190,20 @@ def measure(widths, dark=False, only=None, font=None):
     if not m or m.group(1).strip() == "running": raise RuntimeError("the harness didn't finish")
     import html as h2
     return json.loads(h2.unescape(m.group(1)))
+
+
+def measure(widths, dark=False, only=None, font=None, workers=None):
+    """Rows for every page at every width, in job order. The jobs are split across up to 4 Chrome processes that run at
+    once (each has its own profile and harness), which cuts the CI test time without changing what is measured."""
+    exe = chrome()
+    if not exe: raise RuntimeError("no Chrome or Chromium found")
+    jobs = [{"page": k, "width": w, "fold": FOLD.get(w, 800), "url": (SITE / k).as_uri(), "font": font} for w in widths for k in (only or pages())]
+    n = max(1, min(workers or min(4, os.cpu_count() or 1), len(jobs) // 20 or 1))
+    size = -(-len(jobs) // n)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(n) as pool:
+        parts = list(pool.map(lambda i: _run(exe, jobs[i:i + size], dark), range(0, len(jobs), size)))
+    return [r for part in parts for r in part]
 
 
 def summary(rows):
