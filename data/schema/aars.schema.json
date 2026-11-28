@@ -16,7 +16,8 @@
       "change_pr",
       "owner",
       "status",
-      "thread"
+      "thread",
+      "regression"
     ],
     "properties": {
       "id": {
@@ -236,6 +237,24 @@
         "type": "integer",
         "minimum": 1,
         "description": "The PR that shipped this AAR past a used-up PR limit under the same-day exception (Ryno 2026-10-20 11:02 AM ET). CI checks it was a same-day-AAR-only PR."
+      },
+      "regression": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The tests that would have caught this failure, or why none can (Ryno 2026-11-28: every AAR ships with a test). tests/test_aar_regressions.py checks each named test exists.",
+        "properties": {
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^tests/test_[a-z0-9_]+\\.py::[A-Za-z_][A-Za-z0-9_]*\\.test_[a-z0-9_]+$"
+            }
+          },
+          "exempt": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
       }
     }
   }

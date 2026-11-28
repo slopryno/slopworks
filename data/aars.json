@@ -48,7 +48,12 @@
     "status": "closed",
     "fix_pr": 5,
     "closed": "2026-10-15",
-    "thread": "c91"
+    "thread": "c91",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ReviewGateProperties.test_outside_comments_never_change_the_gate"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-16-research-render",
@@ -95,7 +100,12 @@
     "status": "closed",
     "fix_pr": 22,
     "closed": "2026-10-16",
-    "thread": "c92"
+    "thread": "c92",
+    "regression": {
+      "tests": [
+        "tests/test_decisions.py::ResearchRender.test_build_renders_standard_reports"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-dark-contrast",
@@ -147,7 +157,13 @@
     "status": "closed",
     "fix_pr": 31,
     "closed": "2026-10-17",
-    "thread": "c93"
+    "thread": "c93",
+    "regression": {
+      "tests": [
+        "tests/test_contrast.py::Contrast.test_theme_text_pairs_meet_aa",
+        "tests/test_contrast.py::Contrast.test_catches_bad_color"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-data-branch-paths",
@@ -200,7 +216,13 @@
     "status": "closed",
     "fix_pr": 49,
     "closed": "2026-10-17",
-    "thread": "c94"
+    "thread": "c94",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::BranchProperties.test_data_branch_kind_matches_the_ci_path_rule",
+        "tests/test_bot.py::BranchKind.test_prototype_agrees_with_ci_path_rule"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-missing-signoffs",
@@ -257,7 +279,13 @@
     "status": "closed",
     "fix_pr": 46,
     "closed": "2026-10-17",
-    "thread": "c95"
+    "thread": "c95",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ReviewGateProperties.test_exactly_the_required_roles_pass_and_any_missing_one_fails",
+        "tests/test_bot.py::Signoffs.test_refuses_missing_role_like_38_and_42"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-chat-times",
@@ -315,7 +343,13 @@
     "status": "closed",
     "fix_pr": 49,
     "closed": "2026-10-17",
-    "thread": "c96"
+    "thread": "c96",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ChatTimeProperties.test_a_chat_time_is_flagged_exactly_when_it_is_past_now_plus_grace",
+        "tests/test_aars.py::Aars.test_chat_times_not_in_future"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-chat-budget",
@@ -365,7 +399,12 @@
     "status": "closed",
     "fix_pr": 48,
     "closed": "2026-10-17",
-    "thread": "c97"
+    "thread": "c97",
+    "regression": {
+      "tests": [
+        "tests/test_chat_archive.py::ChatArchive.test_main_page_keeps_headroom"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-signoff-count",
@@ -417,7 +456,13 @@
     "status": "closed",
     "fix_pr": 55,
     "closed": "2026-10-17",
-    "thread": "c118"
+    "thread": "c118",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::CountProperties.test_a_derived_count_matches_the_file_or_is_named",
+        "tests/test_feeds_comms.py::CommsPages.test_sitemap_covers_every_page"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-wins-utc-dates",
@@ -469,7 +514,13 @@
     "status": "closed",
     "fix_pr": 61,
     "closed": "2026-10-17",
-    "thread": "c143"
+    "thread": "c143",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::DateProperties.test_every_win_date_is_the_et_date_of_its_merge",
+        "tests/test_aar_regressions.py::DateProperties.test_utc_to_et_conversion_keeps_the_et_day_around_midnight_and_dst"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-timeline-sprint-groups",
@@ -521,7 +572,12 @@
     "status": "closed",
     "fix_pr": 69,
     "closed": "2026-10-17",
-    "thread": "c192"
+    "thread": "c192",
+    "regression": {
+      "tests": [
+        "tests/test_timeline.py::SprintGroups.test_each_pr_in_one_group_and_decisions_only_take_named_prs"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-17-work-titles-midword",
@@ -582,7 +638,13 @@
     "status": "closed",
     "fix_pr": 77,
     "closed": "2026-10-17",
-    "thread": "c240"
+    "thread": "c240",
+    "regression": {
+      "tests": [
+        "tests/test_mobile.py::Visual.test_no_word_broken_mid_word",
+        "tests/test_mobile.py::VisualDetectorsFire.test_detectors_fire_on_a_bad_page"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-18-stale-ideas",
@@ -646,7 +708,13 @@
     "status": "closed",
     "fix_pr": 94,
     "closed": "2026-10-18",
-    "thread": "c314"
+    "thread": "c314",
+    "regression": {
+      "tests": [
+        "tests/test_home.py::IdeasStayTrue.test_named_yes_ideas_have_an_open_objective",
+        "tests/test_home.py::IdeasStayTrue.test_the_check_fires"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-18-tempo-split",
@@ -703,7 +771,12 @@
     "status": "closed",
     "fix_pr": 96,
     "closed": "2026-10-18",
-    "thread": "c315"
+    "thread": "c315",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::CountProperties.test_a_derived_count_matches_the_file_or_is_named"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-18-signoff-doubles",
@@ -759,7 +832,13 @@
     "status": "closed",
     "fix_pr": 99,
     "closed": "2026-10-18",
-    "thread": "c341"
+    "thread": "c341",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ResumeProperties.test_resume_never_posts_a_comment_twice",
+        "tests/test_aar_regressions.py::CountProperties.test_a_derived_count_matches_the_file_or_is_named"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-19-word-limits-new-file",
@@ -808,7 +887,13 @@
     "status": "closed",
     "thread": "c384",
     "fix_pr": 108,
-    "closed": "2026-10-19"
+    "closed": "2026-10-19",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::WordLimitProperties.test_creating_the_file_never_reads_as_loosening",
+        "tests/test_words.py::Loosening.test_creating_the_file_is_not_loosening"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-20-run-interrupted",
@@ -876,7 +961,13 @@
     "owner": "Sweep",
     "status": "open",
     "thread": "c406",
-    "shipped_in": 127
+    "shipped_in": 127,
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ResumeProperties.test_resume_never_posts_a_comment_twice",
+        "tests/test_run_lock.py::RunLock.test_lock_left_by_a_dead_run_is_replaced"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-21-morning-run-interrupted",
@@ -941,7 +1032,12 @@
     "change_pr": 126,
     "owner": "Sweep",
     "status": "open",
-    "thread": "c420"
+    "thread": "c420",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::ResumeProperties.test_resume_never_posts_a_comment_twice"
+      ]
+    }
   },
   {
     "id": "aar-2026-10-30-missed-run",
@@ -998,7 +1094,12 @@
     "owner": "Sweep",
     "status": "open",
     "thread": "c463",
-    "shipped_in": 185
+    "shipped_in": 185,
+    "regression": {
+      "tests": [
+        "tests/test_heartbeat.py::Heartbeat.test_after_the_grace_window_yesterday_is_a_miss"
+      ]
+    }
   },
   {
     "id": "aar-2026-11-25-failed-deploy",
@@ -1062,7 +1163,12 @@
     "status": "closed",
     "thread": "c553",
     "fix_pr": 218,
-    "closed": "2026-11-25"
+    "closed": "2026-11-25",
+    "regression": {
+      "tests": [
+        "tests/test_aar_regressions.py::DeployProperties.test_pages_uploads_and_deploys_in_separate_jobs_with_one_retry"
+      ]
+    }
   },
   {
     "id": "aar-2026-11-26-g2-showcase-missed",
@@ -1113,7 +1219,10 @@
     "change_pr": 221,
     "owner": "Coordinator",
     "status": "open",
-    "thread": "c576"
+    "thread": "c576",
+    "regression": {
+      "exempt": "A planning miss, not a code fault: no new showcase or demo work was scheduled before the due date. tests/test_roadmap.py already fails on an oath left open past due; an earlier warning is a Monday-planning check, not a test."
+    }
   },
   {
     "id": "aar-2026-11-26-g3-fast-features-missed",
@@ -1163,6 +1272,9 @@
     "change_pr": 221,
     "owner": "Coordinator",
     "status": "open",
-    "thread": "c577"
+    "thread": "c577",
+    "regression": {
+      "exempt": "A planning miss, not a code fault: no new showcase or demo work was scheduled before the due date. tests/test_roadmap.py already fails on an oath left open past due; an earlier warning is a Monday-planning check, not a test."
+    }
   }
 ]
