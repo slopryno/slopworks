@@ -102,6 +102,14 @@ class Cards(unittest.TestCase):
         self.assertIn("min-width:44px", body)
         self.assertIn("min-height:44px", body)
 
+    def test_back_face_says_flip_back_and_the_whole_card_flips_back(self):
+        # F4 (flip-side audit): the back had no cue and only the top band flipped it. The pill reads "Flip back",
+        # a summary overlay makes the whole back face a flip target, and the back links stay above it.
+        css = (Path(__file__).resolve().parent.parent / "scripts/deck.css").read_text()
+        self.assertIn(r'.flip[open]>summary::after{content:"\21BA  Flip back"}', css)
+        self.assertRegex(css, r"\.flip\[open\]>summary::before\{content:\"\";position:absolute;inset:0;z-index:1")
+        self.assertIn(".flip[open] .rear a{position:relative;z-index:2}", css)
+
     def test_holiday_scenes_stay_off_the_team_css(self):
         # Team deck uses season avatar SVGs; .g-* holiday scenes stay on character sheets (budget).
         stems = stems_of(self.spec)
