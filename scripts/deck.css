@@ -4,7 +4,7 @@
 .deck-browse[open] .set-detail{display:none}
 .deck-browse[open] .scrub{position:fixed;left:.4rem;right:.4rem;top:3.2rem;z-index:32;margin:0;max-height:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg)}
 .deck-browse[open] .deck-wrap{position:fixed;left:0;right:0;bottom:0;top:6.5rem;z-index:31;margin:0;padding:0 .5rem .5rem;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;background:var(--bg)}
-.deck{list-style:none;margin:0;padding:.1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr));gap:.6rem;align-items:stretch}
+.deck{list-style:none;margin:0;padding:.1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr));gap:.6rem;align-items:start}
 .scrub{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem 0 .4rem;max-width:100%}
 .slot{display:flex;min-width:0}
 .flip{position:relative;margin:0;flex:1;min-width:0;border:1px solid var(--line);border-top:4px solid var(--a);border-radius:14px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;padding-bottom:2.9rem}
@@ -31,13 +31,17 @@
 .flip>summary>.sh{position:absolute;left:.7rem;bottom:.35rem;z-index:3;display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:700;color:var(--link);text-decoration:underline}
 .flip>summary::after{content:"Flip";position:absolute;right:.5rem;bottom:.35rem;z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 .75rem;font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--bg);pointer-events:none}
 .flip:not([open]) .face.rear{display:none}
-.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vh{position:absolute;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .flip[open] .front .mv{display:none!important}
 .flip[open]>.face.rear{display:flex;flex-direction:column;flex:1;padding:0;border-top:1px solid var(--line)}
 .rear .dt{display:block;margin:0;padding:.1rem .75rem;list-style:none}
 .rear .dt li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-top:1px solid var(--line);font-size:.9rem}
 .rear .dt li:first-child{border-top:0}
 .rear .dt em{font-style:normal;font-weight:700;color:var(--muted)}
+.rear .dt .rw{justify-content:flex-start;font-size:.85rem}
+.rw b{flex:0 0 3.6rem;font-weight:600;color:var(--muted)}
+.rw span{flex:1;min-width:0;line-height:1.3}
+.rw em{margin-left:auto;white-space:nowrap}
 .rear .dt .lvf{color:var(--muted);font-size:.85rem}
 .rear .fl{flex:none;margin:auto 0 0;padding:.5rem .75rem;border-top:1px solid var(--line);font-style:italic;font-size:.9rem;color:var(--muted);line-height:1.35}
 .rear a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--link)}
