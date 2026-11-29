@@ -1598,8 +1598,7 @@
     "facts": [
       "GitHub Docs (concurrency): at most one running job or workflow per group; with the default queue 'single', at most one run is pending and a newer one cancels and replaces it; cancel-in-progress true would also cancel the running one.",
       "pages.yml on main 827ec59: group pages, cancel-in-progress false; build and deploy are separate jobs and deploy retries once after a 60 s wait.",
-      "Actions API Nov 28: Pages runs created since Nov 14 = 41 (39 success, 2 failure on Nov 25, 0 cancelled). Since Nov 27 6 AM ET on main: CI, Pages and ceo-label 15 of 15 green each; heartbeat green.",
-      "GitHub Docs (custom Pages workflows): the Pages artifact is one gzip'd tar under 10 GB with no symbolic or hard links. Our site/ is 3.6 MB."
+      "Actions API Nov 28: Pages runs created since Nov 14 = 41 (39 success, 2 failure on Nov 25, 0 cancelled). Since Nov 27 6 AM ET on main: CI, Pages and ceo-label 15 of 15 green each; heartbeat green."
     ],
     "inferences": [
       "A replaced pending run shows as cancelled, not failed, and is safe because a newer run deploys the same or later main. Only a failed or stuck deploy needs action."
