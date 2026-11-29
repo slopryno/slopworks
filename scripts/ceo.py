@@ -78,6 +78,11 @@ def moves(cm, f):
 CROWN = '<svg class="jb" viewBox="-10 -10 20 20"><circle r="10" fill="#146fac"/><path d="M-5 5l-.7-6.5 3 3.3 2.7-6.8 2.7 6.8 3-3.3-.7 6.5Z" fill="#f2c14e"/></svg>'
 
 
+def rear_calls(root=None):
+    """His two newest decided calls on the card rear (the team's short titles and where each stands, never his words)."""
+    return "".join(f'<li class="rw"><b>Call</b><span>{e(t)}</span><em>{e(STATE[st])}</em></li>' for _, t, st in calls(root)[:2])
+
+
 def card(cm, spec, season, total, avatar_src, root=None):
     """His deck slot: details/summary flip. avatar_src is the same file in every season (HOLIDAY)."""
     types = [x["name"] for x in spec["types"]]
@@ -98,7 +103,7 @@ def card(cm, spec, season, total, avatar_src, root=None):
         f'</summary>'
         f'<div class="face rear">'
         f'<ul class=dt><li><b>Moves</b><em>{n_mv}</em></li>'
-        f'<li><b>X</b><em>{X_LINK}</em></li></ul>'
+        f'<li><b>X</b><em>{X_LINK}</em></li>{rear_calls(root)}</ul>'
         f'<p class="fl">{e(FLAVOUR)}</p>'
         f'</div></details></li>')
 

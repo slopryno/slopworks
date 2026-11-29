@@ -164,7 +164,18 @@ def _verified_li(last):
     return f'<li class="lvf">Last verified · <a href="{e(pr)}">#{e(num)}</a></li>'
 
 
-def card(n, i, total, stem, spec, season, xp, level, lv, nxt, kinds, avatar_src, badges=None, jb="", last=None, group=""):
+def rear_extra(xp, nxt, earlier=()):
+    """Real rows for the card rear, so it isn't a near-empty copy of the front: XP to the next level (from the ledger total) and the
+    role's two verified PRs before the latest, with their titles. Never simulated; a role with no earlier PR just shows the first row."""
+    out = f'<li class="nx"><b>Next level</b><em>{e(nxt["name"])} in {nxt["xp"] - xp} XP</em></li>' if nxt else '<li class="nx"><b>Next level</b><em>Top level</em></li>'
+    for w in earlier:
+        num = w["pr"].rstrip("/").rsplit("/", 1)[-1]
+        title = w["title"].split(": ", 1)[-1]
+        out += f'<li class="rw"><b>Earlier</b><a href="{e(w["pr"])}">#{e(num)}</a><span>{e(title)}</span></li>'
+    return out
+
+
+def card(n, i, total, stem, spec, season, xp, level, lv, nxt, kinds, avatar_src, badges=None, jb="", last=None, group="", earlier=()):
     """One deck slot: details/summary flip (mobile UX playbook 2026-10-31). No script. badges unused until badge engine ships."""
     r = spec["roles"][n]
     tl = [x["name"] for x in spec["types"]]
@@ -196,7 +207,7 @@ def card(n, i, total, stem, spec, season, xp, level, lv, nxt, kinds, avatar_src,
         f'</summary>'
         f'<div class="face rear">'
         f'<ul class=dt><li><b>XP</b><em>{xp}</em></li><li><b>Moves</b><em>{len(r["moves"])}</em></li>'
-        f'{_verified_li(last)}</ul>'
+        f'{_verified_li(last)}{rear_extra(xp, nxt, earlier)}</ul>'
         f'<p class="fl">{e(fl)}</p>'
         f'</div></details></li>')
 

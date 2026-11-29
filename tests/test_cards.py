@@ -95,7 +95,7 @@ class Cards(unittest.TestCase):
         # pointer-events:none; once a card is flipped the summary shrinks to the top band, so the pill needs
         # its own live, 44px target or tapping "Flip" on the back does nothing.
         css = (Path(__file__).resolve().parent.parent / "scripts/deck.css").read_text()
-        rules = [r for r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if ".flip[open]>summary::after" in r[0]]
+        rules = [r for r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if r[0].strip() in (".flip>summary::after", ".flip[open]>summary::after")]
         self.assertTrue(rules, "no .flip[open]>summary::after rule")
         body = ";".join(r[1] for r in rules)
         self.assertIn("pointer-events:auto", body)
@@ -141,17 +141,20 @@ class Cards(unittest.TestCase):
 
     def test_deck_css_ships_with_team_page(self):
         css = (ROOT / "scripts/deck.css").read_text()
-        self.assertIn("scroll-snap-type:x mandatory", css)
         self.assertNotIn(".list-toggle", css)
         self.assertIn("prefers-reduced-motion", css)
-        # Desktop: cap the open-deck card so it does not stretch to 100cqw (Ryno, Nov 27 3:01 PM ET).
-        self.assertIn("@media(min-width:48rem)", css)
-        self.assertIn(".deck-browse[open] .flip{max-width:31rem;width:100%}", css)
-        # Desktop: several capped cards at once in a scrolling grid, not one 100cqw slide (Ryno, Nov 27 3:01 PM ET).
-        self.assertIn("grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))", css)
-        self.assertIn(".deck-browse[open] .deck-wrap{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}", css)
-        # Short viewports: the card height follows the deck area so Flip and Character sheet stay in view (F2, Ryno Nov 27 8:33 PM ET).
-        self.assertIn("height:max(24rem,min(40rem,calc(100dvh - 9rem)))", css)
+        # The open deck is a vertical grid at every width (one column at 390): cards size to their content, so no card
+        # is stretched to a fixed height with empty rows (Ryno, Nov 28 8:26 PM ET: "So much white space still on the cards").
+        self.assertIn("grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr))", css)
+        self.assertIn("overflow-x:hidden;overflow-y:auto;background:var(--bg)}", css)
+        for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if sel.strip() in (".slot", ".flip", ".deck", ".deck-browse[open] .deck-wrap"):
+                self.assertNotRegex(body, r"(^|;)(min-|max-)?height:", f"{sel}: no fixed card or slot height")
+        self.assertNotIn("grid-auto-rows:1fr", css)
+        self.assertNotIn("scroll-snap", css)
+        # every card keeps its own tap row: Character sheet link and Flip pill, both 44px tall
+        self.assertRegex(css, r"\.flip>summary>\.sh\{[^}]*min-height:44px")
+        self.assertRegex(css, r"\.flip>summary::after\{[^}]*min-width:44px;min-height:44px")
 
     def test_team_does_not_load_page_only_css(self):
         """pages.css holds rules Team never matches. Team must not link it, or the 100 KB budget pays for Home/Receipts/chat styles."""

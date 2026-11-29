@@ -870,7 +870,10 @@ def build():
     files["team/xp/index.html"] = page("team/xp/", "How XP works", f"XP from {len([y for y in ledger_all if y['status'] == 'approved'])} verified pieces of work. Every point links its evidence.", xbody, "data/progression.json")
     # Team trading cards (Ryno, Oct 20 12:18 PM ET: design locked; Comms wording). scripts/cards.py renders; no script.
     # Latest verified win per role (for the "Last verified" line on opened cards).
-    latest_win = {}
+    latest_win, earlier_wins = {}, {}
+    for w in sorted(load("wins"), key=lambda w: w.get("merged") or w["date"], reverse=True):
+        earlier_wins.setdefault(w["role"], []).append(w)
+    earlier_wins = {r: ws[1:2] for r, ws in earlier_wins.items()}  # the verified PR before the latest
     for w in load("wins"):
         r = w["role"]
         cur = latest_win.get(r)
@@ -885,7 +888,7 @@ def build():
         for y in ledger_all:
             if y["agent"] == n and y["status"] == "approved":
                 kinds[y["type"]] = kinds.get(y["type"], 0) + 1
-        return cardmod.card(n, i, len(order), f[:-3], cspec, season, xp, num, lv, nxt, kinds, f"../assets/avatars/{avatar_of(n)}.svg", jb=avmod.card_badge(avatar_of(n), season), last=latest_win.get(n), group=group)
+        return cardmod.card(n, i, len(order), f[:-3], cspec, season, xp, num, lv, nxt, kinds, f"../assets/avatars/{avatar_of(n)}.svg", jb=avmod.card_badge(avatar_of(n), season), last=latest_win.get(n), group=group, earlier=earlier_wins.get(n, ()))
     by_name = {x[0]: x for x in team()}
     seq = [by_name[n] for _, members in GROUPS for n in members if n in by_name]  # set order = the group order
     tiers = {}

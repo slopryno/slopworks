@@ -87,6 +87,7 @@ def normalize_team(html):
     text = html
     # Drop last-verified rows entirely so a role's first verified PR does not change the structure.
     text = re.sub(r'<li class="lvf">.*?</li>', '', text)
+    text = re.sub(r'<li class="(?:nx|rw)">.*?</li>', '', text)  # next-level XP, earlier PRs and Ryno's recent calls are record-backed too
     text = re.sub(r"<li><b>XP</b><em>\d+</em></li>", "<li><b>XP</b><em>N</em></li>", text)
     text = re.sub(r"Lv <span>\d+</span></span> · [^<]+", "Lv <span>N</span></span> · RANK", text)
     text = re.sub(
