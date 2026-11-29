@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-11-27T21:12-05:00",
-  "newest_day": "2026-11-27",
-  "days_of_history": 24,
-  "ci_window_start": "2026-10-21T11:48-04:00",
+  "as_of": "2026-11-28T21:06-05:00",
+  "newest_day": "2026-11-28",
+  "days_of_history": 25,
+  "ci_window_start": "2026-10-27T22:31-04:00",
   "totals": {
-    "prs": 226,
+    "prs": 236,
     "open_to_merge_min": 2,
-    "ci_catches": 24,
+    "ci_catches": 22,
     "main_failures": 2,
     "reverts": 0,
     "aars": 21,
@@ -18,7 +18,7 @@
   },
   "pace": {
     "mode": "normal",
-    "clean_prs": 16,
+    "clean_prs": 26,
     "clean_needed": 10
   },
   "days": [
@@ -114,7 +114,7 @@
       "corrections": 0,
       "aars": 1,
       "ci_catches": 0,
-      "ci_recorded": true,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -127,7 +127,7 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
-      "ci_catches": 2,
+      "ci_catches": 0,
       "ci_recorded": true,
       "main_failures": 0,
       "reverts": 0,
@@ -357,6 +357,20 @@
       "reverts": 0,
       "blocks": 0,
       "refusals": 0
+    },
+    {
+      "date": "2026-11-28",
+      "prs": 10,
+      "open_to_merge_min": 3,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
     }
   ],
   "sprints": [
@@ -437,16 +451,16 @@
     {
       "key": "prs",
       "label": "Merged PRs",
-      "prev": 1,
-      "new": 14,
-      "direction": "up",
+      "prev": 14,
+      "new": 10,
+      "direction": "down",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 645,
-      "new": 10,
+      "prev": 10,
+      "new": 3,
       "direction": "down",
       "verdict": null
     },
@@ -469,16 +483,16 @@
     {
       "key": "aars",
       "label": "AARs per 10 PRs",
-      "prev": 20.0,
+      "prev": 0.0,
       "new": 0.0,
-      "direction": "down",
-      "verdict": "better"
+      "direction": "flat",
+      "verdict": null
     },
     {
       "key": "ci_catches",
       "label": "CI catches before merge per 10 PRs",
-      "prev": 10.0,
-      "new": 1.4,
+      "prev": 1.4,
+      "new": 0.0,
       "direction": "down",
       "verdict": null
     },

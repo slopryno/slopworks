@@ -630,5 +630,61 @@
     "did": "Nov 27: changelog still 1.3.0",
     "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-coordinator",
+    "date": "2026-11-29",
+    "role": "Coordinator",
+    "did": "Nov 28: 10 PRs merged (#235-#244), CI and Pages green on each",
+    "doing": "Throughput week day 4/7: F5 first, then the deck queue",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-forge",
+    "date": "2026-11-29",
+    "role": "Forge",
+    "did": "Nov 28: #244 cut blank per card to 8% front, 13% back",
+    "doing": "F5 new-tab links, then hover states; pitch: bot.py resume --verdict",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-polish",
+    "date": "2026-11-29",
+    "role": "Polish",
+    "did": "Nov 28: measured card white space for #244",
+    "doing": "Hover states, sheet icon tap cue, scrub chip wrap",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-lens",
+    "date": "2026-11-29",
+    "role": "Lens",
+    "did": "Nov 28: 18 after-deploy verdicts on #244",
+    "doing": "Whole-team after-deploy verdicts for #229 and #230",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-trial",
+    "date": "2026-11-29",
+    "role": "Trial",
+    "did": "Nov 28: 10 AAR property tests (#239), 9 repo rules (#240)",
+    "doing": "AAR-closure test fix with Forge",
+    "blockers": "needs a feature PR slot"
+  },
+  {
+    "id": "s-2026-11-29-sweep",
+    "date": "2026-11-29",
+    "role": "Sweep",
+    "did": "Nov 28: research notes and chat c616-c627 (#243)",
+    "doing": "Records through #244; Nov 28 counted 10 merged PRs",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-29-scout",
+    "date": "2026-11-29",
+    "role": "Scout",
+    "did": "Nov 28: changelog still 1.3.0",
+    "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
+    "blockers": "none"
   }
 ]
