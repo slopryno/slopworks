@@ -22,11 +22,11 @@
     "data-correction"
   ],
   "mode": "normal",
-  "clean_prs": 16,
+  "clean_prs": 26,
   "tripped_by": "aar-2026-10-30-missed-run",
   "trip_pr": 184,
   "trip_at": "2026-11-25T19:57-05:00",
-  "as_of_pr": 234,
+  "as_of_pr": 244,
   "days": [
     {
       "date": "2026-10-18",
@@ -107,6 +107,10 @@
     {
       "date": "2026-11-27",
       "prs": 14
+    },
+    {
+      "date": "2026-11-28",
+      "prs": 10
     }
   ],
   "violations": [],
