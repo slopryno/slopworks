@@ -223,5 +223,20 @@
     "at": "2026-11-25T19:59-05:00",
     "branch": "bot/feature-tempo-week-window",
     "reason": "tempo: slowed mode allows 3 merged PRs today and 4 already count; wait for tomorrow (ET) or 10 clean PRs (scripts/tempo.py, data/tempo.json); not a same-day-AAR-only PR: changes more than a same-day A"
+  },
+  {
+    "at": "2026-11-29T20:08-05:00",
+    "branch": "bot/data-research-1129",
+    "reason": "Lens's sign-off: Derived: count data/runs.json 'research (Advisor, Librarian, Strategy) skipped' is 0, not 1"
+  },
+  {
+    "at": "2026-11-29T20:10-05:00",
+    "branch": "bot/data-research-1129",
+    "reason": "python3 -m unittest discover -s tests -q failed:"
+  },
+  {
+    "at": "2026-11-29T20:13-05:00",
+    "branch": "bot/data-research-1129",
+    "reason": "missing sign-off from Lens, Trial (required for these paths: Lens, Trial)"
   }
 ]
