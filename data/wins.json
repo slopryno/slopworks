@@ -1,5 +1,23 @@
 [
   {
+    "id": "pr246",
+    "role": "Sweep",
+    "title": "Sweep: Sunday handoffs c640-c643, research skipped for usage, and the Nov 29 evening wrap",
+    "pr": "https://github.com/slopryno/slopworks/pull/246",
+    "date": "2026-11-29",
+    "merged": "2026-11-29T20:16-05:00",
+    "opened": "2026-11-29T20:13-05:00"
+  },
+  {
+    "id": "pr245",
+    "role": "Sweep",
+    "title": "Sweep: record the Nov 29 morning scan, standup c628-c639, and records through #244",
+    "pr": "https://github.com/slopryno/slopworks/pull/245",
+    "date": "2026-11-29",
+    "merged": "2026-11-29T05:00-05:00",
+    "opened": "2026-11-29T04:58-05:00"
+  },
+  {
     "id": "pr244",
     "role": "Forge",
     "title": "Forge: size open-deck cards to their content and give the back real rows (blank per card 36-41% to 8% front, 30-36% to 13% back)",

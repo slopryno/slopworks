@@ -686,5 +686,45 @@
     "did": "Nov 28: changelog still 1.3.0",
     "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-30-coordinator",
+    "date": "2026-11-30",
+    "role": "Coordinator",
+    "did": "Nov 29: 2 PRs merged (#245, #246), CI and Pages green on each",
+    "doing": "Day 5/7: data PRs until the 10:35 PM ET usage reset, then the after-reset queue",
+    "blockers": "usage 87.6% weekly"
+  },
+  {
+    "id": "s-2026-11-30-forge",
+    "date": "2026-11-30",
+    "role": "Forge",
+    "did": "Nov 29: no build PR (usage guard)",
+    "doing": "After reset: CLAUDE.md empirical-proof rule, then build.py chat headroom fix",
+    "blockers": "usage guard until 10:35 PM ET"
+  },
+  {
+    "id": "s-2026-11-30-trial",
+    "date": "2026-11-30",
+    "role": "Trial",
+    "did": "Nov 29: checked #245 and #246 preflight (643 tests)",
+    "doing": "One test for the bot.py resume pitches c630 and c646",
+    "blockers": "needs a feature PR slot"
+  },
+  {
+    "id": "s-2026-11-30-sweep",
+    "date": "2026-11-30",
+    "role": "Sweep",
+    "did": "Nov 29: research handoffs and evening wrap (#246)",
+    "doing": "Records through #246; Nov 29 counted 2 merged PRs; pitch c646",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-11-30-scout",
+    "date": "2026-11-30",
+    "role": "Scout",
+    "did": "Nov 29: changelog still 1.3.0",
+    "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
+    "blockers": "none"
   }
 ]
