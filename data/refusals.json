@@ -233,5 +233,10 @@
     "at": "2026-11-29T20:10-05:00",
     "branch": "bot/data-research-1129",
     "reason": "python3 -m unittest discover -s tests -q failed:"
+  },
+  {
+    "at": "2026-11-29T20:13-05:00",
+    "branch": "bot/data-research-1129",
+    "reason": "missing sign-off from Lens, Trial (required for these paths: Lens, Trial)"
   }
 ]
