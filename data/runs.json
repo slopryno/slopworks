@@ -1074,7 +1074,36 @@
     },
     "notes": [
       "Morning scan, throughput week day 5/7. Weekly usage 87.6% (reset 10:35 PM ET), so data PRs only. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, so no huddle. Records through #246; Nov 29 had 2 merged PRs; tempo normal (28 clean).",
-      "Carryovers after the reset: CLAUDE.md empirical-proof rule, build.py chat headroom fix, CI proof check, usage-aware queue, card palette, Claude Code hooks, then F5 and the cards queue; #229/#230 verdicts; AAR-closure test fix; #189/#190."
+      "Carryovers after the reset: CLAUDE.md empirical-proof rule, build.py chat headroom fix, CI proof check, usage-aware queue, card palette, Claude Code hooks, then F5 and the cards queue; #229/#230 verdicts; AAR-closure test fix; #189/#190.",
+      "Research rotation (Coordinator, Analyst, Scoutmaster) skipped: weekly usage was 88.7% at 6:42 AM ET. Monday planning, pitch decisions (i65 no, i66 yes, i67 later) and the Polish deep audit ran; chat c650-c660.",
+      "Evening wrap: #247 only merge, CI and Pages green and live; no failures, no AAR. Usage hit 91.7%, so the research patch waited for the reset."
+    ]
+  },
+  {
+    "id": "2026-12-01-daily",
+    "date": "2026-12-01",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, throughput week day 6/7. Weekly usage reset (0.1% used), so the guard is off. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, no huddle. Records stay through #246: refreshing through #247 levels Sweep up and breaks the team golden (Trial fix owed).",
+      "Folds in the Nov 30 research patch (chat c650-c660) and the evening-wrap note. After-reset queue starts with the #189 refresh in the ship slots."
     ]
   }
 ]

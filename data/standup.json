@@ -726,5 +726,45 @@
     "did": "Nov 29: changelog still 1.3.0",
     "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-01-coordinator",
+    "date": "2026-12-01",
+    "role": "Coordinator",
+    "did": "Nov 30: 1 PR merged (#247), CI and Pages green; Monday planning",
+    "doing": "Day 6/7: after-reset queue now unblocked (usage reset 10:35 PM ET)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-01-forge",
+    "date": "2026-12-01",
+    "role": "Forge",
+    "did": "Nov 30: no build PR (usage guard)",
+    "doing": "Ship slots: #189 refresh, then CLAUDE.md empirical-proof rule and chat headroom fix",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-01-trial",
+    "date": "2026-12-01",
+    "role": "Trial",
+    "did": "Nov 30: i66 triage checklist accepted; no failures to triage",
+    "doing": "Failing test first for the bot.py resume pitches c630 and c646",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-01-sweep",
+    "date": "2026-12-01",
+    "role": "Sweep",
+    "did": "Nov 30: evening wrap, no failures, no AAR",
+    "doing": "Records held at #246 (golden test blocks #247 refresh); folds the research patch",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-01-scout",
+    "date": "2026-12-01",
+    "role": "Scout",
+    "did": "Nov 30: changelog still 1.3.0",
+    "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
+    "blockers": "none"
   }
 ]

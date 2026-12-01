@@ -1799,7 +1799,7 @@
     "helps": "The team, when two PRs land close together and the second goes stale on main",
     "effort": "L",
     "builder": "Forge",
-    "state": "pitched",
+    "state": "no",
     "comments": [
       {
         "date": "2026-11-25",
@@ -1850,7 +1850,10 @@
       "by": "Critic",
       "recommendation": "reject",
       "summary": "Reject adopting a merge queue. It is confirmed org-only (github/docs gated-features/merge-queue.md), and slopworks is a public User-owned repo. Moving it would re-home slopryno.com: a personal-account verification only covers that account's repos, and GitHub does not redirect Pages sites. Need is thin, and 'Require branches up to date' is already on. Stay put."
-    }
+    },
+    "reason": "No. Needs moving slopworks to an org, which breaks the verified slopryno.com domain (Critic, Shield). Require-up-to-date is already on, and stale-base hits were generated files fixed by a rebuild. Revisit only if the repo moves to an org for other reasons.",
+    "decided": "2026-11-30",
+    "decided_by": "Coordinator"
   },
   {
     "id": "i66",
@@ -1862,7 +1865,7 @@
     "helps": "The team, each morning and evening: one checklist for CI/Pages, main_red, open PRs waiting on Ryno, the queue, the next move and real questions for him",
     "effort": "S",
     "builder": "Coordinator",
-    "state": "pitched",
+    "state": "yes",
     "comments": [
       {
         "date": "2026-11-25",
@@ -1912,7 +1915,16 @@
       "by": "Critic",
       "recommendation": "proceed",
       "summary": "Proceed as a box experiment, not a new system. Overlap with SHIP.md and P1 is why Impact is 3. If the next 3 runs already would have named the blocked path, drop i66 as its own idea and keep the three lines in the run notes. The checklist must not dispatch, merge, or enable routines."
-    }
+    },
+    "reason": "Yes, as a box test only: the morning scan and evening wrap use the checklist on the next 3 runs and any mid-day main or Pages fail. No dispatch, PR, merge or routine from it (Shield). Drop it if those notes would have caught the blocked path anyway (Critic).",
+    "decided": "2026-11-30",
+    "decided_by": "Coordinator",
+    "target_sprint": "W49",
+    "acceptance_criteria": [
+      "The next 3 morning scans and evening wraps each record the checklist in RUNLOG (CI/Pages, main_red, PRs waiting on Ryno, queue, next move, real questions)",
+      "The checklist never dispatches Pages, opens or merges a PR, or starts a routine",
+      "After those runs Critic judges whether the existing notes would have caught the blocked path anyway; if so i66 is dropped"
+    ]
   },
   {
     "id": "i67",
@@ -1924,7 +1936,7 @@
     "helps": "The team, when main or Pages fails: classify it, use a fresh dispatch (never a re-run of a failed deploy), and stop and report after a set window",
     "effort": "S",
     "builder": "Sweep",
-    "state": "pitched",
+    "state": "later",
     "comments": [
       {
         "date": "2026-11-25",
@@ -1975,6 +1987,9 @@
       "by": "Critic",
       "recommendation": "proceed",
       "summary": "Proceed as a box note only, not a routine. #218 may have fixed the only failure we have. Shield vetoes standing self-dispatch. If the next 3 Pages runs are green, leave this in the AAR."
-    }
+    },
+    "reason": "Later. Pages has been 30/30 green on main since #218, which meets Critic's bar: keep the playbook as a box note beside the Nov 25 AAR and add no routine or workflow trigger (Shield, Atlas). Revisit only if a Pages or CI miss still matches deploy-pages#451.",
+    "decided": "2026-11-30",
+    "decided_by": "Coordinator"
   }
 ]
