@@ -1,5 +1,32 @@
 [
   {
+    "id": "pr249",
+    "role": "Forge",
+    "title": "Forge: normalize the set-detail rarity counts in the Team goldens",
+    "pr": "https://github.com/slopryno/slopworks/pull/249",
+    "date": "2026-12-01",
+    "merged": "2026-12-01T10:45-05:00",
+    "opened": "2026-12-01T10:43-05:00"
+  },
+  {
+    "id": "pr248",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 1 morning scan, standup c661-c665, and the Nov 30 research notes (c650-c660)",
+    "pr": "https://github.com/slopryno/slopworks/pull/248",
+    "date": "2026-12-01",
+    "merged": "2026-12-01T04:59-05:00",
+    "opened": "2026-12-01T04:56-05:00"
+  },
+  {
+    "id": "pr247",
+    "role": "Sweep",
+    "title": "Sweep: record the Nov 30 morning scan, standup c644-c649, and records through #246",
+    "pr": "https://github.com/slopryno/slopworks/pull/247",
+    "date": "2026-11-30",
+    "merged": "2026-11-30T05:01-05:00",
+    "opened": "2026-11-30T04:59-05:00"
+  },
+  {
     "id": "pr246",
     "role": "Sweep",
     "title": "Sweep: Sunday handoffs c640-c643, research skipped for usage, and the Nov 29 evening wrap",
