@@ -95,6 +95,14 @@ class Normalize(unittest.TestCase):
         changed = '<details class="flip extra"><p class="nm">Forge</p></details>'
         self.assertNotEqual(golden.normalize_team(keep), golden.normalize_team(changed))
 
+    def test_set_detail_rarity_counts_are_normalized_but_other_text_is_kept(self):
+        a = '<p class="set-detail">1 holo rare, 6 rare, 8 uncommon, 4 common. Plus Ryno.</p>'
+        b = '<p class="set-detail">2 holo rare, 5 rare, 8 uncommon, 4 common. Plus Ryno.</p>'
+        self.assertEqual(golden.normalize_team(a), golden.normalize_team(b))
+        keep = '<p class="set-detail">1 holo rare, 6 rare, 8 uncommon, 4 common. October edition: Halloween art. Plus Ryno.</p>'
+        self.assertIn("October edition: Halloween art. Plus Ryno.", golden.normalize_team(keep))
+        self.assertNotIn("holo rare", golden.normalize_team(keep))
+
 
 class NormalizeChrome(unittest.TestCase):
     def test_relative_prefixes_collapse_and_a_href_change_survives(self):
