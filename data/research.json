@@ -1652,5 +1652,76 @@
     "evidence": [
       "https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/reviewing-deployments"
     ]
+  },
+  {
+    "id": "r-polish-2026-12-01-deck-open-cue",
+    "date": "2026-12-01",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-31",
+    "question": "Does our Open the deck control look like something that opens, the way disclosure guidance expects?",
+    "outcome": "finding",
+    "finding": "No. The W3C disclosure pattern expects a right-pointing arrow that turns down when open, and MDN shows how to restyle the summary marker or add one with ::after. Our summary is display:flex with list-style none, so no marker shows: just the words Open the deck at 44 px. Pitch for cards item 4: a CSS-only chevron that turns on [open], with a 3:1 contrast cue.",
+    "facts": [
+      "W3C APG disclosure pattern: when content is hidden the button is often styled with a right-pointing arrow or triangle; when visible it typically points down. Enter and Space toggle it.",
+      "MDN summary: the default display is list-item so a triangle marker shows; it can be restyled via ::marker, or removed with list-style none and replaced with ::after content keyed on [open].",
+      "Dec 1, team/index.html built from main 34eda6e at 1280 px: .deck-browse>summary computed display flex, list-style-type none, text 'Open the deck', 44 px tall."
+    ],
+    "inferences": [
+      "This confirms the Nov 30 audit finding (c659/c660); one shared summary chevron would also cue the card flips, but that needs the whole-team screenshot gate."
+    ],
+    "evidence": [
+      "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-12-01-meta-link-underline",
+    "date": "2026-12-01",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2026-12-31",
+    "question": "Can a reader who can't see colour tell that the home page PR link is a link?",
+    "outcome": "finding",
+    "finding": "No. WCAG F73 says a link set apart only by colour fails unless it differs from the text around it by at least 3:1 in lightness, and a cue that shows only on hover or focus still fails. The home Latest verified PR link has no underline and is 2.61:1 against its grey row in light and 2.27:1 in dark. Pitch: underline links in .meta (and the other hover-only rows) by default.",
+    "facts": [
+      "W3C WCAG 2.2 technique F73: links identifiable only by colour fail 1.4.1 unless another cue exists, such as an underline, bold, or a lightness difference of 3:1 or more; a cue only on hover or focus still fails.",
+      "Dec 1, home index.html built from main 34eda6e: .meta a computed text-decoration none, weight 400, colour #1C1E21 inside a #57606A row; style.css adds the underline only on :hover/:focus-visible.",
+      "Contrast of link to row text: 2.61:1 light (#1C1E21 vs #57606A), 2.27:1 dark (#E8E8E3 vs #9A9AA3). The .sub links on the same section are underlined."
+    ],
+    "inferences": [
+      "The same hover-only rule covers .card h2/h3, .lead h2, .news h3, .last, .xp, .links, .status, .sitelist and .stats links; headings and nav may pass by design, so each needs a check, not a blanket change."
+    ],
+    "evidence": [
+      "https://www.w3.org/WAI/WCAG22/Techniques/failures/F73"
+    ]
+  },
+  {
+    "id": "r-advocate-2026-12-01-computer-not-answering",
+    "date": "2026-12-01",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2026-12-31",
+    "question": "What are readers publicly struggling with about Grok Bot in late November?",
+    "outcome": "finding",
+    "finding": "The loudest late-November problem is the bot's computer: screenshots, browser and desktop fail with 'The Bot's computer isn't answering' while chat and shell still work. Staff replies say a saved workspace bigger than the 128 GB replacement disk made restores fail; fixes moved users to a bigger disk or a full reset. None of this is in our known issues. Pitch: Scout logs it as reported.",
+    "facts": [
+      "Forum bug report (Nov 29): screen, browser, desktop and WhatsApp not answering since Nov 26 while shell, email and calendar work; staff reply Nov 30: a 167.4 GiB saved workspace exceeded the 128 GB disk; moved to a temporary 256 GB disk, aim under about 100 GB.",
+      "Forum bug report (late Nov): same symptom on all bots since mid-November; staff said a 17 Nov replacement couldn't load about 480 GB of saved files, and a full reset (deleting old files) fixed it.",
+      "data/issues.json on main 34eda6e has 5 known issues, all from Oct 13 to Oct 16; none covers the computer not answering. Our own box Dec 1: 37 GB used of 128 GB, /workspace 17 GB."
+    ],
+    "inferences": [
+      "These are community posts with staff replies, so the label is reported, not confirmed. Our box is far under the 100 GB guidance, so it is not a risk to us today."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/grok-bot-computer-screenshot-browser-and-desktop-not-answering-since-26-nov-shell-still-works-ticket-t-l41399/179533",
+      "https://forum.cursor.com/t/grok-computers-not-working-since-mid-nov/179416"
+    ]
   }
 ]
