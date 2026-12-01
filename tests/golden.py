@@ -99,6 +99,8 @@ def normalize_team(html):
     text = re.sub(r'(<ol class="recent">).*?(</ol>)', r"\1<li>ROLE · PR</li>\2", text, flags=re.S)
     text = re.sub(r'(<p class="rar">)[^·<]+ · (\d+/\d+</p>)', r"\1RARITY · \2", text)
     text = re.sub(r'(<li class="slot)([^"]*)(")', _strip_slot_rarity, text)
+    # The set-detail line counts roles per rarity, so it moves whenever a records refresh levels a role.
+    text = re.sub(r'(<p class="set-detail">)(?:\d+ [a-z ]+?, )*\d+ [a-z ]+\.', r'\1RARITY COUNTS.', text)
     return text
 
 TAB_NAV = re.compile(r'<nav class="tabs" aria-label="Main">.*?</nav>', re.S)
