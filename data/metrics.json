@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-11-29T20:16-05:00",
-  "newest_day": "2026-11-29",
-  "days_of_history": 26,
-  "ci_window_start": "2026-10-28T07:37-04:00",
+  "as_of": "2026-12-01T10:45-05:00",
+  "newest_day": "2026-12-01",
+  "days_of_history": 28,
+  "ci_window_start": "2026-10-28T09:46-04:00",
   "totals": {
-    "prs": 238,
+    "prs": 241,
     "open_to_merge_min": 2,
-    "ci_catches": 22,
+    "ci_catches": 21,
     "main_failures": 2,
     "reverts": 0,
     "aars": 21,
@@ -18,7 +18,7 @@
   },
   "pace": {
     "mode": "normal",
-    "clean_prs": 28,
+    "clean_prs": 31,
     "clean_needed": 10
   },
   "days": [
@@ -141,7 +141,7 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
-      "ci_catches": 1,
+      "ci_catches": 0,
       "ci_recorded": true,
       "main_failures": 0,
       "reverts": 0,
@@ -385,6 +385,34 @@
       "reverts": 0,
       "blocks": 0,
       "refusals": 3
+    },
+    {
+      "date": "2026-11-30",
+      "prs": 1,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-12-01",
+      "prs": 2,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
     }
   ],
   "sprints": [
@@ -465,17 +493,17 @@
     {
       "key": "prs",
       "label": "Merged PRs",
-      "prev": 10,
+      "prev": 1,
       "new": 2,
-      "direction": "down",
+      "direction": "up",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 3,
+      "prev": 2,
       "new": 2,
-      "direction": "down",
+      "direction": "flat",
       "verdict": null
     },
     {
