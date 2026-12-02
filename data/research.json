@@ -1723,5 +1723,75 @@
       "https://forum.cursor.com/t/grok-bot-computer-screenshot-browser-and-desktop-not-answering-since-26-nov-shell-still-works-ticket-t-l41399/179533",
       "https://forum.cursor.com/t/grok-computers-not-working-since-mid-nov/179416"
     ]
+  },
+  {
+    "id": "r-shield-2026-12-02-actions-lockfile",
+    "date": "2026-12-02",
+    "role": "Shield",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-01",
+    "question": "Do our workflows run exactly the action code we reviewed, or whatever a moved tag points at?",
+    "outcome": "finding",
+    "finding": "Whatever the tag points at. All 6 workflows use tag refs (actions/checkout@v7 and 4 more) with no SHA pins. GitHub's secure-use guide now calls a workflow lockfile the strongest guard; lockfiles went GA on Oct 28. A dry run on a scratch copy made a 53-line actions.lock (5 actions plus 1 transitive) and 10 one-line edits. Pitch: an ops PR adding it.",
+    "facts": [
+      "GitHub secure-use reference: the best measure is a lockfile that records the exact commit for every action, including transitive ones, and checks the source repo at run time; it supersedes SHA pinning. A tag can be moved or deleted if the action's repo is compromised.",
+      "Lockfile docs: .github/workflows/actions.lock is made by the gh actions-lock extension, never edited by hand; Dependabot regenerates entries in its own version-bump PRs for onboarded workflows.",
+      "Dec 2 on main 54cee6f: 6 workflows, every uses: is a tag (checkout@v7, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5, upload-artifact@v7). gh actions-lock 0.5.1 --no-fix: all not pinned; full run on a scratch copy: 53-line lockfile, 10 lines changed in 5 files."
+    ],
+    "inferences": [
+      "Every action we use is GitHub's own, so the risk is low, but pages.yml holds deploy rights to the live site. .github/ is Ryno's in CODEOWNERS, so the PR needs his review; Dependabot already runs monthly for actions and would keep it current."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/actions/reference/security/secure-use",
+      "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles"
+    ]
+  },
+  {
+    "id": "r-trial-2026-12-02-fragment-links",
+    "date": "2026-12-02",
+    "role": "Trial",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-01",
+    "question": "Do our tests catch a link to a #section that no longer exists on another page, the way a fragment-checking link checker would?",
+    "outcome": "no-change",
+    "finding": "Yes, already. lychee checks anchors only when --include-fragments is on, which is how its users miss them. Our tests already do it: the invariants test checks every file and same-page anchor, and the chat archive test checks cross-page anchors. A one-off scan of the built site found 0 broken in 6,968 internal links and images across 164 pages in 0.3 s. No new tool needed.",
+    "facts": [
+      "lychee docs: anchor checking for HTML ids and headings is off by default and turned on with --include-fragments; anchors added by JavaScript can't be checked.",
+      "Our invariants test checks every internal file target and same-page #id on every built page; the chat archive test checks #ids on other pages for the chat build.",
+      "Dec 2 one-off scan (ship script, not committed) of site/ on main 54cee6f: 164 pages, 6,968 internal href/src, 0 broken files or ids (1 false hit: a webcal: calendar link), 0.32 s."
+    ],
+    "inferences": [
+      "Our site has no scripts, so the lychee limit on script-made anchors doesn't apply. Folding the cross-page check into the invariants test would cover every page, not only the chat build, but it found nothing today, so it waits for a real miss."
+    ],
+    "evidence": [
+      "https://lychee.cli.rs/recipes/anchors/"
+    ]
+  },
+  {
+    "id": "r-critic-2026-12-02-underline-scope",
+    "date": "2026-12-02",
+    "role": "Critic",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-01",
+    "question": "Challenge: does Pixel's underline pitch need a rule for every hover-only link row, or only a few spots?",
+    "outcome": "finding",
+    "finding": "Only two spots. WCAG says a link that looks the same as nearby text doesn't fail 1.4.1; it fails only when colour alone sets it apart by under 3:1. Testing 6 live pages in light and dark, only the home 'latest PR' link and 8 'fix #NNN' links in closed lesson tags fail. The other hover-only rows have no static text beside them. Pitch: fix those 2 spots, not a blanket rule.",
+    "facts": [
+      "W3C Understanding 1.4.1: a lightness difference of 3:1 or more counts as an extra cue; a link styled no differently from nearby static text does not fail this criterion, though it may hurt usability.",
+      "Dec 2 playwright scan of site/ on main 54cee6f at 1280 px, light and dark, home, team, chat, receipts, updates, lessons (timeline redirects): links with no underline, beside static text, under 3:1 from it.",
+      "Result: home .asof 'PR #249' link 2.61:1 light, 2.27:1 dark; lessons 8 fix-PR links inside closed AAR tags, same ratios. No other row on those pages qualified."
+    ],
+    "inferences": [
+      "The scan counts a row only if it has 3 or more characters of non-link text, so a row with very short text could be missed. Two targeted rules are a smaller visible change for the screenshot gate than a blanket underline."
+    ],
+    "evidence": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+    ]
   }
 ]
