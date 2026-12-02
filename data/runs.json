@@ -1103,7 +1103,35 @@
     },
     "notes": [
       "Morning scan, throughput week day 6/7. Weekly usage reset (0.1% used), so the guard is off. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, no huddle. Records stay through #246: refreshing through #247 levels Sweep up and breaks the team golden (Trial fix owed).",
-      "Folds in the Nov 30 research patch (chat c650-c660) and the evening-wrap note. After-reset queue starts with the #189 refresh in the ship slots."
+      "Folds in the Nov 30 research patch (chat c650-c660) and the evening-wrap note. After-reset queue starts with the #189 refresh in the ship slots.",
+      "Evening wrap: #248-#251 merged, all CI and Pages green and live; no failures, no AAR, no data PR (nothing unmerged)."
+    ]
+  },
+  {
+    "id": "2026-12-02-daily",
+    "date": "2026-12-02",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 2,
+      "published_updates": 2,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 2,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, throughput week day 7/7. Usage 6.4%, tempo normal. Changelog now shows 1.4.0 (Nov 30) and 1.6.0 (Dec 1); 2 confirmed entries added, 0 X reads. The Dec 1 scan saw 1.3.0 as newest; when 1.4.0 went up is unknown.",
+      "No new CEO pitch, no huddle. Forum-only known issue (computer not answering) held: forum host not an allowed source. Folds in the Dec 1 evening-wrap note."
     ]
   }
 ]
