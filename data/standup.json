@@ -766,5 +766,53 @@
     "did": "Nov 30: changelog still 1.3.0",
     "doing": "Changelog checked: 1.3.0 (Nov 24) is still newest",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-02-coordinator",
+    "date": "2026-12-02",
+    "role": "Coordinator",
+    "did": "Dec 1: 4 PRs merged (#248-#251), CI and Pages green",
+    "doing": "Day 7/7: queue item 1 (#189 refresh) then docs/worker.md in the ship slots",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-02-scout",
+    "date": "2026-12-02",
+    "role": "Scout",
+    "did": "Dec 1: changelog still 1.3.0 at the morning scan",
+    "doing": "2 entries: Grok Bot 1.4.0 (Nov 30) and 1.6.0 (Dec 1)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-02-verify",
+    "date": "2026-12-02",
+    "role": "Verify",
+    "did": "Dec 1: no entries to check",
+    "doing": "Kept 2 changelog entries; held the forum-only known issue (source host)",
+    "blockers": "forum.cursor.com not an allowed source host"
+  },
+  {
+    "id": "s-2026-12-02-shield",
+    "date": "2026-12-02",
+    "role": "Shield",
+    "did": "Dec 1: no entries to screen",
+    "doing": "Cleared 2 official entries; nothing stripped",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-02-forge",
+    "date": "2026-12-02",
+    "role": "Forge",
+    "did": "Dec 1: #249 golden count-line fix",
+    "doing": "Ship slots: #189 refresh, then docs/worker.md",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-02-sweep",
+    "date": "2026-12-02",
+    "role": "Sweep",
+    "did": "Dec 1: #250 records through #249, #251 research notes, evening wrap",
+    "doing": "This data PR with the Dec 1 wrap note",
+    "blockers": "none"
   }
 ]
