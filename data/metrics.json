@@ -1,24 +1,24 @@
 {
-  "as_of": "2026-11-27T09:24-05:00",
-  "newest_day": "2026-11-27",
-  "days_of_history": 24,
-  "ci_window_start": "2026-10-20T16:26-04:00",
+  "as_of": "2026-12-01T10:45-05:00",
+  "newest_day": "2026-12-01",
+  "days_of_history": 28,
+  "ci_window_start": "2026-10-28T09:46-04:00",
   "totals": {
-    "prs": 219,
+    "prs": 241,
     "open_to_merge_min": 2,
-    "ci_catches": 26,
+    "ci_catches": 21,
     "main_failures": 2,
     "reverts": 0,
     "aars": 21,
     "escaped": 14,
     "blocks": 1,
-    "refusals": 45,
+    "refusals": 53,
     "blast_checked": 5,
     "blast_matched": 5
   },
   "pace": {
-    "mode": "slowed",
-    "clean_prs": 9,
+    "mode": "normal",
+    "clean_prs": 31,
     "clean_needed": 10
   },
   "days": [
@@ -99,8 +99,8 @@
       "escaped": 1,
       "corrections": 0,
       "aars": 1,
-      "ci_catches": 1,
-      "ci_recorded": true,
+      "ci_catches": 0,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -113,8 +113,8 @@
       "escaped": 1,
       "corrections": 0,
       "aars": 1,
-      "ci_catches": 3,
-      "ci_recorded": true,
+      "ci_catches": 0,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -127,8 +127,8 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
-      "ci_catches": 2,
-      "ci_recorded": true,
+      "ci_catches": 0,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -141,7 +141,7 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
-      "ci_catches": 1,
+      "ci_catches": 0,
       "ci_recorded": true,
       "main_failures": 0,
       "reverts": 0,
@@ -346,8 +346,22 @@
     },
     {
       "date": "2026-11-27",
-      "prs": 7,
-      "open_to_merge_min": 1437,
+      "prs": 14,
+      "open_to_merge_min": 10,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 2,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-11-28",
+      "prs": 10,
+      "open_to_merge_min": 3,
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
@@ -357,6 +371,48 @@
       "reverts": 0,
       "blocks": 0,
       "refusals": 0
+    },
+    {
+      "date": "2026-11-29",
+      "prs": 2,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 3
+    },
+    {
+      "date": "2026-11-30",
+      "prs": 1,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
+    },
+    {
+      "date": "2026-12-01",
+      "prs": 2,
+      "open_to_merge_min": 2,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 5
     }
   ],
   "sprints": [
@@ -438,16 +494,16 @@
       "key": "prs",
       "label": "Merged PRs",
       "prev": 1,
-      "new": 7,
+      "new": 2,
       "direction": "up",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 645,
-      "new": 1437,
-      "direction": "up",
+      "prev": 2,
+      "new": 2,
+      "direction": "flat",
       "verdict": null
     },
     {
@@ -469,17 +525,17 @@
     {
       "key": "aars",
       "label": "AARs per 10 PRs",
-      "prev": 20.0,
+      "prev": 0.0,
       "new": 0.0,
-      "direction": "down",
-      "verdict": "better"
+      "direction": "flat",
+      "verdict": null
     },
     {
       "key": "ci_catches",
       "label": "CI catches before merge per 10 PRs",
-      "prev": 10.0,
+      "prev": 0.0,
       "new": 0.0,
-      "direction": "down",
+      "direction": "flat",
       "verdict": null
     },
     {
@@ -531,7 +587,7 @@
       "target": "Every new tracker item logged within 1 day, and 2 features demoed within 7 days of entry",
       "source": "data/updates.json, data/cases.json",
       "status": "in progress",
-      "now": "2 of 19 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
+      "now": "3 of 21 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
     }
   ]
 }

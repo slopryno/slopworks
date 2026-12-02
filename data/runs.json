@@ -994,5 +994,144 @@
       "Morning scan, throughput week day 2/7, Friday retro. Lock free at start. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, so no huddle.",
       "At 4:53 AM ET, g1-g3 and #221/#222/#224 blocked data PRs; those plus #223, #225, #226 and #227 landed later this morning. This row clears the missed-run heartbeat. Research: 7 public pages, 3 notes, 3 pitches."
     ]
+  },
+  {
+    "id": "2026-11-28-daily",
+    "date": "2026-11-28",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, throughput week day 3/7. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, so no huddle. Records through #234; tempo back to normal (16 clean PRs).",
+      "Carryovers: 1280 deck empty space first, flip items F2-F6, whole-team after-deploy verdicts for #229/#230, AAR-closure test fix, and refreshes of #189 and #190."
+    ]
+  },
+  {
+    "id": "2026-11-29-daily",
+    "date": "2026-11-29",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 1
+    },
+    "notes": [
+      "Morning scan, throughput week day 4/7. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, so no huddle. Records through #244; Nov 28 had 10 merged PRs; tempo normal (26 clean PRs).",
+      "Carryovers: F5 new-tab links, hover states, sheet icon cue, scrub chip wrap, whole-team after-deploy verdicts for #229/#230, AAR-closure test fix, #189/#190 refresh.",
+      "Sunday research (Advisor, Librarian, Strategy) skipped: weekly usage was 83.6%, over the 70% research guard. Evening wrap: 1 PR merged today (#245), CI, Pages and ceo-label green, no failures."
+    ]
+  },
+  {
+    "id": "2026-11-30-daily",
+    "date": "2026-11-30",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 1
+    },
+    "notes": [
+      "Morning scan, throughput week day 5/7. Weekly usage 87.6% (reset 10:35 PM ET), so data PRs only. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, so no huddle. Records through #246; Nov 29 had 2 merged PRs; tempo normal (28 clean).",
+      "Carryovers after the reset: CLAUDE.md empirical-proof rule, build.py chat headroom fix, CI proof check, usage-aware queue, card palette, Claude Code hooks, then F5 and the cards queue; #229/#230 verdicts; AAR-closure test fix; #189/#190.",
+      "Research rotation (Coordinator, Analyst, Scoutmaster) skipped: weekly usage was 88.7% at 6:42 AM ET. Monday planning, pitch decisions (i65 no, i66 yes, i67 later) and the Polish deep audit ran; chat c650-c660.",
+      "Evening wrap: #247 only merge, CI and Pages green and live; no failures, no AAR. Usage hit 91.7%, so the research patch waited for the reset."
+    ]
+  },
+  {
+    "id": "2026-12-01-daily",
+    "date": "2026-12-01",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, throughput week day 6/7. Weekly usage reset (0.1% used), so the guard is off. Changelog still 1.3.0 (Nov 24); no X reads. No new CEO pitch, no huddle. Records stay through #246: refreshing through #247 levels Sweep up and breaks the team golden (Trial fix owed).",
+      "Folds in the Nov 30 research patch (chat c650-c660) and the evening-wrap note. After-reset queue starts with the #189 refresh in the ship slots.",
+      "Evening wrap: #248-#251 merged, all CI and Pages green and live; no failures, no AAR, no data PR (nothing unmerged)."
+    ]
+  },
+  {
+    "id": "2026-12-02-daily",
+    "date": "2026-12-02",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 2,
+      "published_updates": 2,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 2,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, throughput week day 7/7. Usage 6.4%, tempo normal. Changelog now shows 1.4.0 (Nov 30) and 1.6.0 (Dec 1); 2 confirmed entries added, 0 X reads. The Dec 1 scan saw 1.3.0 as newest; when 1.4.0 went up is unknown.",
+      "No new CEO pitch, no huddle. Forum-only known issue (computer not answering) held: forum host not an allowed source. Folds in the Dec 1 evening-wrap note."
+    ]
   }
 ]
