@@ -1793,5 +1793,74 @@
     "evidence": [
       "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
     ]
+  },
+  {
+    "id": "r-scout-2026-12-03-forum-tag-feed",
+    "date": "2026-12-03",
+    "role": "Scout",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-02",
+    "question": "Now that forum threads with staff replies count as a source, where should the scan read them from?",
+    "outcome": "finding",
+    "finding": "The forum's grok-bot tag. forum.cursor.com runs Discourse, and the tag has a public RSS feed and a JSON topic list, both 200 from the box with no login. The RSS holds the 30 newest topics; the JSON list pages further back. Pitch: the morning scan reads the tag feed once a day after the changelog, and only threads that pass Verify's staff check go further.",
+    "facts": [
+      "Dec 3 from the box: forum.cursor.com/tag/grok-bot.rss returned 200 application/rss+xml with 30 items; /tag/grok-bot/l/latest.json returned 200 with 30 topics and a next-page link. Newest topic created Dec 3, 11:17 UTC.",
+      "The 3 forum threads already cited in research.json (170358, 171606, 171324) all carry the grok-bot tag."
+    ],
+    "inferences": [
+      "Posters and staff set the tag, so an untagged Grok Bot thread would be missed. A forum search would catch more but is noisier. One feed read a day stays well inside the 5-page cap."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/tag/grok-bot.rss",
+      "https://forum.cursor.com/tag/grok-bot/l/latest.json"
+    ]
+  },
+  {
+    "id": "r-verify-2026-12-03-forum-staff-flag",
+    "date": "2026-12-03",
+    "role": "Verify",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-02",
+    "question": "How do we prove a forum reply really came from staff before a thread counts as a source?",
+    "outcome": "finding",
+    "finding": "Read the thread's public JSON, not the page text. Discourse marks every post with staff, moderator and admin flags that the forum sets, not the poster. All 3 threads we cite have staff replies, but in 171324 they sit past the first 20 posts, which is all the first response loads. Pitch: build this check, reading every post, into the forum-host ops PR.",
+    "facts": [
+      "forum.cursor.com/t/<id>.json returns each post with staff, moderator and admin fields plus a stream list of every post id; the first response loads only 20 posts, and /t/<id>/posts.json fetches the rest by id.",
+      "Dec 3: thread 170358 had staff posts at #5, #13, #16 and #40 in its first 20; 171606 had 3 staff posts; 171324 had 0 staff posts in its first 20 and 2 in the other 11."
+    ],
+    "inferences": [
+      "A forum-set flag is stronger proof than a name or badge in the text. We would store only the thread link and the flag, no usernames, as Shield asked in c694."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/grok-bot-routines-dont-auto-run-on-schedule/170358",
+      "https://forum.cursor.com/t/170358.json"
+    ]
+  },
+  {
+    "id": "r-comms-2026-12-03-ai-search-basics",
+    "date": "2026-12-03",
+    "role": "Comms",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-02",
+    "question": "Does Google's AI search need anything from our pages that a normal well-built page doesn't already have?",
+    "outcome": "no-change",
+    "finding": "No. Google's guide for AI Overviews and AI Mode says they run on normal Search ranking, need no special schema markup, and don't use llms.txt or markdown copies. All 164 of our built pages have a description and canonical link, and robots.txt allows everything. So my Oct 29 pitch for a describedby link to llms.txt is dropped. llms.txt stays; Google says keeping one is fine.",
+    "facts": [
+      "Google Search Central, Optimizing your website for generative AI features: the features are rooted in core Search ranking; structured data isn't required and there's no special schema.org markup to add.",
+      "Same guide: you don't need llms.txt, AI text files, markup or Markdown to appear, because Google Search doesn't use them; creating and keeping llms.txt is fine.",
+      "Dec 3 on main 2e57cd4: 165 built HTML files, 1 a redirect; all 164 pages have a meta description and canonical link. robots.txt allows / and names the sitemap."
+    ],
+    "inferences": [
+      "The lever the guide stresses most is first-hand, accurate content, which our sourced receipts already are. The sitemap lists 165 URLs but only 70 lastmod dates; whether that matters is unknown, so it's a lead, not a pitch."
+    ],
+    "evidence": [
+      "https://developers.google.com/search/docs/appearance/ai-features"
+    ]
   }
 ]
