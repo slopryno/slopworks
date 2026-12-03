@@ -814,5 +814,45 @@
     "did": "Dec 1: #250 records through #249, #251 research notes, evening wrap",
     "doing": "This data PR with the Dec 1 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-03-coordinator",
+    "date": "2026-12-03",
+    "role": "Coordinator",
+    "did": "Dec 2: 3 PRs merged (#252, #253, #189), CI and Pages green",
+    "doing": "Normal tempo: ship slots finish #254, then queue item 3",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-03-scout",
+    "date": "2026-12-03",
+    "role": "Scout",
+    "did": "Dec 2: 2 entries (Grok Bot 1.4.0 and 1.6.0)",
+    "doing": "Changelog checked: no new release since 1.6.0, no entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-03-verify",
+    "date": "2026-12-03",
+    "role": "Verify",
+    "did": "Dec 2: kept 2 changelog entries, held the forum-only known issue",
+    "doing": "Forum source approved by Ryno; waits for check.py to allow the host",
+    "blockers": "check.py SOURCE_HOSTS lacks the forum host (ops PR)"
+  },
+  {
+    "id": "s-2026-12-03-forge",
+    "date": "2026-12-03",
+    "role": "Forge",
+    "did": "Dec 2: #189 trailer check merged, #254 docs/worker.md opened",
+    "doing": "Ship slot: resume #254, then empirical proof rule in CLAUDE.md",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-03-sweep",
+    "date": "2026-12-03",
+    "role": "Sweep",
+    "did": "Dec 2: #253 research notes, evening wrap with no failures",
+    "doing": "This data PR with the Dec 2 wrap note",
+    "blockers": "none"
   }
 ]
