@@ -1131,7 +1131,35 @@
     },
     "notes": [
       "Morning scan, throughput week day 7/7. Usage 6.4%, tempo normal. Changelog now shows 1.4.0 (Nov 30) and 1.6.0 (Dec 1); 2 confirmed entries added, 0 X reads. The Dec 1 scan saw 1.3.0 as newest; when 1.4.0 went up is unknown.",
-      "No new CEO pitch, no huddle. Forum-only known issue (computer not answering) held: forum host not an allowed source. Folds in the Dec 1 evening-wrap note."
+      "No new CEO pitch, no huddle. Forum-only known issue (computer not answering) held: forum host not an allowed source. Folds in the Dec 1 evening-wrap note.",
+      "Evening wrap: #252, #253, #189 merged, all CI and Pages green and live. #254 stalled on the GitHub Actions outage, checks green at 3:50 PM ET. No failures, no AAR."
+    ]
+  },
+  {
+    "id": "2026-12-03-daily",
+    "date": "2026-12-03",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, normal tempo. Changelog checked: newest release still 1.6.0 (Dec 1), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 2 evening-wrap note.",
+      "Dec 2 heartbeat and needs-ceo schedule runs not started by 5 AM ET Dec 3 (the Dec 1 ones ran about 22 h late). Late or dropped is unknown; evening wrap rechecks."
     ]
   }
 ]
