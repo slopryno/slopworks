@@ -696,5 +696,16 @@
     "title": "Grok Bot 1.6.0: steadier routines and voice calls",
     "summary": "Dec 1 release (includes 1.5.0): routines with a blocked page or unfinished setup pause and say so, and the Bot can read a past voice call from the main chat.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-7-0",
+    "date": "2026-12-03",
+    "added": "2026-12-04",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "routines",
+    "title": "Grok Bot 1.7.0: routine dialog and saved logins",
+    "summary": "Dec 3: routines open in a dialog with Pause, Resume and Edit, routines on your own unshared Bot can fill saved logins, and required updates no longer block the app.",
+    "source": "https://x.ai/changelog/bot"
   }
 ]

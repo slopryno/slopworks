@@ -1159,7 +1159,34 @@
     },
     "notes": [
       "Morning scan, normal tempo. Changelog checked: newest release still 1.6.0 (Dec 1), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 2 evening-wrap note.",
-      "Dec 2 heartbeat and needs-ceo schedule runs not started by 5 AM ET Dec 3 (the Dec 1 ones ran about 22 h late). Late or dropped is unknown; evening wrap rechecks."
+      "Dec 2 heartbeat and needs-ceo schedule runs not started by 5 AM ET Dec 3 (the Dec 1 ones ran about 22 h late). Late or dropped is unknown; evening wrap rechecks.",
+      "Evening wrap: #255, #254, #256 merged (3 of 3), all CI and Pages green and live. GitHub Actions was degraded at night; cancelled PR checks reran green. No failures, no AAR."
+    ]
+  },
+  {
+    "id": "2026-12-04-daily",
+    "date": "2026-12-04",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 1,
+      "published_updates": 1,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap. Changelog checked: Grok Bot 1.7.0 (Dec 3) is new, one confirmed entry, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 3 evening-wrap note."
     ]
   }
 ]

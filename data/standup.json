@@ -854,5 +854,53 @@
     "did": "Dec 2: #253 research notes, evening wrap with no failures",
     "doing": "This data PR with the Dec 2 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-04-coordinator",
+    "date": "2026-12-04",
+    "role": "Coordinator",
+    "did": "Dec 3: 3 PRs merged (#255, #254, #256), CI and Pages green",
+    "doing": "3/day cap: this data PR, then item 3 prune and the forum-host ops PR",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-04-scout",
+    "date": "2026-12-04",
+    "role": "Scout",
+    "did": "Dec 3: no new release at 4:54 AM ET, no entries",
+    "doing": "Changelog: Grok Bot 1.7.0 (Dec 3) drafted as one entry",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-04-verify",
+    "date": "2026-12-04",
+    "role": "Verify",
+    "did": "Dec 3: forum known issue held for the check.py host",
+    "doing": "Checked the 1.7.0 entry against the changelog",
+    "blockers": "check.py SOURCE_HOSTS lacks the forum host (ops PR)"
+  },
+  {
+    "id": "s-2026-12-04-shield",
+    "date": "2026-12-04",
+    "role": "Shield",
+    "did": "Dec 2: research notes, no strips needed",
+    "doing": "Privacy pass on the 1.7.0 entry: clean",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-04-forge",
+    "date": "2026-12-04",
+    "role": "Forge",
+    "did": "Dec 3: #254 docs/worker.md merged",
+    "doing": "Item 3: prune CLAUDE.md plus a short pointer (Ryno's Dec 3 pick)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-04-sweep",
+    "date": "2026-12-04",
+    "role": "Sweep",
+    "did": "Dec 3: #256 research notes, evening wrap with no failures",
+    "doing": "This data PR with the Dec 3 wrap note",
+    "blockers": "none"
   }
 ]
