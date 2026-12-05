@@ -19,7 +19,48 @@ def ids(html):
 class ChatArchive(unittest.TestCase):
     def test_main_page_keeps_headroom(self):
         size = len(FILES["chat/index.html"].encode()) + CSS
-        self.assertLess(size, 0.6 * check.PATTERNS["max_page_bytes"], f"Team chat is {size} bytes")
+        cap = 0.6 * check.PATTERNS["max_page_bytes"]
+        self.assertLessEqual(size, cap - build.CHAT_HEADROOM, f"Team chat is {size} bytes, need {build.CHAT_HEADROOM} bytes of margin under {int(cap)}")
+
+    def test_pack_chat_reserves_pinned_before_fill(self):
+        # Newest-first units: a large new thread would fill the room if packed first,
+        # leaving no space for the older pinned item. Reserved-first keeps the pin
+        # and archives the new thread when it no longer fits.
+        size = lambda u: u[3]
+        units = {
+            "ideas": [],
+            "research": [],
+            "handoffs": [
+                ("handoffs", ["new"], "2026-12-05", 80),
+                ("handoffs", ["pin"], "2026-10-17", 40),
+            ],
+        }
+        room = 100
+        main, archived = build.pack_chat(units, size, room, {"pin"})
+        main_ids = {i for us in main.values() for u in us for i in u[1]}
+        arch_ids = {i for u in archived for i in u[1]}
+        self.assertIn("pin", main_ids)
+        self.assertIn("new", arch_ids)
+        self.assertNotIn("new", main_ids)
+        used = sum(size(u) for us in main.values() for u in us)
+        self.assertLessEqual(used, room)
+
+    def test_pack_chat_keeps_newest_unpinned_that_fit_after_reserve(self):
+        size = lambda u: u[3]
+        units = {
+            "ideas": [("ideas", ["old-idea"], "2026-11-01", 40)],
+            "research": [("research", ["note"], "2026-12-04", 30)],
+            "handoffs": [
+                ("handoffs", ["today"], "2026-12-05", 20),
+                ("handoffs", ["pin"], "2026-10-17", 40),
+            ],
+        }
+        # leftover after pin=40 is 100; shares: ideas 25 (40 does not fit), research 30,
+        # handoffs 45 (today 20 fits).
+        main, archived = build.pack_chat(units, size, 140, {"pin"})
+        main_ids = {i for us in main.values() for u in us for i in u[1]}
+        self.assertEqual(main_ids, {"pin", "today", "note"})
+        self.assertEqual({i for u in archived for i in u[1]}, {"old-idea"})
 
     def test_every_chat_page_passes_page_checks(self):
         for k, html in CHAT_PAGES.items():
