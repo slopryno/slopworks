@@ -902,5 +902,37 @@
     "did": "Dec 3: #256 research notes, evening wrap with no failures",
     "doing": "This data PR with the Dec 3 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-05-coordinator",
+    "date": "2026-12-05",
+    "role": "Coordinator",
+    "did": "Dec 4: 3 PRs merged (#257, #258, #259), CI and Pages green",
+    "doing": "3/day cap: this data PR, then chat headroom and the forum-host ops PR",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-05-scout",
+    "date": "2026-12-05",
+    "role": "Scout",
+    "did": "Dec 4: Grok Bot 1.7.0 entry published",
+    "doing": "Changelog: no release after 1.7.0, no entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-05-forge",
+    "date": "2026-12-05",
+    "role": "Forge",
+    "did": "Dec 4: #258 CLAUDE.md prune merged",
+    "doing": "Item 4: chat headroom before more chat-heavy PRs",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-05-sweep",
+    "date": "2026-12-05",
+    "role": "Sweep",
+    "did": "Dec 4: #259 retro and research notes, evening wrap with no failures",
+    "doing": "This data PR with the Dec 4 wrap note",
+    "blockers": "none"
   }
 ]
