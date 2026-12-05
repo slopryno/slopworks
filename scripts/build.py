@@ -77,8 +77,10 @@ GROUPS = [("Leadership and Strategy", ["Coordinator", "Strategy", "Scoutmaster",
           ("Architecture and Development", ["Atlas", "Forge", "Polish"]),
           ("Quality and Governance", ["Lens", "Trial", "Shield", "Critic", "Advisor"]),
           ("Operations and Measurement", ["Sweep", "Analyst", "Gamemaster"])]
-CHAT_TARGET = 0.5  # main Team chat page and each archive page aim for half the page-weight budget (HTML + CSS)
+CHAT_TARGET = 0.5  # each archive page aims for half the page-weight budget (HTML + CSS)
 CHAT_OVERHEAD = 9000  # header, nav, intro, footer, legend, archive list
+CHAT_PACK_SLACK = 1500  # CHAT_OVERHEAD undercounts jump nav, section intros, and the archive list
+CHAT_HEADROOM = 4096  # bytes kept under test_main_page_keeps_headroom (0.6 * budget + CSS in the build dict)
 CHAT_SHARES = {"ideas": 0.25, "research": 0.3, "handoffs": 0.45}
 OPEN_IDEAS = {"pitched", "yes", "needs-ceo", "advised"}
 BADGE = {"pitched": "open", "needs-ceo": "ceo", "advised": "ceo"}
@@ -493,6 +495,32 @@ def rollover(units, size, target, keep=1, hard=None):
     return main, parts
 
 
+def pack_chat(units, size, room, pinned, shares=None):
+    """Reserve pinned Team chat units first, then fill remaining room with newest unpinned ones.
+
+    units: {kind: [unit, ...]} newest first. Each unit is (kind, ids, date, ...); pin membership
+    is by id. Case-file anchors and open ideas always stay on the main page. Remaining room is
+    split by CHAT_SHARES so one kind cannot crowd out the others. Once an unpinned unit does not
+    fit, older unpinned units of that kind archive too. If pinned units alone exceed `room`, they
+    still stay and no unpinned units are added.
+    """
+    shares = shares or CHAT_SHARES
+    pin = {kind: [u for u in us if set(u[1]) & pinned] for kind, us in units.items()}
+    rest = {kind: [u for u in us if not (set(u[1]) & pinned)] for kind, us in units.items()}
+    leftover = max(room - sum(size(u) for us in pin.values() for u in us), 0)
+    main, archived = {}, []
+    for kind, share in shares.items():
+        left, keep, full = int(leftover * share), list(pin.get(kind, [])), False
+        for u in rest.get(kind, []):
+            if not full and size(u) <= left:
+                keep.append(u); left -= size(u)
+            else:
+                full = True
+                archived.append(u)
+        main[kind] = keep
+    return main, archived
+
+
 def type_filter(types, label_text="Filter by type"):
     """The #33 chips, for items that carry one or more types in data-type (CSS only: anchors, :target, :has())."""
     opts = [("all", "All")] + types
@@ -674,19 +702,13 @@ def build():
     sbody = (f'<h2 id="standup">Standup · <time datetime="{last_day}">{last_day}</time></h2><ul class="chat">' + "".join(
         f'<li class="msg">{avatar(x["role"], "../")}<div><strong class="who" style="--c:{color(x["role"])}">{e(x["role"])}</strong><br>Did: {e(x["did"])}<br>Doing: {e(x["doing"])}<br>Blockers: {e(x["blockers"])}</div></li>' for x in today) + "</ul>"
         if today else f"<h2 id=standup>Standup</h2><p class=empty>No standup yet today. The daily run (around {RUN_TIME}) opens with one line per role that has something new.</p>")
-    room = max(page_target - CHAT_OVERHEAD - len(sbody.encode()), 0)
-    main_units, archived = {}, []
-    for kind, share in CHAT_SHARES.items():
-        left, keep, full = int(room * share), [], False
-        for u in units[kind]:
-            if set(u[1]) & pinned:
-                keep.append(u); left -= size(u)
-            elif not full and size(u) <= left:
-                keep.append(u); left -= size(u)
-            else:
-                full = True
-                archived.append(u)
-        main_units[kind] = keep
+    # Main page: reserve pinned bytes first, then fill newest unpinned, and keep
+    # CHAT_HEADROOM under the 0.6 test. Archive pages still pack to page_target.
+    # sheets.css is emitted later in this run; the file on disk is the same stylesheet.
+    test_css = (SITE / "sheets.css").stat().st_size
+    main_html_cap = int(budget * 0.6) - test_css - CHAT_HEADROOM
+    room = max(main_html_cap - CHAT_OVERHEAD - CHAT_PACK_SLACK - len(sbody.encode()), 0)
+    main_units, archived = pack_chat(units, size, room, pinned)
     # Archive pages: by month of the item, filled oldest first so an item's page stays put as new items roll in.
     parts = []
     for month in sorted({u[2][:7] for u in archived}):
