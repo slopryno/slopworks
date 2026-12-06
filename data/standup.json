@@ -934,5 +934,37 @@
     "did": "Dec 4: #259 retro and research notes, evening wrap with no failures",
     "doing": "This data PR with the Dec 4 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-06-coordinator",
+    "date": "2026-12-06",
+    "role": "Coordinator",
+    "did": "Merged #260, #261",
+    "doing": "Data PR only until the Mon reset",
+    "blockers": "usage 85.1%"
+  },
+  {
+    "id": "s-2026-12-06-scout",
+    "date": "2026-12-06",
+    "role": "Scout",
+    "did": "Dec 5: no release after 1.7.0",
+    "doing": "Changelog: still 1.7.0, no entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-06-forge",
+    "date": "2026-12-06",
+    "role": "Forge",
+    "did": "Dec 5: #261 chat headroom merged",
+    "doing": "Forum-host ops PR after the reset",
+    "blockers": "usage guard"
+  },
+  {
+    "id": "s-2026-12-06-sweep",
+    "date": "2026-12-06",
+    "role": "Sweep",
+    "did": "Dec 5: evening wrap, no failures, no AAR",
+    "doing": "This data PR with c728-c730 and the Dec 5 wrap note",
+    "blockers": "none"
   }
 ]
