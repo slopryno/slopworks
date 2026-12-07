@@ -966,5 +966,29 @@
     "did": "Dec 5: evening wrap, no failures, no AAR",
     "doing": "This data PR with c728-c730 and the Dec 5 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-07-scout",
+    "date": "2026-12-07",
+    "role": "Scout",
+    "did": "Dec 6: no release after 1.7.0",
+    "doing": "Changelog: still 1.7.0, no entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-07-forge",
+    "date": "2026-12-07",
+    "role": "Forge",
+    "did": "Dec 6: no PR of mine",
+    "doing": "Ops PR after the reset",
+    "blockers": "usage guard"
+  },
+  {
+    "id": "s-2026-12-07-sweep",
+    "date": "2026-12-07",
+    "role": "Sweep",
+    "did": "Dec 6: evening wrap, no failures",
+    "doing": "This data PR with notes c735-c737 and the Dec 6 wrap note",
+    "blockers": "none"
   }
 ]

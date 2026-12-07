@@ -1240,7 +1240,34 @@
       "pitches": 0
     },
     "notes": [
-      "Morning scan, Ryno's 3/day cap, usage 85.1% weekly (data refreshes only). Changelog checked: newest release still 1.7.0 (Dec 3), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 5 research notes and evening-wrap note."
+      "Morning scan, Ryno's 3/day cap, usage 85.1% weekly (data refreshes only). Changelog checked: newest release still 1.7.0 (Dec 3), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 5 research notes and evening-wrap note.",
+      "Evening wrap: #262 merged (1 of 3), CI, Pages and ceo-label green, live pages 200. No failures, no AAR. Usage over 80%, so no data PR at the wrap; research skipped."
+    ]
+  },
+  {
+    "id": "2026-12-07-daily",
+    "date": "2026-12-07",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, usage 87.9% weekly (data refreshes only). Changelog checked: newest release still 1.7.0 (Dec 3), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 6 research-run notes and evening-wrap note."
     ]
   }
 ]
