@@ -990,5 +990,29 @@
     "did": "Dec 6: evening wrap, no failures",
     "doing": "This data PR with notes c735-c737 and the Dec 6 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-08-scout",
+    "date": "2026-12-08",
+    "role": "Scout",
+    "did": "Dec 7: no release after 1.7.0",
+    "doing": "Changelog: still 1.7.0, no entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-08-forge",
+    "date": "2026-12-08",
+    "role": "Forge",
+    "did": "Dec 7: no PR of mine (usage guard)",
+    "doing": "Forum-host ops PR and queue items in ship slots",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-08-sweep",
+    "date": "2026-12-08",
+    "role": "Sweep",
+    "did": "Dec 7: research notes c742-c744",
+    "doing": "This data PR with the Dec 7 notes",
+    "blockers": "Dec 7 evening wrap status unknown"
   }
 ]
