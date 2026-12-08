@@ -3,9 +3,9 @@
   "effective": "2026-10-18T08:35-04:00",
   "limits": {
     "normal": {
-      "prs_per_day": 18,
-      "sprints_per_day": 3,
-      "prs_per_sprint": 6
+      "prs_per_day": 3,
+      "sprints_per_day": 1,
+      "prs_per_sprint": 3
     },
     "slowed": {
       "prs_per_day": 3,

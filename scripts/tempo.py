@@ -1,7 +1,9 @@
 """Standing tempo with an automatic slowdown (i44, Ryno 2026-10-18 8:35 AM ET).
 
-Normal: up to 6 PRs a sprint and 3 sprints a day, so at most 18 merged PRs a day.
-Slowed: 1 sprint of 3 PRs a day. Any revert, CI failure on main, failed deploy, or incident or data-correction AAR
+i44 set Normal at up to 6 PRs a sprint and 3 sprints a day (18 merged PRs a day) and Slowed at 1 sprint of 3 PRs a day.
+From Dec 3, 2026 9:10 AM ET (Ryno: "Back to 3/day", confirmed Dec 8, 2026 7:46 AM ET: "Yes, set tempo.json to 3/day")
+Normal is also 1 sprint of 3 PRs a day, so at most 3 merged PRs an ET day in either mode (see LIMIT_CHANGES).
+Any revert, CI failure on main, failed deploy, or incident or data-correction AAR
 trips it (each of those gets a same-day AAR, so the AAR record is the trigger). The trip happens when the AAR's
 change PR merges. It stays slowed until 10 clean PRs merge after the latest trip; a new trip resets the count.
 On the trip day, only PRs merged after the trip count toward the slowed day's 3 (through Oct 18). From Oct 19 on
@@ -21,10 +23,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TRIPS = ("revert", "failed-deploy", "ci-main", "incident", "data-correction")  # not oath-miss (or ci-pr, block-upheld, post-deploy-check)
-LIMITS = {"normal": {"prs_per_day": 18, "sprints_per_day": 3, "prs_per_sprint": 6},
-          "slowed": {"prs_per_day": 3, "sprints_per_day": 1, "prs_per_sprint": 3}}
-CLEAN_NEEDED = 10
 EFFECTIVE = "2026-10-18T08:35-04:00"  # Ryno's decision (i44); earlier days aren't held to it
+I44_LIMITS = {"normal": {"prs_per_day": 18, "sprints_per_day": 3, "prs_per_sprint": 6},
+              "slowed": {"prs_per_day": 3, "sprints_per_day": 1, "prs_per_sprint": 3}}
+# Standing caps by start time, oldest first (add-only in spirit: a later CEO pick appends a row, never edits one).
+# Each merged PR is judged against the caps in force when it merged, so a new cap never rewrites earlier days.
+LIMIT_CHANGES = [
+    (EFFECTIVE, I44_LIMITS),
+    ("2026-12-03T09:10-05:00", {"normal": {"prs_per_day": 3, "sprints_per_day": 1, "prs_per_sprint": 3},
+                                "slowed": {"prs_per_day": 3, "sprints_per_day": 1, "prs_per_sprint": 3}}),
+]
+
+
+def limits_at(when):
+    """The standing caps {normal, slowed} in force at ISO `when` (an ET timestamp)."""
+    from datetime import datetime as dt
+    at = dt.fromisoformat(when)
+    lim = LIMIT_CHANGES[0][1]
+    for start, l in LIMIT_CHANGES:
+        if dt.fromisoformat(start) <= at:
+            lim = l
+    return lim
+
+
+LIMITS = LIMIT_CHANGES[-1][1]  # the standing caps in force now; earlier caps stay in LIMIT_CHANGES for judging earlier PRs
+CLEAN_NEEDED = 10
 WHOLE_DAY_FROM = "2026-10-19"  # loophole fix: from this ET day, a trip no longer resets the day's count
 PENDING = "9999-12-31T23:59-04:00"    # an AAR whose change PR hasn't merged yet trips "now"
 OVERRIDES = "data/ceo_overrides.json"  # add-only CEO records that lift the slowdown for named branches until they expire
@@ -128,17 +151,18 @@ def violations(wins, aars, overrides=None, excused=None, windows=None):
             continue
         mode, last, _ = state_at(prs, tr, m)
         used = used_on(prs, mode, last, m[:10], m)
-        w = open_window(windows, tr, m) if used >= LIMITS[mode]["prs_per_day"] else None
+        lim = limits_at(m)  # the standing caps in force when this PR merged
+        w = open_window(windows, tr, m) if used >= lim[mode]["prs_per_day"] else None
         if w:
             if excused is not None:
                 excused.append(f"#{n} merged {m} as PR {used + 1} of the day, inside {w['id']} (no ceiling, gates only; {w['by']}, {w['at']})")
             continue
-        o = lifted(overrides, prs, last, m) if mode == "slowed" and used >= LIMITS[mode]["prs_per_day"] else None
-        if o and used < LIMITS["normal"]["prs_per_day"]:
+        o = lifted(overrides, prs, last, m) if mode == "slowed" and used >= lim[mode]["prs_per_day"] else None
+        if o and used < lim["normal"]["prs_per_day"]:
             if excused is not None:
                 excused.append(f"#{n} merged {m} as PR {used + 1} of the day, over the slowed limit, under {o['id']} ({o['by']}, {o['at']})")
-        elif used >= LIMITS[mode]["prs_per_day"]:
-            out.append(f"#{n} merged {m} as PR {used + 1} of the day in {mode} mode (limit {LIMITS[mode]['prs_per_day']})")
+        elif used >= lim[mode]["prs_per_day"]:
+            out.append(f"#{n} merged {m} as PR {used + 1} of the day in {mode} mode (limit {lim[mode]['prs_per_day']})")
     return out
 
 
@@ -166,19 +190,20 @@ def today(wins, aars, now, branch=None, overrides=None, windows=None):
     removes the daily ceiling (limit NO_CEILING) until it expires or a trip ends it (see open_window)."""
     prs, tr = merged(wins), trips(wins, aars)
     when = now.isoformat(timespec="minutes")
+    lim = limits_at(when)
     if any(t[0] == PENDING for t in tr):  # the AAR rides in an unmerged PR: slowed from now
         day = when[:10]
         used = sum(1 for _, m in prs if m[:10] == day and m < when) if day >= WHOLE_DAY_FROM else 0
-        return "slowed", used, LIMITS["slowed"]["prs_per_day"]
+        return "slowed", used, lim["slowed"]["prs_per_day"]
     w = open_window(load_windows() if windows is None else windows, tr, when)
     if w:
         return f"no ceiling, gates only ({w['id']})", sum(1 for _, m in prs if m[:10] == when[:10] and m < when), NO_CEILING
     mode, last, _ = state_at(prs, tr, when)
-    used, limit = used_on(prs, mode, last, when[:10], when), LIMITS[mode]["prs_per_day"]
+    used, limit = used_on(prs, mode, last, when[:10], when), lim[mode]["prs_per_day"]
     if mode == "slowed" and used >= limit and branch:
         o = lifted(load_overrides() if overrides is None else overrides, prs, last, when, branch)
         if o:
-            return f"slowed, lifted for {branch} by {o['id']}", used, LIMITS["normal"]["prs_per_day"]
+            return f"slowed, lifted for {branch} by {o['id']}", used, lim["normal"]["prs_per_day"]
     return mode, used, limit
 
 
