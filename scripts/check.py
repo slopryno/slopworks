@@ -19,6 +19,11 @@ ALLOWED_EMAILS = {e.lower() for e in ALLOW["emails"]}
 CSS_AT_RULES = {"media", "font", "keyframes", "import", "supports", "charset", "page", "layer", "container", "namespace"}
 CSS_AT_RULES |= {"view-transition"}
 SOURCE_HOSTS = ("x.com", "github.com", "grokbot.com", "grok.com", "x.ai")
+# Forum threads count only for reported known issues with a staff reply (Ryno's yes, Dec 2 2026 7:00 AM ET; data PRs
+# record staff_reply after scripts/forum.py reads every post). Added on its own line so the original list stays untouched.
+SOURCE_HOSTS += ("forum.cursor.com",)
+FORUM_HOST = "forum.cursor.com"
+FORUM_THREAD = re.compile(r"/t/(?:[a-z0-9-]+/)?\d+")
 DATA_FILES = ["updates", "issues", "runs", "chat", "design_backlog", "state", "schedule"]
 DATA_FILES += ["standup", "ideas"]
 DATA_FILES += ["wins"]
@@ -87,7 +92,24 @@ def bad_source(url):
         return f"host {host} is not an allowed public source"
     if host == "x.com" and not re.fullmatch(r"/[A-Za-z0-9_]{1,15}/status/\d+", u.path):
         return "x.com source must be a post URL"
+    if host == FORUM_HOST and not FORUM_THREAD.fullmatch(u.path):
+        return "forum.cursor.com source must be a thread URL (/t/<slug>/<id>)"
     return ""
+
+
+def forum_source_errors(name, entry, key):
+    """A forum thread is a source only for a reported known issue whose staff reply scripts/forum.py has confirmed."""
+    url = entry.get(key) or ""
+    if (urllib.parse.urlparse(url).hostname or "").lower() != FORUM_HOST:
+        return []
+    where = f"data/{name}.json {entry.get('id')}: {key}"
+    if name != "issues" or key != "source":
+        return [f"{where} forum threads only source a known issue's source, not {name} {key}"]
+    if entry.get("status") != "reported":
+        return [f"{where} a forum thread only supports status reported, not {entry.get('status')}"]
+    if entry.get("staff_reply") is not True:
+        return [f"{where} forum thread needs staff_reply: true (run scripts/forum.py staff <url>)"]
+    return []
 
 
 def live_link_errors(urls):
@@ -104,6 +126,21 @@ def live_link_errors(urls):
                 errs.append(f"dead source ({e.code}): {url}")
         except Exception as e:  # network hiccup: warn, don't fail
             print(f"warning: could not reach {url}: {e}")
+    return errs
+
+
+def forum_live_errors(urls):
+    """LINKCHECK only: re-read each forum thread and fail if no reply carries the forum's staff flag any more."""
+    import forum
+    errs = []
+    for url in sorted(set(urls)):
+        if (urllib.parse.urlparse(url).hostname or "").lower() != FORUM_HOST:
+            continue
+        try:
+            if not forum.staff_reply(url)["staff_reply"]:
+                errs.append(f"forum thread has no staff reply: {url}")
+        except Exception as e:  # network hiccup: warn, don't fail (same as live_link_errors)
+            print(f"warning: could not read forum thread {url}: {e}")
     return errs
 
 
@@ -1875,8 +1912,10 @@ def run_repo():
                     urls.append(e[key])
                     if bad_source(e[key]):
                         errs.append(f"data/{name}.json {e.get('id')}: {key} {bad_source(e[key])}")
+                    errs += forum_source_errors(name, e, key)
     if os.environ.get("LINKCHECK") == "1":
         errs += live_link_errors(urls)
+        errs += forum_live_errors(urls)
     for f in files:
         if blocked_file(f):
             errs.append(f"{f}: this file type must never be committed")
