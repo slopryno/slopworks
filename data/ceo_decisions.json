@@ -97,5 +97,14 @@
     "applied_at": "2026-11-13T04:01-05:00",
     "evidence": "https://github.com/slopryno/slopworks/pull/197#issuecomment-6848586424",
     "authority": "Ryno (CEO), 2026-10-19 5:28 PM ET, Slopbot chat: \"EA applies ceo-approved only after my explicit yes in chat, quoted on the PR\""
+  },
+  {
+    "pr": 265,
+    "quote": "Yes, set tempo.json to 3/day",
+    "said_at": "2026-12-08T07:46-05:00",
+    "where": "Slopbot 1:1 chat; his earlier pick, 2026-12-03 9:10 AM ET: \"Back to 3/day\"",
+    "applied_by": "Ryno (CEO)",
+    "applied_at": "2026-12-08T07:46-05:00",
+    "evidence": "https://github.com/slopryno/slopworks/pull/265"
   }
 ]
