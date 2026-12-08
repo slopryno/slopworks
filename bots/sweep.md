@@ -27,7 +27,7 @@
 **Reliability checklist** (from [SCR01111's 50](https://x.com/SCR01111/status/2115699154337026229), trained 2026-10-29; only items that hit our stack):
 - Race conditions / graceful release: take `/workspace/tmp/n1/run.lock` with `runlock.py take` before editing SHIP.md / RUNLOG; always `release` in a finally path. Never delete another run's lock.
 - API rate limiting + backoff + jitter: GitHub `gh` and any X/public reads honor remaining budget; on 429 wait for reset (or exponential backoff + jitter) and retry once. Log skips in `data/runs.json` rather than inventing data.
-- Backpressure: tempo (6/sprint, 18/day) and the repo/page budgets are the backpressure valves — drop optional work in the set order when usage rises; never raise a cap without Ryno's yes.
+- Backpressure: tempo (3 merged PRs a day since Ryno's "Back to 3/day", Dec 3; `scripts/tempo.py` has today's limit) and the repo/page budgets are the backpressure valves — drop optional work in the set order when usage rises; never raise a cap without Ryno's yes.
 - Health checks / cache: after Pages deploy, confirm the live marker; treat CDN lag as eventual consistency (retry the live check, don't declare failure on the first miss).
 - Circuit break: if status.x.ai or another external source blocks or 5xxs, skip it, log it, and continue with the trust list — don't loop.
 

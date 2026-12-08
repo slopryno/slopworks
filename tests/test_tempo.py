@@ -107,6 +107,35 @@ class Records(unittest.TestCase):
         self.assertIn(f"<strong>Pace: {t['mode']}</strong>", hood)
 
 
+class BackToThreeADay(unittest.TestCase):
+    """Ryno 2026-12-03 9:10 AM ET: "Back to 3/day"; confirmed 2026-12-08 7:46 AM ET: "Yes, set tempo.json to 3/day".
+    From that time Normal is 3 merged PRs an ET day too. Earlier PRs keep the caps in force when they merged."""
+    at = lambda self, *a: datetime(*a, tzinfo=ET)
+    dec = staticmethod(lambda n, hhmm: {"number": n, "merged": f"2026-12-08T{hhmm}-05:00"})
+
+    def test_the_committed_tempo_record_says_3_in_both_modes(self):
+        t = json.loads((ROOT / "data/tempo.json").read_text())
+        self.assertEqual(t["limits"]["normal"], {"prs_per_day": 3, "sprints_per_day": 1, "prs_per_sprint": 3})
+        self.assertEqual(t["limits"]["slowed"]["prs_per_day"], 3)
+
+    def test_todays_limit_is_3_from_the_pick_on(self):
+        self.assertEqual(tempo.today([], [], self.at(2026, 12, 8, 8), None, [], [])[::2], ("normal", 3))
+        self.assertEqual(tempo.today([], [], self.at(2026, 12, 3, 9, 10), None, [], [])[2], 3)
+        self.assertEqual(tempo.today([], [], self.at(2026, 12, 3, 9, 9), None, [], [])[2], 18)  # before the pick: i44
+
+    def test_bot_refuses_the_4th_pr_of_the_day(self):
+        wins = [self.dec(n, f"0{n}:00") for n in (1, 2, 3)]
+        self.assertEqual(bot.tempo_gate(wins[:2], [], self.at(2026, 12, 8, 8))[1:], (2, 3))
+        with self.assertRaisesRegex(bot.Refused, "normal mode allows 3 merged PRs today and 3 already count"):
+            bot.tempo_gate(wins, [], self.at(2026, 12, 8, 8))
+
+    def test_earlier_days_keep_the_i44_caps(self):
+        wins = [pr(n, f"28T{n:02d}:00") for n in range(1, 9)]  # 8 merged Oct 28, normal mode, under i44's 18
+        self.assertEqual(tempo.violations(wins, [], [], None, []), [])
+        later = wins + [self.dec(100 + n, f"0{n}:00") for n in (1, 2, 3, 4)]  # 4 merged Dec 8 (#101-#104): #104 is over 3
+        self.assertEqual([v.split()[0] for v in tempo.violations(later, [], [], None, [])], ["#104"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -5,7 +5,7 @@ Every number comes from records: data/wins.json (merged PRs with open and merge 
 wins.py writes data/metrics.json; tests recompute it. Trends compare the newest day with the day before, using rates per
 10 merged PRs where volume differs, and say so plainly: there are only a few days of history.
 """
-import json, re, statistics
+import json, re, statistics, tempo
 from datetime import datetime
 from html import escape as e
 from pathlib import Path
@@ -180,7 +180,7 @@ def render(m, up="../"):
            (t["reverts"], "reverts", "Merged PRs titled Revert.", "data/wins.json"),
            (t["aars"], "AARs", f"After-action reviews; {t['escaped']} were incidents or data corrections.", "data/aars.json"),
            (t["blocks"], "Blocks upheld", "A reviewer stopped a merge and was proven right.", "data/aars.json"),
-           (m["pace"]["mode"], "pace", f'Slowed until {m["pace"]["clean_needed"]} clean PRs; {m["pace"]["clean_prs"]} so far.' if m["pace"]["mode"] == "slowed" else "Up to 18 merged PRs a day.", "data/tempo.json")]
+           (m["pace"]["mode"], "pace", f'Slowed until {m["pace"]["clean_needed"]} clean PRs; {m["pace"]["clean_prs"]} so far.' if m["pace"]["mode"] == "slowed" else f"Up to {tempo.LIMITS['normal']['prs_per_day']} merged PRs a day.", "data/tempo.json")]
     out = ['<ul class="nums">' + "".join(f'<li><strong>{e(str(v))}</strong> <span class="lbl-n">{e(l)}</span><details><summary>What it counts</summary><p class="def">{e(d)} Source: {src(f)}</p></details></li>' for v, l, d, f in big) + "</ul>"]
     out.append(goals_html(m, src))  # i60
     n, newest = m["days_of_history"], nice(m["newest_day"])
