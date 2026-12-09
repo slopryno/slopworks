@@ -416,6 +416,60 @@ def coauthor_text_errors(text, where):
             for _ in coauthor_trailer_hits(text)]
 
 
+# ---------- empirical proof (CLAUDE.md "Empirical proof"; SHIP queue item 5): additions only ----------
+# A PR whose title or body claims a speedup, a slowdown or a perf fix must carry repeated-run numbers:
+# a "Baseline:" line and a "Runs:" (or "After:") line with at least 3 numbers each, and a "Spread:" line.
+# #241 reported one run per side on the 8-core box; CI then got slower (#242). One run is not proof.
+PROOF_MIN_RUNS = 3
+_PROOF_ALWAYS = re.compile(
+    r"\bspeed[- ]?ups?\b|\bsped up\b|\bspeeds? up\b"
+    r"|\bperf(?:ormance)?[- ](?:fix(?:es|ed)?|regressions?|improvements?|wins?)\b"
+    r"|\b\d+(?:\.\d+)?\s*(?:x|\u00d7|%)\s*(?:faster|slower)\b", re.I)
+_PROOF_WORD = re.compile(r"\b(?:faster|slower|slow[- ]?downs?|slows? down)\b", re.I)
+_PROOF_CONTEXT = re.compile(
+    r"\b(?:ci|tests?|suite|builds?|preflight|page ?loads?|load times?|run ?times?|runtimes?|latency"
+    r"|audit|query|queries|render(?:s|ing)?|steps?|seconds?|ms|\d+(?:\.\d+)?\s*s)\b", re.I)
+_PROOF_TEMPO = re.compile(r"\btempo\b|\bAARs?\b|\btrips?\b|\blift(?:s|ed|ing)? the slowdown\b|\blift-slowdown\b", re.I)
+_PROOF_NUM = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+
+
+def perf_claims(text):
+    """Return the phrases in text that claim a speedup, a slowdown or a perf fix (tempo slowdowns are not perf)."""
+    hits = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text or ""):
+        hits += [m.group(0) for m in _PROOF_ALWAYS.finditer(sentence)]
+        if _PROOF_TEMPO.search(sentence):
+            continue
+        if _PROOF_CONTEXT.search(sentence):
+            hits += [m.group(0) for m in _PROOF_WORD.finditer(sentence)]
+    return hits
+
+
+def _proof_numbers(body, labels):
+    best = 0
+    for m in re.finditer(rf"^[\s*_>-]*(?:{labels})[*_]*\s*:(.*)$", body or "", re.M | re.I):
+        best = max(best, len(_PROOF_NUM.findall(m.group(1))))
+    return best
+
+
+def perf_proof_errors(title, body, where="PR"):
+    """A perf claim in the title or body needs Baseline/Runs lines with >= 3 numbers each and a Spread line."""
+    claims = perf_claims(title) + perf_claims(body)
+    if not claims:
+        return []
+    errs = []
+    if _proof_numbers(body, "baseline") < PROOF_MIN_RUNS:
+        errs.append(f"a 'Baseline:' line with at least {PROOF_MIN_RUNS} run numbers")
+    if _proof_numbers(body, "runs|after") < PROOF_MIN_RUNS:
+        errs.append(f"a 'Runs:' (or 'After:') line with at least {PROOF_MIN_RUNS} run numbers")
+    if _proof_numbers(body, "spread") < 1:
+        errs.append("a 'Spread:' line with the range or deviation")
+    if not errs:
+        return []
+    return [f"{where}: claims {claims[0]!r} without repeated-run proof (CLAUDE.md Empirical proof); add "
+            + "; ".join(errs)]
+
+
 def coauthor_commit_errors(base=None, head=None):
     """Fail when a commit in base..head carries any Co-authored-by trailer (PR range only)."""
     if not base or not head:
@@ -2054,6 +2108,7 @@ def run_review_gate():
     errs += lens_derived_errors(comments)
     errs += coauthor_text_errors(pr.get("title") or "", f"PR {os.environ.get('PR', '?')} title")
     errs += coauthor_text_errors(pr.get("body") or "", f"PR {os.environ.get('PR', '?')} body")
+    errs += perf_proof_errors(pr.get("title") or "", pr.get("body") or "", f"PR {os.environ.get('PR', '?')}")
     errs += coauthor_commit_errors(base, head)
     repeat = {r: n for r, n in block_count(comments).items() if n >= 2}
     if repeat:
