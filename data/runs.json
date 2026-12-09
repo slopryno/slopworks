@@ -1293,7 +1293,36 @@
       "pitches": 0
     },
     "notes": [
-      "Morning scan, Ryno's 3/day cap, weekly usage 0.1% after the Dec 7 reset. Changelog checked: newest release still 1.7.0 (Dec 3), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 7 research-run notes."
+      "Morning scan, Ryno's 3/day cap, weekly usage 0.1% after the Dec 7 reset. Changelog checked: newest release still 1.7.0 (Dec 3), no new entries, 0 X reads. No new CEO pitch, no huddle. Folds in the Dec 7 research-run notes.",
+      "Research rotation (Polish, Pixel, Advocate) ran at 0.7% weekly usage. The Dec 7 Monday planning, pitch calls and Polish deep audit (flat, 3 cues still open) ran today; chat c749-c759.",
+      "Evening wrap: #264, #265 and #266 merged (3 of 3), CI, Pages and ceo-label green, live pages 200, Trial after posted. No failures, no AAR. At 3 of 3, so no data PR; the Dec 8 research notes waited for the next day."
+    ]
+  },
+  {
+    "id": "2026-12-09-daily",
+    "date": "2026-12-09",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 2,
+      "published_updates": 1,
+      "published_issues": 1,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 1,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, weekly usage 37.9%. Changelog: new Grok Bot 1.9.0 (Dec 8, includes 1.8.0), one update entry. Forum feed read. Known issue: bot computer freezes or stops answering, reported with staff reply. 0 X reads. No new CEO pitch, no huddle.",
+      "Folds in the Dec 8 research notes (c749-c759) and the Dec 8 evening-wrap note."
     ]
   }
 ]
