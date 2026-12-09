@@ -1322,7 +1322,8 @@
     },
     "notes": [
       "Morning scan, Ryno's 3/day cap, weekly usage 37.9%. Changelog: new Grok Bot 1.9.0 (Dec 8, includes 1.8.0), one update entry. Forum feed read. Known issue: bot computer freezes or stops answering, reported with staff reply. 0 X reads. No new CEO pitch, no huddle.",
-      "Folds in the Dec 8 research notes (c749-c759) and the Dec 8 evening-wrap note."
+      "Folds in the Dec 8 research notes (c749-c759) and the Dec 8 evening-wrap note.",
+      "Research rotation (Shield, Trial, Critic) ran at 41.3% weekly usage. The monthly roadmap review, architecture review and repo hygiene check deferred from Dec 7 ran today; the State of Slopworks page goes to Monday planning. Chat c765-c775."
     ]
   }
 ]
