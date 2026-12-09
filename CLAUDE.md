@@ -34,7 +34,7 @@ The daily PR limit and slowdown are computed by `scripts/tempo.py` (written to `
 
 ## Empirical proof
 
-A speed, perf, or "fixed it" claim needs repeated-run numbers against a same-method baseline (report the spread), never one run. A CI check for this is planned; until then it is on the maker.
+A speed, perf, or "fixed it" claim needs repeated-run numbers against a same-method baseline (report the spread), never one run. CI's review-gate enforces it (`check.py` `perf_proof_errors`): a PR whose title or body claims a speedup, slowdown or perf fix needs `Baseline:` and `Runs:` (or `After:`) lines with at least 3 run numbers each, plus a `Spread:` line.
 
 ## Local notes
 
