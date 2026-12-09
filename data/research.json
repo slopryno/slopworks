@@ -1932,5 +1932,75 @@
       "https://en.wikipedia.org/wiki/Campbell%27s_law",
       "https://slopryno.com/team/"
     ]
+  },
+  {
+    "id": "r-polish-2026-12-08-focus-not-obscured",
+    "date": "2026-12-08",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-07",
+    "question": "Can our fixed bottom tab bar hide the link a keyboard user has focused (WCAG 2.4.11)?",
+    "outcome": "no-change",
+    "finding": "No. Tabbing home, team, chat, receipts and updates at 390 (411 focus stops) found 0 focused items covered or off screen. tabs.css already sets scroll-padding-bottom to the bar height plus the safe area, the W3C's technique C43. No change; re-test if the bar changes.",
+    "facts": [
+      "W3C technique C43 (CSS scroll-padding) is sufficient for 2.4.11 and 2.4.12 Focus Not Obscured: it keeps links that a fixed-position component would cover reachable.",
+      "MDN: scroll-padding insets the scrollport's optimal viewing region to make room for fixed toolbars; Baseline widely available since April 2021.",
+      "Live site Dec 8, headless Chrome 390x844, Tab key: home 64, team 33, chat 74, receipts 120, updates 120 stops; 0 covered (elementFromPoint at the focus centre), 0 off screen. tabs.css sets html scroll-padding-bottom to 4.5rem plus the bottom safe area."
+    ],
+    "inferences": [
+      "Headless Chrome scrolls focus into view like desktop Chrome; Safari on iOS wasn't tested, so that's the remaining gap."
+    ],
+    "evidence": [
+      "https://www.w3.org/WAI/WCAG22/Techniques/css/C43",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-12-08-safe-area-viewport-fit",
+    "date": "2026-12-08",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "verified",
+    "fresh_until": "2027-01-07",
+    "question": "Does the tab bar's env(safe-area-inset-bottom) padding do anything with our viewport meta?",
+    "outcome": "no-change",
+    "finding": "Not today, and that's fine. Our viewport meta has no viewport-fit, so the page isn't drawn under notches or the home bar and the insets have nothing to clear. Adding cover would mean padding every edge. No change; the env() fallback stays as a guard.",
+    "facts": [
+      "MDN env(): safe-area-inset-* are the safe distances from the viewport's inset edges, 0 when the viewport is a rectangle; Baseline widely available since January 2020.",
+      "MDN viewport meta: viewport-fit is auto, contain or cover; cover fills the device display, and the safe area insets are recommended with it.",
+      "site/index.html and site/team/index.html: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">; site/tabs.css pads .tabs with env(safe-area-inset-bottom,0px)."
+    ],
+    "inferences": [
+      "Not tested on a real notched iPhone, so confidence is medium."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/env",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+    ]
+  },
+  {
+    "id": "r-advocate-2026-12-08-computers-frozen",
+    "date": "2026-12-08",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2026-12-22",
+    "question": "What are readers publicly struggling with about Grok Bot this week?",
+    "outcome": "finding",
+    "finding": "Bot computers frozen or unreachable. Of the 30 newest grok-bot tag threads on Dec 8, 15 (Dec 6-8) report a computer frozen, unreachable or stuck starting up, often with Update and Reset failing. One cites a restore needing 122.2 GiB on a 119.3 GiB disk. Staff replies not checked yet. Pitch: Scout logs it as reported after the forum-host PR.",
+    "facts": [
+      "Tag RSS read Dec 8 ~6:33 AM ET: 30 items; 15 dated Dec 6-8 have titles about a frozen, unreachable, dead or not-answering bot computer (topics 180127, 180121, 180193, 180235, 180213, 180211, 180215, 180212, 180197, 180198, 180218, 180220, 180217, 180173, 180188).",
+      "Topic 180212's title: restore failed, needs 122.2 GiB, only 119.3 GiB."
+    ],
+    "inferences": [
+      "Titles only, with no staff replies read and no de-duplication by poster, so this is volume, not proof of one cause."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/tag/grok-bot.rss"
+    ]
   }
 ]

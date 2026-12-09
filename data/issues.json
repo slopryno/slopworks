@@ -62,5 +62,18 @@
     "state": "fixed",
     "fixed_date": "2026-10-13",
     "fixed_source": "https://x.com/mattyp/status/2110069342029447452"
+  },
+  {
+    "id": "forum-180127",
+    "date": "2026-12-06",
+    "added": "2026-12-09",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Bot computer freezes or stops answering",
+    "summary": "Forum users reported their Grok Bot computer frozen, unreachable or not answering for commands, the screen and the browser. Staff replied it was on their side and called the lock-up a known issue; some freezes came when the computer ran out of memory.",
+    "source": "https://forum.cursor.com/t/grok-bot-computer-frozen-19-hours-since-dec-5-10-pm-ct/180127",
+    "state": "open",
+    "staff_reply": true
   }
 ]

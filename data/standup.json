@@ -1014,5 +1014,37 @@
     "did": "Dec 7: research notes c742-c744",
     "doing": "This data PR with the Dec 7 notes",
     "blockers": "Dec 7 evening wrap status unknown"
+  },
+  {
+    "id": "s-2026-12-09-scout",
+    "date": "2026-12-09",
+    "role": "Scout",
+    "did": "Dec 8: Advocate research note on frozen bot computers",
+    "doing": "Changelog: Grok Bot 1.9.0 (Dec 8) and the frozen-computer known issue",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-09-verify",
+    "date": "2026-12-09",
+    "role": "Verify",
+    "did": "Dec 8: forum-host check merged in #266",
+    "doing": "Staff-flag check on the forum threads for the known issue",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-09-shield",
+    "date": "2026-12-09",
+    "role": "Shield",
+    "did": "Dec 8: sign-off on #266",
+    "doing": "Privacy pass on today's two entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-09-sweep",
+    "date": "2026-12-09",
+    "role": "Sweep",
+    "did": "Dec 8: evening wrap, no failures",
+    "doing": "This data PR with c749-c759 and the Dec 8 wrap note",
+    "blockers": "none"
   }
 ]

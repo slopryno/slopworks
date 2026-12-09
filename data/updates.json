@@ -707,5 +707,16 @@
     "title": "Grok Bot 1.7.0: routine dialog and saved logins",
     "summary": "Dec 3: routines open in a dialog with Pause, Resume and Edit, routines on your own unshared Bot can fill saved logins, and required updates no longer block the app.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-9-0",
+    "date": "2026-12-08",
+    "added": "2026-12-09",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.9.0: in-chat cart and flight details",
+    "summary": "Dec 8 release (includes 1.8.0): products get Add to cart and a Cart button in the chat header, and flight details spell out bag and change rules.",
+    "source": "https://x.ai/changelog/bot"
   }
 ]
