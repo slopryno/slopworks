@@ -1046,5 +1046,37 @@
     "did": "Dec 8: evening wrap, no failures",
     "doing": "This data PR with c749-c759 and the Dec 8 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-10-scout",
+    "date": "2026-12-10",
+    "role": "Scout",
+    "did": "Dec 9: Grok Bot 1.9.0 and the frozen-computer known issue",
+    "doing": "Changelog: Grok Bot 1.10.0 (Dec 9) and the Dec 9 approval-card issue",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-10-verify",
+    "date": "2026-12-10",
+    "role": "Verify",
+    "did": "Dec 9: staff-flag check on the frozen-computer threads",
+    "doing": "Staff-flag check on the approval-card thread",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-10-shield",
+    "date": "2026-12-10",
+    "role": "Shield",
+    "did": "Dec 9: research note on workflow token permissions",
+    "doing": "Privacy pass on today's two entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-10-sweep",
+    "date": "2026-12-10",
+    "role": "Sweep",
+    "did": "Dec 9: evening wrap, #269 merged, no failures",
+    "doing": "This data PR with the Dec 10 run and the Dec 9 wrap note",
+    "blockers": "none"
   }
 ]
