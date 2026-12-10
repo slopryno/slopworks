@@ -14,7 +14,7 @@ Goldens live under `tests/goldens/` (`tests/golden.py` lists what each normalize
 
 - One daily routine plays the roles in [`bots/`](bots/), one file per role. Use a real role that fits the change as **Maker** (Forge or its specialists for builds and tooling, Sketch for plans, Sweep for ops data); do not invent names.
 - Maker names, aliases, required reviewers per path, maker-never-signs-off, Atlas blast notes on shared paths, and branch kinds (`bot/<kind>-<slug>`, the `bot/data-*` path rule) are enforced by `scripts/check.py` (`classify`, `review_gate`, `ALIASES`, `blast_radius_errors`) and `scripts/bot.py` (`KINDS`, `check_kind`, `plan_signoffs`). Prefer `python3 scripts/bot.py branch <slug>` and ship through `scripts/bot.py pr`; read its refusal if it refuses.
-- Use the [pull request template](.github/pull_request_template.md): body starts with `Maker: <Role>`, then What, Why, Checks, and **You see**, **Verify live**, and **Weight** (not yet checked by code). Plan steps use [`plans/TEMPLATE.md`](plans/TEMPLATE.md) with the same three lines.
+- Use the [pull request template](.github/pull_request_template.md): body starts with `Maker: <Role>`, then What, Why, Checks, and **You see**, **Verify live**, and **Weight** (CI's review-gate fails a body without them: `check.py` `body_line_errors`). Plan steps use [`plans/TEMPLATE.md`](plans/TEMPLATE.md) with the same three lines.
 
 ## CEO decisions and labels
 
@@ -30,7 +30,7 @@ The live site is **https://slopryno.com/** (HTTPS; `www` and the old github.io U
 
 ## Tempo
 
-The daily PR limit and slowdown are computed by `scripts/tempo.py` (written to `data/tempo.json`); run it for today's limit rather than trusting a number in prose. `bot.py pr` refuses a PR over it. Scoped CEO overrides are add-only in `data/ceo_overrides.json` and expire the same ET day.
+The daily PR limit and slowdown are computed by `scripts/tempo.py` (written to `data/tempo.json`); run it for today's limit rather than trusting a number in prose. `bot.py pr` refuses a PR over it. Role files never copy the cap or the seasonal avatar dates (`tests/test_bots_prose.py`). Scoped CEO overrides are add-only in `data/ceo_overrides.json` and expire the same ET day.
 
 ## Empirical proof
 

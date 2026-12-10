@@ -470,6 +470,53 @@ def perf_proof_errors(title, body, where="PR"):
             + "; ".join(errs)]
 
 
+# ---------- PR body lines and Shield's brand line (W7 /no-prose audit, 2026-12-10): rules that were prose only ----------
+# CLAUDE.md Team and PRs: every PR body carries **You see**, **Verify live** and **Weight** lines (the PR template).
+# bots/shield.md Brand check: a change to the favicon/header mark or docs/brand.md needs Shield's "Brand checked:" line.
+# Both apply to PRs opened from RULES_SINCE on, so the earlier PRs that predate the checks stay legal
+# (calibrated on all 270 PRs: #250-#270 already pass; 210 older bodies lack a line, and #138 predates the brand line).
+RULES_SINCE = "2026-12-10T15:30:00Z"  # 10:30 AM ET, Dec 10, 2026 (GitHub created_at is UTC)
+BODY_LINES = ("You see", "Verify live", "Weight")
+BRAND_PATHS = ("site/assets/favicon.svg", "docs/brand.md")  # favicon.svg is also the header mark (docs/brand.md)
+
+
+def _rule_applies(created_at):
+    """A PR with no created_at is checked (fail closed); one opened before RULES_SINCE is not."""
+    return not created_at or created_at >= RULES_SINCE
+
+
+def _labelled_lines(text):
+    """Each line with markdown emphasis, list and quote marks stripped, so '- **You see:** x' reads 'You see: x'."""
+    return [re.sub(r"[*_\x60]", "", l).lstrip(" \t>-") for l in (text or "").splitlines()]
+
+
+def body_line_errors(body, created_at=None, where="PR"):
+    """The PR body needs a non-empty You see, Verify live and Weight line (CLAUDE.md Team and PRs)."""
+    if not _rule_applies(created_at):
+        return []
+    lines = _labelled_lines(body)
+    missing = [k for k in BODY_LINES if not any(re.match(rf"{re.escape(k)}\s*:\s*\S", l, re.I) for l in lines)]
+    if not missing:
+        return []
+    return [f"{where}: body needs " + ", ".join(f"a '{k}:' line" for k in missing)
+            + " with what changes (CLAUDE.md Team and PRs; write 'nothing visible' or 'no page change' when that is the answer)"]
+
+
+def brand_check_errors(paths, comments, created_at=None):
+    """A change to the favicon/header mark or docs/brand.md needs a Shield sign-off with a 'Brand checked:' line."""
+    hit = [p for p in paths if p in BRAND_PATHS]
+    if not hit or not _rule_applies(created_at):
+        return []
+    for c in trusted(comments):
+        body = c.get("body", "")
+        shield = any(_role(who) == "Shield" for who in re.findall(r"^\s*Sign-off:\s*(\S+)", body, re.M | re.I))
+        if shield and any(re.match(r"Brand checked\s*:\s*\S", l, re.I) for l in _labelled_lines(body)):
+            return []
+    return [f"{', '.join(hit)} changed: Shield's sign-off needs a 'Brand checked:' line naming the marks compared against "
+            "(bots/shield.md Brand check: no script, outside reference, embedded font or personal data; no likeness to "
+            "Grok, xAI, X, SpaceX, Pokémon, Nintendo or other third-party marks)"]
+
+
 def coauthor_commit_errors(base=None, head=None):
     """Fail when a commit in base..head carries any Co-authored-by trailer (PR range only)."""
     if not base or not head:
@@ -2109,6 +2156,8 @@ def run_review_gate():
     errs += coauthor_text_errors(pr.get("title") or "", f"PR {os.environ.get('PR', '?')} title")
     errs += coauthor_text_errors(pr.get("body") or "", f"PR {os.environ.get('PR', '?')} body")
     errs += perf_proof_errors(pr.get("title") or "", pr.get("body") or "", f"PR {os.environ.get('PR', '?')}")
+    errs += body_line_errors(pr.get("body") or "", pr.get("created_at"), f"PR {os.environ.get('PR', '?')}")
+    errs += brand_check_errors(changed(base, head), comments, pr.get("created_at"))
     errs += coauthor_commit_errors(base, head)
     repeat = {r: n for r, n in block_count(comments).items() if n >= 2}
     if repeat:
