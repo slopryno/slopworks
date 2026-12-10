@@ -75,5 +75,19 @@
     "source": "https://forum.cursor.com/t/grok-bot-computer-frozen-19-hours-since-dec-5-10-pm-ct/180127",
     "state": "open",
     "staff_reply": true
+  },
+  {
+    "id": "forum-180338",
+    "date": "2026-12-09",
+    "added": "2026-12-10",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Approval cards kept coming back on Dec 9",
+    "summary": "On Dec 9 some users got one-time approval cards again and again for actions that used to run, and some actions were declined. Staff replied the automatic safety check was timing out for some users, not the 1.10.0 update, and the checks now complete.",
+    "source": "https://forum.cursor.com/t/1-10-0-causes-approval-related-issues/180338",
+    "state": "fixed",
+    "fixed_date": "2026-12-10",
+    "staff_reply": true
   }
 ]

@@ -1323,7 +1323,35 @@
     "notes": [
       "Morning scan, Ryno's 3/day cap, weekly usage 37.9%. Changelog: new Grok Bot 1.9.0 (Dec 8, includes 1.8.0), one update entry. Forum feed read. Known issue: bot computer freezes or stops answering, reported with staff reply. 0 X reads. No new CEO pitch, no huddle.",
       "Folds in the Dec 8 research notes (c749-c759) and the Dec 8 evening-wrap note.",
-      "Research rotation (Shield, Trial, Critic) ran at 41.3% weekly usage. The monthly roadmap review, architecture review and repo hygiene check deferred from Dec 7 ran today; the State of Slopworks page goes to Monday planning. Chat c765-c775."
+      "Research rotation (Shield, Trial, Critic) ran at 41.3% weekly usage. The monthly roadmap review, architecture review and repo hygiene check deferred from Dec 7 ran today; the State of Slopworks page goes to Monday planning. Chat c765-c775.",
+      "Evening wrap: #267, #268 and #269 merged (3 of 3), main CI, Pages and ceo-label green, live pages 200, Trial after posted. #269 failed one PR-branch test before merge and was fixed; not a main failure, no AAR."
+    ]
+  },
+  {
+    "id": "2026-12-10-daily",
+    "date": "2026-12-10",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 2,
+      "published_updates": 1,
+      "published_issues": 1,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 2,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, weekly usage 62%. Changelog: new Grok Bot 1.10.0 (Dec 9), one update entry. Forum feed read. Known issue: repeated approval cards on Dec 9, reported with staff reply, now fixed. 0 X reads. No new CEO pitch, no huddle.",
+      "Dec 9 heartbeat and needs-ceo notifier ran late but passed (Actions runs 48476023339 and 48471221847)."
     ]
   }
 ]
