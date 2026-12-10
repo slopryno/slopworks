@@ -2041,7 +2041,7 @@
     "facts": [
       "Nu Html Checker JSON on the live site Dec 9 ~6:40 AM ET: / 8 errors, all 'text content of element time was not in the required format'; /team/ 20 errors, 'Element div not allowed as child of element summary'; /chat/ 0.",
       "MDN: a time element with no datetime attribute must hold a valid date or time string as its text; a summary element allows only phrasing content, optionally mixed with heading content.",
-      "scripts/home.py line 118 writes <time>{dt}</time> with no datetime attribute; check.py has no HTML conformance check."
+      "scripts/home.py line 118 writes a time element with no datetime attribute; check.py has no HTML conformance check."
     ],
     "inferences": [
       "Browsers render both cases fine, so readers don't see a break today; the cost is machine-readable dates and markup that a future browser or screen reader may handle differently.",
