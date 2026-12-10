@@ -263,5 +263,10 @@
     "at": "2026-12-01T12:35-05:00",
     "branch": "bot/data-research-1201-r2",
     "reason": "python3 -m unittest discover -s tests -q failed:"
+  },
+  {
+    "at": "2026-12-09T20:01-05:00",
+    "branch": "bot/data-research-1209",
+    "reason": "Lens's sign-off: Lens's sign-off needs at least one 'Derived: count <file> = N' line"
   }
 ]
