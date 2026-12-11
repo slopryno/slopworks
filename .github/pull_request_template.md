@@ -11,7 +11,7 @@ Maker: <!-- role name, e.g. Forge -->
 
 **Why / source:** <!-- record, CEO decision paraphrase (no verbatim CEO quotes on the site), or team pitch -->
 
-<!-- For plan-shaped steps (plans/TEMPLATE.md). Leave N/A if this PR is not a plan step. -->
+<!-- Plan-shaped steps: the plan goes in this body, not in a file. -->
 - **You see:** <!-- what changes on the live site, or "nothing visible" -->
 - **Verify live:** <!-- page, one of the audit widths, pass condition Trial checks after deploy -->
 - **Weight:** <!-- bytes added or removed vs the 100 KB page budget, or "no page change" -->

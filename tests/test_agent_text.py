@@ -83,5 +83,13 @@ class Ratchets(unittest.TestCase):
         self.assertEqual(sorted(check.PROSE_READ_KNOWN - live), [])
 
 
+    def test_budgets_have_no_slack(self):
+        """Lock in each cut: lower the ceilings in the same PR that shrinks the text."""
+        texts = {f: (ROOT / f).read_text() for f in self.files if check.is_agent_text(f)}
+        total = sum(len(t.encode()) for t in texts.values())
+        self.assertLessEqual(check.AGENT_TEXT_MAX_BYTES - total, 4096, "lower AGENT_TEXT_MAX_BYTES to lock in the cut")
+        router = len((ROOT / check.ROUTER_FILE).read_text().encode())
+        self.assertLessEqual(check.ROUTER_MAX_BYTES - router, 1024, "lower ROUTER_MAX_BYTES to lock in the cut")
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 """Home page body (mission i41, from the i40 prototype): latest verified, one next step, counts secondary,
 tracker, team, featured sprint, activity.
 
-The spec is docs/mission/spec.md. Polish UX depth (trained 2026-10-29): lead with the most recently verified
+Polish UX depth (trained 2026-10-29): lead with the most recently verified
 item and one clear next step; keep activity counts secondary. build.py passes in the Timeline records, the
 ledger totals and the tracker data it has already loaded, so nothing is copied or typed by hand. No scripts:
 the one interaction is details/summary. Times are "as of" the records (the last merged PR), never a live clock.

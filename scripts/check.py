@@ -1411,45 +1411,20 @@ def tracked_ignored():
 PLAN_PATH = re.compile(r"(^|/)(plans?|archives?|history|roadmaps?)/|(^|/)[^/]*[-_.]plans?\.md$|"
                        r"(^|/)(plans?|todo|history|ship|tracker|roadmap|wins)\.md$", re.I)
 PLAN_LEGACY = frozenset({
-    'docs/level-up-plan.md',
-    'docs/mission/plan.md',
-    'docs/research/team-growth-plan.md',
-    'plans/README.md',
-    'plans/TEMPLATE.md',
     'plans/direction.md',
     'plans/roadmap.md',
     'plans/tracker.md',
 })
 ROUTER_FILE = "CLAUDE.md"
-ROUTER_MAX_BYTES = 5439
-AGENT_TEXT_MAX_BYTES = 350716
+ROUTER_MAX_BYTES = 3877
+AGENT_TEXT_MAX_BYTES = 174422
 LIVING_DOC = re.compile(r"\b(?:write|add|append|keep|update|log|record)s?\b[^.\n]{0,80}?"
                         r"(?:\bplans/|tracker\.md|level-up-plan|per[- ]PR (?:summary|summaries|notes?)|"
                         r"(?:history|changelog|wins) (?:doc|file|page|section) )", re.I)
 LIVING_DOC_KNOWN = frozenset({
-    ('bots/sketch.md', 'write plans in `plans/'),
     ('plans/tracker.md', 'Write `plans/'),
 })
-UNLINKED_DOCS_KNOWN = frozenset({
-    'docs/design/mobile/audit.md',
-    'docs/design/visual-direction.md',
-    'docs/hardening.md',
-    'docs/level-up-plan.md',
-    'docs/mission/README.md',
-    'docs/mission/audit.md',
-    'docs/mission/plan.md',
-    'docs/mission/report.md',
-    'docs/mission/review.md',
-    'docs/mission/spec.md',
-    'docs/mission/validation.md',
-    'docs/offboarding.md',
-    'docs/onboarding.md',
-    'docs/research/reliability-50-triage-2026-10-29.md',
-    'docs/research/team-growth-plan.md',
-    'docs/roster.md',
-    'docs/vision.md',
-    'docs/worker.md',
-})
+UNLINKED_DOCS_KNOWN = frozenset()
 PROSE_READ_KNOWN = frozenset({
     ('tests/test_assistant.py', 'plans/direction.md'),
     ('tests/test_feeds_comms.py', 'docs/style-guide.md'),
