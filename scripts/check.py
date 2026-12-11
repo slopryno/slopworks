@@ -1404,6 +1404,140 @@ def tracked_ignored():
     return [l for l in out.splitlines() if l]
 
 
+# ---------- agent-facing text (agent-text audit, 2026-12-10): ratchets that only shrink ----------
+# Plans, archives and per-PR summaries don't live in git (git history is the archive; open work is in the box ship
+# queue and data/ideas.json). Every *_KNOWN / *_LEGACY set below is today's debt: a test fails once an entry is gone,
+# so the sets can only shrink, and the byte ceilings can only go down.
+PLAN_PATH = re.compile(r"(^|/)(plans?|archives?|history|roadmaps?)/|(^|/)[^/]*[-_.]plans?\.md$|"
+                       r"(^|/)(plans?|todo|history|ship|tracker|roadmap|wins)\.md$", re.I)
+PLAN_LEGACY = frozenset({
+    'docs/level-up-plan.md',
+    'docs/mission/plan.md',
+    'docs/research/team-growth-plan.md',
+    'plans/README.md',
+    'plans/TEMPLATE.md',
+    'plans/direction.md',
+    'plans/roadmap.md',
+    'plans/tracker.md',
+})
+ROUTER_FILE = "CLAUDE.md"
+ROUTER_MAX_BYTES = 5439
+AGENT_TEXT_MAX_BYTES = 350716
+LIVING_DOC = re.compile(r"\b(?:write|add|append|keep|update|log|record)s?\b[^.\n]{0,80}?"
+                        r"(?:\bplans/|tracker\.md|level-up-plan|per[- ]PR (?:summary|summaries|notes?)|"
+                        r"(?:history|changelog|wins) (?:doc|file|page|section) )", re.I)
+LIVING_DOC_KNOWN = frozenset({
+    ('bots/sketch.md', 'write plans in `plans/'),
+    ('plans/tracker.md', 'Write `plans/'),
+})
+UNLINKED_DOCS_KNOWN = frozenset({
+    'docs/design/mobile/audit.md',
+    'docs/design/visual-direction.md',
+    'docs/hardening.md',
+    'docs/level-up-plan.md',
+    'docs/mission/README.md',
+    'docs/mission/audit.md',
+    'docs/mission/plan.md',
+    'docs/mission/report.md',
+    'docs/mission/review.md',
+    'docs/mission/spec.md',
+    'docs/mission/validation.md',
+    'docs/offboarding.md',
+    'docs/onboarding.md',
+    'docs/research/reliability-50-triage-2026-10-29.md',
+    'docs/research/team-growth-plan.md',
+    'docs/roster.md',
+    'docs/vision.md',
+    'docs/worker.md',
+})
+PROSE_READ_KNOWN = frozenset({
+    ('tests/test_assistant.py', 'plans/direction.md'),
+    ('tests/test_feeds_comms.py', 'docs/style-guide.md'),
+    ('tests/test_hardening.py', 'plans/tracker.md'),
+    ('tests/test_new_hires.py', 'docs/offboarding.md'),
+    ('tests/test_new_hires.py', 'docs/onboarding.md'),
+    ('tests/test_standup_ideas.py', 'docs/follow.md'),
+})
+_MD_LINK = re.compile(r"\]\(([^)#\s]+\.md)|\x60((?:docs|bots|plans)/[^\x60\s]+\.md)\x60")
+
+
+def is_agent_text(f):
+    return (f in ("CLAUDE.md", "AGENTS.md", ".github/pull_request_template.md") or f.endswith("SKILL.md")
+            or (f.startswith(("bots/", "docs/", "plans/", ".cursor/")) and f.endswith((".md", ".mdc"))))
+
+
+def plan_path_errors(files):
+    return [f"{f}: plans, archives and trackers don't go in git (git history is the archive; open work goes in "
+            "data/ideas.json or the ship queue)" for f in files
+            if not f.startswith(("site/", "data/")) and PLAN_PATH.search(f) and f not in PLAN_LEGACY]
+
+
+def linked_docs(texts, roots=("CLAUDE.md", "README.md")):
+    """Docs reachable by markdown links or backticked paths, starting from the router and the README."""
+    seen, todo = set(), [r for r in roots if r in texts]
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        base = f.rsplit("/", 1)[0] if "/" in f else ""
+        for a, b in _MD_LINK.findall(texts.get(f, "")):
+            t = b or os.path.normpath(os.path.join(base, a)).replace(os.sep, "/")
+            if t in texts and t not in seen:
+                todo.append(t)
+    return seen
+
+
+def agent_text_errors(texts):
+    """texts: {path: text} for every tracked agent-facing file plus README.md."""
+    errs, agent = [], {f: t for f, t in texts.items() if is_agent_text(f)}
+    size = lambda t: len(t.encode())
+    if ROUTER_FILE in agent and size(agent[ROUTER_FILE]) > ROUTER_MAX_BYTES:
+        errs.append(f"{ROUTER_FILE}: {size(agent[ROUTER_FILE])} B is over the {ROUTER_MAX_BYTES} B router budget; "
+                    "point at a check or doc instead of adding prose")
+    total = sum(size(t) for t in agent.values())
+    if total > AGENT_TEXT_MAX_BYTES:
+        errs.append(f"agent text: {total} B is over the {AGENT_TEXT_MAX_BYTES} B budget; turn the rule into a check "
+                    "in scripts/check.py or a test instead of adding prose")
+    for f, t in sorted(agent.items()):
+        for m in LIVING_DOC.finditer(t):
+            if (f, m.group(0)) not in LIVING_DOC_KNOWN:
+                errs.append(f"{f}: '{m.group(0)}': don't tell agents to keep living plans or per-PR summaries in git")
+    linked = linked_docs(texts)
+    errs += [f"{f}: not linked from CLAUDE.md or README.md (directly or via a linked doc); link it or delete it"
+             for f in sorted(agent) if f.startswith("docs/") and f not in linked and f not in UNLINKED_DOCS_KNOWN]
+    return errs
+
+
+def prose_reads(path, src):
+    """AST rule: code that opens a docs/ or plans/ markdown file as a path (ROOT / "docs/x.md", open(...), Path(...)).
+    Code and tests own behaviour; a test that asserts on prose pins the prose in place."""
+    import ast
+    hits, tree = [], ast.parse(src, path)
+    for node in ast.walk(tree):
+        args = []
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            args = [node.right]
+        elif isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", "")) in ("open", "Path", "read_text"):
+            args = node.args
+        for a in args:
+            if isinstance(a, ast.Constant) and isinstance(a.value, str) and re.match(r"(docs|plans)/.+\.md$", a.value):
+                hits.append(a.value)
+    return hits
+
+
+def prose_read_errors(sources):
+    """sources: {path: python source} for scripts/ and tests/."""
+    return [f"{p}: reads {h} as a path; assert on code or data, not on a prose doc" for p, s in sorted(sources.items())
+            for h in prose_reads(p, s) if (p, h) not in PROSE_READ_KNOWN]
+
+
+def agent_text_repo_errors(files):
+    texts = {f: (ROOT / f).read_text(encoding="utf-8") for f in files if is_agent_text(f) or f == "README.md"}
+    py = {f: (ROOT / f).read_text(encoding="utf-8") for f in files if f.endswith(".py") and f.startswith(("scripts/", "tests/"))}
+    return plan_path_errors(files) + agent_text_errors(texts) + prose_read_errors(py)
+
+
 # ---------- runners ----------
 def tracked_files():
     out = subprocess.run(["git", "ls-files"], capture_output=True, text=True, cwd=ROOT).stdout.split()
@@ -2069,6 +2203,7 @@ def run_repo():
             if html_escape(item["when"]) not in page or html_escape(item["what"]) not in page:
                 errs.append(f"site/schedule: out of sync with data/schedule.json ({item['id']})")
     errs += lean_errors(files, {f: (ROOT / f).stat().st_size for f in files}, tracked_ignored())
+    errs += agent_text_repo_errors(files)
     return errs
 
 
