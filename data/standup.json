@@ -1078,5 +1078,37 @@
     "did": "Dec 9: evening wrap, #269 merged, no failures",
     "doing": "This data PR with the Dec 10 run and the Dec 9 wrap note",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-11-scout",
+    "date": "2026-12-11",
+    "role": "Scout",
+    "did": "Dec 10: 1.10.0 entry and forum feed depth note",
+    "doing": "Changelog and forum feed: no new release",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-11-verify",
+    "date": "2026-12-11",
+    "role": "Verify",
+    "did": "Dec 10: note on fixed entries needing a second source",
+    "doing": "Rechecked forum-180338 and corrected it to open",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-11-shield",
+    "date": "2026-12-11",
+    "role": "Shield",
+    "did": "Dec 10: privacy pass on two entries",
+    "doing": "Privacy pass on the correction and the AAR",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-11-sweep",
+    "date": "2026-12-11",
+    "role": "Sweep",
+    "did": "Dec 10: evening wrap, no failures",
+    "doing": "This data PR with the Dec 11 run and Dec 10 research",
+    "blockers": "none"
   }
 ]

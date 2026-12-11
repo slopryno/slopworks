@@ -1351,7 +1351,36 @@
     },
     "notes": [
       "Morning scan, Ryno's 3/day cap, weekly usage 62%. Changelog: new Grok Bot 1.10.0 (Dec 9), one update entry. Forum feed read. Known issue: repeated approval cards on Dec 9, reported with staff reply, now fixed. 0 X reads. No new CEO pitch, no huddle.",
-      "Dec 9 heartbeat and needs-ceo notifier ran late but passed (Actions runs 48476023339 and 48471221847)."
+      "Dec 9 heartbeat and needs-ceo notifier ran late but passed (Actions runs 48476023339 and 48471221847).",
+      "Evening wrap: #270, #271 and #273 merged (3 of 3), main CI, Pages and ceo-label green, live pages 200, Trial after posted. No failures, no AAR. Cap reached, so the research notes waited for the next data PR.",
+      "Correction (Dec 11): forum-180338 was marked fixed in this run; staff said late Dec 10 it is not fixed, so it went back to open."
+    ]
+  },
+  {
+    "id": "2026-12-11-daily",
+    "date": "2026-12-11",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 0,
+      "published_updates": 0,
+      "published_issues": 0,
+      "corrected": 1,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 3,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, weekly usage 89.9% (over the 80% guard, data refresh only). Changelog: no new release since 1.10.0. Forum feed read. One correction: forum-180338 back to open; its AAR ships with the recheck ops PR. 0 X reads. No new CEO pitch.",
+      "Heartbeat and needs-ceo notifier passed overnight, 2:03 and 1:41 AM ET Dec 11 (Actions runs 48733139237 and 48730328678)."
     ]
   }
 ]
