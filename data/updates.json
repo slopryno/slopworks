@@ -729,5 +729,49 @@
     "title": "Grok Bot 1.10.0: Hidden Bots and animated pictures",
     "summary": "Dec 9 release: drag a Bot onto Hidden Bots to hide it, custom Bot pictures animate while it works, and Team Bots can move to a new owner.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-10-2",
+    "date": "2026-12-10",
+    "added": "2026-12-15",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.10.2: Team Bot sharing",
+    "summary": "Dec 10 release (includes 1.10.1): Team Bots can be shared across your organization, Bots take standing instructions for messages they start, and helpers send short progress updates.",
+    "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-11-1",
+    "date": "2026-12-11",
+    "added": "2026-12-15",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.11.1: Point and Chat, maps",
+    "summary": "Dec 11 release (includes 1.11.0): Point and Chat on macOS, street maps in Pages, and turning purchase auto-approve on or off by asking in chat.",
+    "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-11-2",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.11.2: say yes to approve",
+    "summary": "Dec 14 release: saying yes in chat approves one open approval card, Bots download Outlook attachments, and a task that needs a code repository asks you to connect it.",
+    "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-11-3",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.11.3: Apps and OneNote",
+    "summary": "Dec 14 release: Bots build and publish web apps from chat, routines can start when Outlook mail arrives, OneNote connects, and X Premium includes a Bot computer.",
+    "source": "https://x.ai/changelog/bot"
   }
 ]

@@ -1110,5 +1110,45 @@
     "did": "Dec 10: evening wrap, no failures",
     "doing": "This data PR with the Dec 11 run and Dec 10 research",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-15-scout",
+    "date": "2026-12-15",
+    "role": "Scout",
+    "did": "Dec 11: changelog and forum feed, no new release",
+    "doing": "Four releases since 1.10.0 and one known issue",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-15-verify",
+    "date": "2026-12-15",
+    "role": "Verify",
+    "did": "Dec 11: corrected forum-180338 back to open",
+    "doing": "Checked the five new entries and rechecked forum-180338",
+    "blockers": "48 h recheck step not built yet"
+  },
+  {
+    "id": "s-2026-12-15-shield",
+    "date": "2026-12-15",
+    "role": "Shield",
+    "did": "Dec 11: privacy pass on the correction",
+    "doing": "Privacy pass on five new entries",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-15-sweep",
+    "date": "2026-12-15",
+    "role": "Sweep",
+    "did": "Dec 11: data PR #274",
+    "doing": "Recording the Dec 12 to 14 skipped days in this data PR",
+    "blockers": "forum-180338 AAR still owed"
+  },
+  {
+    "id": "s-2026-12-15-forge",
+    "date": "2026-12-15",
+    "role": "Forge",
+    "did": "Dec 14: agent-text checks PR #275 merged",
+    "doing": "Nothing in this run",
+    "blockers": "#276 conflicts and waits on #272"
   }
 ]
