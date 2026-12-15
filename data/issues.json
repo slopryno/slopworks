@@ -90,5 +90,19 @@
     "staff_reply": true,
     "workaround": "Use Allow once on the card; a timed-out check has no Always allow option.",
     "corrected": "2026-12-11: was marked fixed on Dec 10 from a staff reply; staff said on the thread late Dec 10 that the issue continues and is not fixed yet, so the state is back to open."
+  },
+  {
+    "id": "forum-180733",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Bot computers failed to start, files outgrew disk",
+    "summary": "Since about Dec 10 some Bot computers would not start or answer because their stored files grew past the disk. Staff call it a known issue, moved affected computers to a larger disk and asked owners to clean up.",
+    "source": "https://forum.cursor.com/t/180733",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Once the computer is back, ask a Bot to list what takes the most space and delete or move it; staff suggest staying under 100 GB."
   }
 ]
