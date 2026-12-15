@@ -111,5 +111,58 @@ class Feed(unittest.TestCase):
         self.assertFalse(check.bad_source(got[0]["url"]))
 
 
+def dated_forum(days, staff_at=()):
+    """A short thread; post n is dated days[n-1] (UTC day); posts in staff_at carry the staff flag."""
+    posts = [{"id": 2000 + n, "post_number": n, "created_at": f"{d}T12:00:00Z", "staff": n in staff_at}
+             for n, d in enumerate(days, 1)]
+    return lambda url: {"post_stream": {"posts": posts, "stream": [p["id"] for p in posts]}}
+
+
+FIXED = {"id": "forum-1", "state": "fixed", "fixed_date": "2026-12-10", "source": THREAD}
+
+
+class Recheck48h(unittest.TestCase):
+    """Verify's 48 h recheck of forum-sourced fixed entries (forum-180338: fixed Dec 10 in #270, open again in #274)."""
+
+    def test_replays_forum_180338(self):
+        # staff said fixed (post 3, Dec 10); users reported more that day; staff said not fixed late Dec 10.
+        fetch = dated_forum(["2026-12-09", "2026-12-09", "2026-12-10", "2026-12-10", "2026-12-10", "2026-12-11"], {3, 6})
+        res, ok = forum.recheck([FIXED], forum.dt.date(2026, 12, 11), fetch)
+        self.assertFalse(ok)
+        self.assertEqual((res[0]["fix_post"], res[0]["user_posts"], res[0]["staff_posts"]), (3, [4, 5], [6]))
+
+    def test_quiet_thread_stays_fixed(self):
+        fetch = dated_forum(["2026-12-09", "2026-12-09", "2026-12-10"], {3})
+        res, ok = forum.recheck([FIXED], forum.dt.date(2026, 12, 12), fetch)
+        self.assertTrue(ok)
+        self.assertEqual(len(res), 1)
+
+    def test_no_fix_post_counts_replies_from_fixed_date(self):
+        fetch = dated_forum(["2026-12-08", "2026-12-09", "2026-12-10"])
+        res, ok = forum.recheck([FIXED], forum.dt.date(2026, 12, 10), fetch)
+        self.assertFalse(ok)
+        self.assertEqual(res[0]["user_posts"], [3])
+
+    def test_only_recent_forum_fixed_entries_are_due(self):
+        today = forum.dt.date(2026, 12, 12)
+        x_src = dict(FIXED, id="x", source="https://x.com/i/status/1")
+        old = dict(FIXED, id="old", fixed_date="2026-12-09")
+        still_open = dict(FIXED, id="open", state="open")
+        no_date = {k: v for k, v in dict(FIXED, id="nodate").items() if k != "fixed_date"}
+        got = [x["id"] for x in forum.due([FIXED, x_src, old, still_open, no_date], today)]
+        self.assertEqual(got, ["forum-1", "nodate"])
+
+    def test_unread_posts_fail_the_recheck(self):
+        posts = [{"id": 1, "post_number": 1, "created_at": "2026-12-09T00:00:00Z"}]
+        fetch = lambda url: {"post_stream": {"posts": posts, "stream": [1, 2]}} if url.endswith(".json") and "posts.json" not in url \
+            else {"post_stream": {"posts": []}}
+        res, ok = forum.recheck([FIXED], forum.dt.date(2026, 12, 11), fetch)
+        self.assertFalse(ok)
+        self.assertEqual((res[0]["posts_read"], res[0]["posts_total"]), (1, 2))
+
+    def test_live_data_has_none_due_without_a_read(self):
+        self.assertEqual(forum.recheck([], forum.dt.date(2026, 12, 15), None), ([], True))
+
+
 if __name__ == "__main__":
     unittest.main()
