@@ -84,10 +84,11 @@
     "status": "reported",
     "area": "app",
     "title": "Approval cards kept coming back on Dec 9",
-    "summary": "On Dec 9 some users got one-time approval cards again and again for actions that used to run, and some actions were declined. Staff replied the automatic safety check was timing out for some users, not the 1.10.0 update, and the checks now complete.",
+    "summary": "Since Dec 9 some users get one-time approval cards again and again for actions that used to run. Staff say the automatic safety check is timing out for some accounts, not the 1.10.0 update, and on Dec 10 said it is not fixed yet.",
     "source": "https://forum.cursor.com/t/1-10-0-causes-approval-related-issues/180338",
-    "state": "fixed",
-    "fixed_date": "2026-12-10",
-    "staff_reply": true
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Use Allow once on the card; a timed-out check has no Always allow option.",
+    "corrected": "2026-12-11: was marked fixed on Dec 10 from a staff reply; staff said on the thread late Dec 10 that the issue continues and is not fixed yet, so the state is back to open."
   }
 ]

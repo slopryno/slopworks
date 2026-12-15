@@ -2080,5 +2080,82 @@
       "https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies",
       "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
     ]
+  },
+  {
+    "id": "r-scout-2026-12-10-forum-feed-depth",
+    "date": "2026-12-10",
+    "role": "Scout",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-09",
+    "question": "Critic asked on Dec 3: does the grok-bot tag feed miss threads? A week later, what does it miss?",
+    "outcome": "finding",
+    "finding": "Untagged threads are rare: 1 of 50 forum search hits for \"grok bot\" since Dec 3 lacked the tag. The real gap is depth. forum.py feed reads only page 1 (30 topics by latest activity), which on Dec 10 reached back only to about noon ET Dec 9, so a daily scan misses busy-day threads. Pitch: page until 24 hours are covered.",
+    "facts": [
+      "Forum search JSON for \"grok bot\" after Dec 3, ~6:35 AM ET Dec 10: 50 topics (more available); 49 carry the grok-bot tag, 1 (180348) is tagged x-subscription only.",
+      "Tag feed /tag/grok-bot/l/latest.json page 0: 30 topics, oldest activity Dec 9 17:04 UTC (12:04 PM ET); 4 grok-bot threads created Dec 9 UTC were only on later pages. Each page holds 30 and links the next.",
+      "New grok-bot threads by UTC creation date, from pages 0-3: Dec 6 13, Dec 7 15, Dec 8 27, Dec 9 11, Dec 10 13 by 11:35 UTC."
+    ],
+    "inferences": [
+      "Forum volume is up with the bot-computer freeze wave, so one page no longer covers a day; staff-replied threads can be missed, not just noise.",
+      "A cap of about 5 pages keeps the scan cheap and stays inside the forum's public JSON."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/tag/grok-bot/l/latest.json",
+      "https://forum.cursor.com/search.json?q=%22grok%20bot%22%20after%3A2026-12-03%20order%3Alatest"
+    ]
+  },
+  {
+    "id": "r-verify-2026-12-10-fixed-needs-second-source",
+    "date": "2026-12-10",
+    "role": "Verify",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "verified",
+    "fresh_until": "2027-01-09",
+    "question": "Our Dec 9 approval-card entry says fixed on one staff reply. What would confirm it, and should fixed wait for that?",
+    "outcome": "finding",
+    "finding": "Today the fix rests on one source. Thread 180338's last post is the staff reply (3:13 AM ET Dec 10); no user has confirmed since, and status.x.ai lists no Dec 9 incident for it. SIFT's 'find better coverage' move says look for a second source. Pitch: the next morning scan rechecks forum-sourced fixed entries for new user reports within 48 hours.",
+    "facts": [
+      "Thread 180338 JSON, ~6:36 AM ET Dec 10: 4 visible posts; post 9 is the only staff post (08:13 UTC Dec 10) and the last post; posts 6 and 7 are user reports from Dec 9.",
+      "status.x.ai incidents feed (status.cursor.com redirects there), ~6:36 AM ET Dec 10: newest incidents are Dec 7; none for Dec 9 approval cards or safety-check timeouts.",
+      "Mike Caulfield's SIFT: stop, investigate the source, find better coverage, trace claims to the original context."
+    ],
+    "inferences": [
+      "Staff are the best source for a cause, so the entry is fair as is; the gap is only that 'fixed' has no follow-up check.",
+      "Not tested: whether users post 'still happening' within 48 hours on typical fixed threads."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/1-10-0-causes-approval-related-issues/180338",
+      "https://status.x.ai/api/compat/incidents.json",
+      "https://hapgood.us/2019/06/19/sift-the-four-moves/"
+    ]
+  },
+  {
+    "id": "r-comms-2026-12-10-indexnow",
+    "date": "2026-12-10",
+    "role": "Comms",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "verified",
+    "fresh_until": "2027-01-09",
+    "question": "Would IndexNow help search and answer engines see our new entries sooner?",
+    "outcome": "finding",
+    "finding": "Maybe for Bing-fed engines, not for Google. IndexNow is one HTTP ping per changed URL, proven by a key file on the site; its endpoints are Bing, Amazon, Naver, Seznam and others, with no Google endpoint. We have a sitemap (174 URLs) and no IndexNow. Lead only: no evidence we're indexed slowly, so measure before any CI change.",
+    "facts": [
+      "IndexNow documentation: submit one URL by GET or up to 10,000 by POST; ownership is shown by hosting a key text file on the host; HTTP 200 only means received.",
+      "IndexNow FAQ: listed endpoints are the global api.indexnow.org, Amazon, Bing, Naver, Seznam and others, shared across engines; it advises sitemaps for full inventory and IndexNow for changed pages.",
+      "slopryno.com on Dec 10: robots.txt allows all and points to sitemap.xml, which lists 174 URLs, 75 with lastmod; the repo has no IndexNow key or ping."
+    ],
+    "inferences": [
+      "Wiring it in means a step in pages.yml after deploy, a network call from CI that Shield and Atlas would review; worth it only if Bing search shows lag, and checking that needs a Bing Webmaster login, so unknown today."
+    ],
+    "evidence": [
+      "https://www.indexnow.org/documentation",
+      "https://www.indexnow.org/faq",
+      "https://slopryno.com/robots.txt",
+      "https://slopryno.com/sitemap.xml"
+    ]
   }
 ]
