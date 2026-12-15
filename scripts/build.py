@@ -623,22 +623,41 @@ def build():
             files[item_slug(x, issue) + "index.html"] = item_page(x, issue, near)
     files["issues/index.html"] = page("issues/", "Known issues", f"{sum(x['state']=='open' for x in iss)} open, {sum(x['state']=='fixed' for x in iss)} fixed. Grouped by area. Marked fixed only when a public source says so.", body or f'<p class="empty">No known issues right now. Issues land here when a public source reports one; the daily run checks around {RUN_TIME}.</p>', "data/issues.json")
 
-    body = ""
-    for r in runs:
+    budget = json.loads((ROOT / "scripts/patterns.json").read_text())["max_page_bytes"]
+    css_bytes = (SITE / "style.css").stat().st_size + (SITE / "pages.css").stat().st_size  # chat pages load both; Team does not load pages.css
+    css_bytes = max(css_bytes, 23_951)  # pre-split style.css size, so the main chat page keeps the same items
+    # Behind the scenes with archive rollover (Timeline pattern): the newest runs stay on behind/ inside the same byte
+    # target; older runs move to behind/archive/YYYY-MM.html, unchanged, with the same run-<id> anchors. bh_where says
+    # which page holds each run, so run-log links elsewhere on the site follow it.
+    def run_html(r):
         counts = "".join(f"<tr><th scope=\"row\">{e(k.replace('_', ' '))}</th><td>{v}</td></tr>" for k, v in r["counts"].items())
         notes = "".join(f"<li>{e(n)}</li>" for n in r.get("notes", []))
-        body += (f'<article class="card" id="run-{e(r["id"])}"><h3>{e(r["date"])} · {e(r["kind"])} run · {e(r["status"])}</h3>'
-                 f'<div class="scroll"><table class="stack"><tbody>{counts}<tr><th scope="row">X reads</th><td>{r.get("x_reads", 0)}</td></tr></tbody></table></div><ul>{notes}</ul></article>')
-    files["behind/index.html"] = page("behind/", "Behind the scenes", f"What each role found, dropped, or stripped in every run. Auto-merge is <strong>{e(state['auto_merge'])}</strong>. These are roles played in one daily routine, not separate live bots.", ('<h2 id="runs">Runs, newest first</h2>' + body) if body else body, "data/runs.json")
+        return (f'<article class="card" id="run-{e(r["id"])}"><h3>{e(r["date"])} · {e(r["kind"])} run · {e(r["status"])}</h3>'
+                f'<div class="scroll"><table class="stack"><tbody>{counts}<tr><th scope="row">X reads</th><td>{r.get("x_reads", 0)}</td></tr></tbody></table></div><ul>{notes}</ul></article>')
+    bh_target = int(budget * CHAT_TARGET) - css_bytes - 7000
+    bh_main, bh_parts = rollover([(r["date"], r) for r in runs], lambda u: len(run_html(u[1]).encode()), bh_target, keep=2, hard=budget - css_bytes - 12000)
+    bh_where = {u[1]["id"]: "behind/" for u in bh_main}
+    bh_where.update({u[1]["id"]: f"behind/archive/{key}.html" for key, _, _, us in bh_parts for u in us})
+    def bh_name(m, n):
+        y, mo = m.split("-")
+        return f"{datetime(int(y), int(mo), 1).strftime('%B')} {y}" + (f", part {n}" if n > 1 or any(p[1] == m and p[2] == 2 for p in bh_parts) else "")
+    bh_arch = ('<h2 id="archive">Older runs</h2><p>Older runs move to archive pages automatically, so this page stays light. Nothing is removed.</p><nav class="jump" aria-label="Archive pages">'
+               + "".join(f'<a href="archive/{k}.html">{bh_name(m, n)}: {len(us)} {"run" if len(us) == 1 else "runs"}</a>' for k, m, n, us in reversed(bh_parts)) + "</nav>") if bh_parts else ""
+    body = "".join(run_html(u[1]) for u in bh_main)
+    if body and bh_parts:
+        body = '<nav class="jump" aria-label="Archive"><a href="#archive">Older runs: archive</a></nav>' + body
+    files["behind/index.html"] = page("behind/", "Behind the scenes", f"What each role found, dropped, or stripped in every run. Auto-merge is <strong>{e(state['auto_merge'])}</strong>. These are roles played in one daily routine, not separate live bots.", (('<h2 id="runs">Runs, newest first</h2>' + body) if body else body) + bh_arch, "data/runs.json")
+    for k, (key, m, n, us) in enumerate(bh_parts):
+        slug = f"behind/archive/{key}.html"
+        nav_l = ['<a href="../">Behind the scenes (latest)</a>'] + [f'<a href="{p[0]}.html">{"Newer" if j > k else "Older"}: {bh_name(p[1], p[2])}</a>' for j, p in enumerate(bh_parts) if abs(j - k) == 1]
+        files[slug] = page(slug, f"Behind the scenes archive: {bh_name(m, n)}", "Older runs from Behind the scenes, moved here automatically to keep the main page light. The same records, unchanged.",
+            f'<nav class="jump" aria-label="Archive pages">{"".join(nav_l)}</nav><h2 id="runs">Runs, newest first</h2>' + "".join(run_html(u[1]) for u in sorted(us, key=lambda u: u[0], reverse=True)), "data/runs.json")
 
     # ---------- Team chat with automatic archive rollover ----------
     # The main page keeps the newest threads, notes, and ideas inside a byte target (well under the page-weight budget);
     # everything older moves to dated archive pages (chat/archive/YYYY-MM.html, then -2, -3 when a month is big). Nothing is dropped.
     # Case-file steps link ../chat/#id literally (and CI checks that anchor), so those items and open ideas stay pinned on the main page.
     # Every other link (team cards, arena, demo challenge, feeds, badges) goes through href(), which points at wherever the item lives now.
-    budget = json.loads((ROOT / "scripts/patterns.json").read_text())["max_page_bytes"]
-    css_bytes = (SITE / "style.css").stat().st_size + (SITE / "pages.css").stat().st_size  # chat pages load both; Team does not load pages.css
-    css_bytes = max(css_bytes, 23_951)  # pre-split style.css size, so the main chat page keeps the same items
     page_target = int(budget * CHAT_TARGET) - css_bytes
     ideas = sorted(load("ideas"), key=lambda i: i["date"], reverse=True)
     idea_state = {i["id"]: i["state"] for i in ideas}
@@ -970,7 +989,7 @@ def build():
         if k == "chat":
             return f'<a href="{href(v, "../", "lessons/")}">chat {e(v)}</a>'
         if k == "runlog":
-            return f'<a href="../behind/#run-{e(v)}">run log {e(v)}</a>'
+            return f'<a href="../{bh_where.get(v, "behind/")}#run-{e(v)}">run log {e(v)}</a>'
         return f'<a href="{REPO}/blob/main/{e(v)}">{e(v)}</a>'
     def aar(a):
         rows = "".join(f'<dt>{t}</dt><dd>{e(a[k]["text"])} <span class="meta">' + " · ".join(cite(c) for c in a[k]["cite"]) + "</span></dd>"
@@ -1147,7 +1166,7 @@ def build():
     if daily:
         r = daily[0]
         items.append({"types": ["milestone"], "date": r["date"], "time": None, "id": "tl-first-run", "who": None, "title": "First daily run: the team published on its own schedule",
-                      "link": lambda up, r=r: f"{up}behind/#run-{r['id']}", "cue": "run log"})
+                      "link": lambda up, r=r: f"{up}{bh_where.get(r['id'], 'behind/')}#run-{r['id']}", "cue": "run log"})
     for a in load("arena"):
         th = chat_by.get(a["thread"], {})
         items.append({"types": ["research"], "date": a["date"], "time": th.get("time") if th.get("date") == a["date"] else None, "id": f"tl-{a['id']}", "who": None,
