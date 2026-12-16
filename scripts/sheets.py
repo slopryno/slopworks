@@ -32,6 +32,7 @@ EV_ICON = {"pr_merged": "merge", "signoff": "check", "block_upheld": "block", "d
 SHEET_CSS = (Path(__file__).with_name("sheets.css")).read_text().replace("GEM", cardmod.GEM).replace("\n", "")
 TILES_SHOWN = 6  # newest verified entries shown as tiles; the rest sit behind "N more"
 DETAILS_WORDS = 235  # under data/word_limits.json details_limit (250), with room for the summary
+DETAILS_LIMIT = __import__("json").loads((Path(__file__).resolve().parent.parent / "data/word_limits.json").read_text())["details_limit"]  # the standup list counts its summary too
 TITLE_WORDS = 10
 
 
@@ -187,9 +188,18 @@ def training(c):
 
 
 def claimed(c):
-    li = "".join(f'<li><time datetime="{s["date"]}">{s["date"]}</time> {e(s["did"])}</li>' for s in c["claimed"])
-    return (f'<details class="tile cl2"><summary>{ic("quote", "hi")}Claimed in standups ({len(c["claimed"])})</summary><p class="meta">Standup lines: what {e(c["n"])} said it did. They carry no XP until they link to evidence.</p>'
-            + (f'<ul class="worklist">{li}</ul>' if li else '<p class="empty">No standup claims.</p>') + "</details>")
+    """Comms's 250-word cap per <details>: when every standup line no longer fits, keep the newest that do, oldest dropped
+    first, so a new standup row can't push the card back over the cap (Sweep, Dec 16 morning scan)."""
+    rows = sorted(c["claimed"], key=lambda s: s["date"])
+    def block(keep):
+        li = "".join(f'<li><time datetime="{s["date"]}">{s["date"]}</time> {e(s["did"])}</li>' for s in keep)
+        n = f"newest {len(keep)} of {len(rows)}" if len(keep) < len(rows) else str(len(rows))
+        return (f'<details class="tile cl2"><summary>{ic("quote", "hi")}Claimed in standups ({n})</summary><p class="meta">Standup lines: what {e(c["n"])} said it did. They carry no XP until they link to evidence.</p>'
+                + (f'<ul class="worklist">{li}</ul>' if li else '<p class="empty">No standup claims.</p>') + "</details>")
+    keep = rows
+    while len(keep) > 1 and words(block(keep)) > DETAILS_LIMIT:
+        keep = keep[1:]
+    return block(keep)
 
 
 def render(c):
