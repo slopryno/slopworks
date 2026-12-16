@@ -268,5 +268,10 @@
     "at": "2026-12-09T20:01-05:00",
     "branch": "bot/data-research-1209",
     "reason": "Lens's sign-off: Lens's sign-off needs at least one 'Derived: count <file> = N' line"
+  },
+  {
+    "at": "2026-12-16T05:01-05:00",
+    "branch": "bot/data-morning-1216",
+    "reason": "this PR is not a visible change, so it does not take --verdict files"
   }
 ]

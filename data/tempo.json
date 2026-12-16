@@ -21,12 +21,12 @@
     "incident",
     "data-correction"
   ],
-  "mode": "normal",
-  "clean_prs": 31,
-  "tripped_by": "aar-2026-10-30-missed-run",
-  "trip_pr": 184,
-  "trip_at": "2026-11-25T19:57-05:00",
-  "as_of_pr": 249,
+  "mode": "slowed",
+  "clean_prs": 0,
+  "tripped_by": "aar-2026-12-11-approval-cards-marked-fixed-early",
+  "trip_pr": 279,
+  "trip_at": "2026-12-15T12:35-05:00",
+  "as_of_pr": 279,
   "days": [
     {
       "date": "2026-10-18",
@@ -122,7 +122,55 @@
     },
     {
       "date": "2026-12-01",
+      "prs": 4
+    },
+    {
+      "date": "2026-12-02",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-03",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-04",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-05",
       "prs": 2
+    },
+    {
+      "date": "2026-12-06",
+      "prs": 1
+    },
+    {
+      "date": "2026-12-07",
+      "prs": 1
+    },
+    {
+      "date": "2026-12-08",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-09",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-10",
+      "prs": 3
+    },
+    {
+      "date": "2026-12-11",
+      "prs": 1
+    },
+    {
+      "date": "2026-12-14",
+      "prs": 1
+    },
+    {
+      "date": "2026-12-15",
+      "prs": 3
     }
   ],
   "violations": [],

@@ -1,5 +1,266 @@
 [
   {
+    "id": "pr279",
+    "role": "Forge",
+    "title": "Forge: 48 h recheck of forum-sourced fixed known issues (forum.py recheck)",
+    "pr": "https://github.com/slopryno/slopworks/pull/279",
+    "date": "2026-12-15",
+    "merged": "2026-12-15T12:35-05:00",
+    "opened": "2026-12-15T12:33-05:00"
+  },
+  {
+    "id": "pr278",
+    "role": "Forge",
+    "title": "Forge: page /behind/ into monthly archive pages so it stays under the page budget",
+    "pr": "https://github.com/slopryno/slopworks/pull/278",
+    "date": "2026-12-15",
+    "merged": "2026-12-15T05:40-05:00",
+    "opened": "2026-12-15T05:26-05:00"
+  },
+  {
+    "id": "pr277",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 15 morning scan, skipped Dec 12-14, Grok Bot 1.10.2-1.11.3, the Bot computer disk known issue, standup c797-c802",
+    "pr": "https://github.com/slopryno/slopworks/pull/277",
+    "date": "2026-12-15",
+    "merged": "2026-12-15T05:02-05:00",
+    "opened": "2026-12-15T05:00-05:00"
+  },
+  {
+    "id": "pr275",
+    "role": "Forge",
+    "title": "Forge: agent-text ratchets: no plan or archive paths, no living-plan instructions, docs reachable from the router, byte budgets, AST rule against tests reading ",
+    "pr": "https://github.com/slopryno/slopworks/pull/275",
+    "date": "2026-12-14",
+    "merged": "2026-12-14T22:53-05:00",
+    "opened": "2026-12-11T05:15-05:00"
+  },
+  {
+    "id": "pr274",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 11 morning scan, standup c789-c796, the Dec 10 research notes c781-c788 and wrap note; correct forum-180338 back to open",
+    "pr": "https://github.com/slopryno/slopworks/pull/274",
+    "date": "2026-12-11",
+    "merged": "2026-12-11T05:06-05:00",
+    "opened": "2026-12-11T05:04-05:00"
+  },
+  {
+    "id": "pr273",
+    "role": "Forge",
+    "title": "Forge: usage-aware ship queue script with the routine cost bar (folds #190)",
+    "pr": "https://github.com/slopryno/slopworks/pull/273",
+    "date": "2026-12-10",
+    "merged": "2026-12-10T12:36-05:00",
+    "opened": "2026-12-10T12:33-05:00"
+  },
+  {
+    "id": "pr271",
+    "role": "Forge",
+    "title": "Forge: review-gate checks PR body You see/Verify live/Weight lines and Shield's Brand checked line; bots prose drift test",
+    "pr": "https://github.com/slopryno/slopworks/pull/271",
+    "date": "2026-12-10",
+    "merged": "2026-12-10T10:45-05:00",
+    "opened": "2026-12-10T10:42-05:00"
+  },
+  {
+    "id": "pr270",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 10 morning scan, standup c776-c780, Grok Bot 1.10.0, the Dec 9 approval-card known issue and the Dec 9 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/270",
+    "date": "2026-12-10",
+    "merged": "2026-12-10T04:57-05:00",
+    "opened": "2026-12-10T04:54-05:00"
+  },
+  {
+    "id": "pr269",
+    "role": "Sweep",
+    "title": "Sweep: Dec 9 research notes (Shield, Trial, Critic) and Team chat c765-c775",
+    "pr": "https://github.com/slopryno/slopworks/pull/269",
+    "date": "2026-12-09",
+    "merged": "2026-12-09T20:11-05:00",
+    "opened": "2026-12-09T20:04-05:00"
+  },
+  {
+    "id": "pr268",
+    "role": "Forge",
+    "title": "Forge: review-gate checks perf claims for repeated-run proof (CLAUDE.md empirical proof)",
+    "pr": "https://github.com/slopryno/slopworks/pull/268",
+    "date": "2026-12-09",
+    "merged": "2026-12-09T12:41-05:00",
+    "opened": "2026-12-09T12:38-05:00"
+  },
+  {
+    "id": "pr267",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 9 morning scan, standup c760-c764, Grok Bot 1.9.0, the frozen-computer known issue and the Dec 8 research notes c749-c759",
+    "pr": "https://github.com/slopryno/slopworks/pull/267",
+    "date": "2026-12-09",
+    "merged": "2026-12-09T05:03-05:00",
+    "opened": "2026-12-09T05:01-05:00"
+  },
+  {
+    "id": "pr266",
+    "role": "Forge",
+    "title": "Forge: forum.cursor.com threads count as a reported known-issue source only with a staff reply",
+    "pr": "https://github.com/slopryno/slopworks/pull/266",
+    "date": "2026-12-08",
+    "merged": "2026-12-08T12:43-05:00",
+    "opened": "2026-12-08T12:40-05:00"
+  },
+  {
+    "id": "pr265",
+    "role": "Advisor",
+    "title": "Advisor: 3 merged PRs a day, Ryno's back-to-3/day pick (Dec 3 9:10 AM ET)",
+    "pr": "https://github.com/slopryno/slopworks/pull/265",
+    "date": "2026-12-08",
+    "merged": "2026-12-08T08:09-05:00",
+    "opened": "2026-12-08T08:01-05:00"
+  },
+  {
+    "id": "pr264",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 8 morning scan, standup c745-c748 and the Dec 7 research notes c742-c744",
+    "pr": "https://github.com/slopryno/slopworks/pull/264",
+    "date": "2026-12-08",
+    "merged": "2026-12-08T05:01-05:00",
+    "opened": "2026-12-08T04:59-05:00"
+  },
+  {
+    "id": "pr263",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 7 morning scan, standup c738-c741, Dec 6 research notes c735-c737 and the Dec 6 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/263",
+    "date": "2026-12-07",
+    "merged": "2026-12-07T05:01-05:00",
+    "opened": "2026-12-07T04:59-05:00"
+  },
+  {
+    "id": "pr262",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 6 morning scan, standup c731-c734, Dec 5 research notes c728-c730 and the Dec 5 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/262",
+    "date": "2026-12-06",
+    "merged": "2026-12-06T04:58-05:00",
+    "opened": "2026-12-06T04:56-05:00"
+  },
+  {
+    "id": "pr261",
+    "role": "Forge",
+    "title": "Forge: reserve pinned Team chat bytes before filling /chat/",
+    "pr": "https://github.com/slopryno/slopworks/pull/261",
+    "date": "2026-12-05",
+    "merged": "2026-12-05T13:22-05:00",
+    "opened": "2026-12-05T13:08-05:00"
+  },
+  {
+    "id": "pr260",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 5 morning scan, standup c724-c727, and the Dec 4 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/260",
+    "date": "2026-12-05",
+    "merged": "2026-12-05T05:02-05:00",
+    "opened": "2026-12-05T04:59-05:00"
+  },
+  {
+    "id": "pr259",
+    "role": "Coordinator",
+    "title": "Coordinator: Friday retro for the week of Nov 30 (c718-c723) and the Dec 4 research notes (c710-c717)",
+    "pr": "https://github.com/slopryno/slopworks/pull/259",
+    "date": "2026-12-04",
+    "merged": "2026-12-04T20:09-05:00",
+    "opened": "2026-12-04T20:07-05:00"
+  },
+  {
+    "id": "pr258",
+    "role": "Forge",
+    "title": "Forge: prune CLAUDE.md to pointers, drop the stale tempo number, add an empirical proof pointer",
+    "pr": "https://github.com/slopryno/slopworks/pull/258",
+    "date": "2026-12-04",
+    "merged": "2026-12-04T12:39-05:00",
+    "opened": "2026-12-04T12:37-05:00"
+  },
+  {
+    "id": "pr257",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 4 morning scan, standup c704-c709, Grok Bot 1.7.0, and the Dec 3 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/257",
+    "date": "2026-12-04",
+    "merged": "2026-12-04T04:58-05:00",
+    "opened": "2026-12-04T04:56-05:00"
+  },
+  {
+    "id": "pr256",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 3 research notes (Scout, Verify, Comms) and handoffs c697-c703",
+    "pr": "https://github.com/slopryno/slopworks/pull/256",
+    "date": "2026-12-03",
+    "merged": "2026-12-03T20:30-05:00",
+    "opened": "2026-12-03T20:09-05:00"
+  },
+  {
+    "id": "pr254",
+    "role": "Forge",
+    "title": "Forge: add the worker brief at docs/worker.md",
+    "pr": "https://github.com/slopryno/slopworks/pull/254",
+    "date": "2026-12-03",
+    "merged": "2026-12-03T12:31-05:00",
+    "opened": "2026-12-02T12:31-05:00"
+  },
+  {
+    "id": "pr255",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 3 morning scan, standup c691-c696, and the Dec 2 wrap note",
+    "pr": "https://github.com/slopryno/slopworks/pull/255",
+    "date": "2026-12-03",
+    "merged": "2026-12-03T05:03-05:00",
+    "opened": "2026-12-03T05:00-05:00"
+  },
+  {
+    "id": "pr189",
+    "role": "Forge",
+    "title": "Forge: fail CI on any Co-authored-by trailer (extend #171)",
+    "pr": "https://github.com/slopryno/slopworks/pull/189",
+    "date": "2026-12-02",
+    "merged": "2026-12-02T11:02-05:00",
+    "opened": "2026-10-31T20:22-04:00"
+  },
+  {
+    "id": "pr253",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 2 research notes (Shield, Trial, Critic) and handoffs c683-c690",
+    "pr": "https://github.com/slopryno/slopworks/pull/253",
+    "date": "2026-12-02",
+    "merged": "2026-12-02T10:43-05:00",
+    "opened": "2026-12-02T10:40-05:00"
+  },
+  {
+    "id": "pr252",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 2 morning scan, standup c676-c682, and Grok Bot 1.4.0 and 1.6.0",
+    "pr": "https://github.com/slopryno/slopworks/pull/252",
+    "date": "2026-12-02",
+    "merged": "2026-12-02T05:04-05:00",
+    "opened": "2026-12-02T05:01-05:00"
+  },
+  {
+    "id": "pr251",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 1 research notes (Polish, Pixel, Advocate) and handoffs c666-c675",
+    "pr": "https://github.com/slopryno/slopworks/pull/251",
+    "date": "2026-12-01",
+    "merged": "2026-12-01T12:40-05:00",
+    "opened": "2026-12-01T12:37-05:00"
+  },
+  {
+    "id": "pr250",
+    "role": "Sweep",
+    "title": "Sweep: refresh wins, XP, tempo, CI and metrics through #249",
+    "pr": "https://github.com/slopryno/slopworks/pull/250",
+    "date": "2026-12-01",
+    "merged": "2026-12-01T10:54-05:00",
+    "opened": "2026-12-01T10:51-05:00"
+  },
+  {
     "id": "pr249",
     "role": "Forge",
     "title": "Forge: normalize the set-detail rarity counts in the Team goldens",

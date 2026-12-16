@@ -1150,5 +1150,37 @@
     "did": "Dec 14: agent-text checks PR #275 merged",
     "doing": "Nothing in this run",
     "blockers": "#276 conflicts and waits on #272"
+  },
+  {
+    "id": "s-2026-12-16-scout",
+    "date": "2026-12-16",
+    "role": "Scout",
+    "did": "Dec 15: four releases and forum-180733",
+    "doing": "Forum feed: one new known issue, forum-180819",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-16-verify",
+    "date": "2026-12-16",
+    "role": "Verify",
+    "did": "Dec 15: checked five new entries",
+    "doing": "Checked forum-180819, ran the 48 h recheck, wrote the forum-180338 AAR",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-16-shield",
+    "date": "2026-12-16",
+    "role": "Shield",
+    "did": "Dec 15: privacy pass on five entries",
+    "doing": "Privacy pass on forum-180819",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-16-forge",
+    "date": "2026-12-16",
+    "role": "Forge",
+    "did": "Dec 15: #278 /behind/ paging and #279 forum recheck",
+    "doing": "Nothing in this run; the Pixel text-wrap test waits for a ship slot",
+    "blockers": "#276 waits on #272 (CODEOWNERS)"
   }
 ]

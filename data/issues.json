@@ -104,5 +104,19 @@
     "state": "open",
     "staff_reply": true,
     "workaround": "Once the computer is back, ask a Bot to list what takes the most space and delete or move it; staff suggest staying under 100 GB."
+  },
+  {
+    "id": "forum-180819",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Rules one Bot saves don't reach other Bots",
+    "summary": "Since the mid-November memory change, a rule a Bot saves goes into that Bot's own memory, and no memory type is read by every Bot. Staff say others hit the same gap and it is with the team.",
+    "source": "https://forum.cursor.com/t/180819",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Give a rule meant for every Bot to each Bot. A routine follows the instruction saved with it, so change the routine itself, not only the chat."
   }
 ]

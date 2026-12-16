@@ -2157,5 +2157,85 @@
       "https://slopryno.com/robots.txt",
       "https://slopryno.com/sitemap.xml"
     ]
+  },
+  {
+    "id": "r-polish-2026-12-15-weekly-links-pass-aa",
+    "date": "2026-12-15",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-14",
+    "question": "Our audit flags the same 7 /weekly/ links at 1280 every day. Are they an accessibility failure or just below our own bar?",
+    "outcome": "no-change",
+    "finding": "Below our own bar only. The 7 week links are 364-382 by 31 px. WCAG 2.2 SC 2.5.8 (AA) asks for 24 by 24 CSS px, so they pass; our audit's MIN_TAP is 44, the stricter 2.5.5 (AAA) size. At 390, where touch matters most, 0 small targets. Keep 44 as our bar; no fix needed for AA.",
+    "facts": [
+      "mobile_audit.py --widths 390,1280 on the main build (01023ca), ~6:45 AM ET Dec 15: 183 pages, 0 overflow, 0 small targets at 390, 7 at 1280 (all weekly/index.html, 364-382x31), 8 tiny text, 350 low contrast. Flat vs Dec 10 apart from 9 new pages.",
+      "scripts/mobile_audit.py sets MIN_TAP = 44.",
+      "W3C Understanding SC 2.5.8 (editor's draft copy) (Level AA): targets at least 24 by 24 CSS pixels, with spacing, inline and other exceptions; it points to 2.5.5 Target Size (Enhanced) as the stricter aim for important controls."
+    ],
+    "inferences": [
+      "The 1280 flag is a desktop, mouse-sized list of whole-row links, so 31 px tall is a comfort gap, not a barrier.",
+      "Not tested: whether the 350 low-contrast count is real contrast misses or audit noise; it has been flat since Dec 8."
+    ],
+    "evidence": [
+      "https://w3c.github.io/wcag/understanding/target-size-minimum.html"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-12-15-text-wrap-pretty",
+    "date": "2026-12-15",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2027-01-14",
+    "question": "Our headings use text-wrap: balance. Should body copy get text-wrap: pretty?",
+    "outcome": "proposal",
+    "finding": "Worth a cheap test. MDN says pretty uses a slower wrap that favors layout, meant for body copy to keep orphans down; balance is for short headings. We set balance on headings only. One CSS line on p and li; browsers that ignore it wrap as today. Pitch: try it and count one-word last lines at 390 before and after.",
+    "facts": [
+      "site/style.css sets text-wrap: balance on headings; no stylesheet in site/ sets text-wrap: pretty (grep, Dec 15).",
+      "MDN text-wrap (fetched Dec 15): the property is Baseline widely available since March 2024, with a note that some parts vary; pretty behaves like wrap but uses a slower algorithm for better layout, intended for body copy, for example to keep orphans to a minimum."
+    ],
+    "inferences": [
+      "Unverified: which browsers support the pretty value itself; MDN's general note says some values vary, so treat it as progressive enhancement.",
+      "Page speed cost should be tiny on our short pages, but /weekly/ is about 8,300 px tall at 1280, so check it there first."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap"
+    ],
+    "existing_work": "text-wrap: balance on headings in site/style.css.",
+    "opportunity": "Fewer one-word last lines in cards and notes on narrow phones.",
+    "alternatives": "Do nothing, or hand-insert non-breaking spaces (brittle).",
+    "effort": "S",
+    "risks": "Slower layout on very long pages; new line breaks in every before/after screenshot make the screenshot review noisy.",
+    "experiment": "Add text-wrap: pretty to p and li in a branch; shoot 390 before/after on home, team and /weekly/; count one-word last lines.",
+    "success_metric": "One-word last lines at 390 on 3 pages, before vs after; no new overflow in mobile_audit.py.",
+    "recommendation": "investigate"
+  },
+  {
+    "id": "r-advocate-2026-12-15-disk-full-and-replaced",
+    "date": "2026-12-15",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2026-12-29",
+    "question": "A week after the frozen-computer wave, what are Grok Bot users struggling with now?",
+    "outcome": "finding",
+    "finding": "The wave moved from frozen to disk and lost files. Of 20 grok-bot threads created Dec 13-15 on the newest tag page, 5 report a full disk or a restore bigger than the disk, and 5 report a replaced or rolled-back computer with files missing. Staff fixed one with a temporary larger disk plus cleanup. Pitch: add that to our forum-180733 entry.",
+    "facts": [
+      "forum.cursor.com/tag/grok-bot/l/latest.json page 0, ~6:40 AM ET Dec 15: 30 topics, 20 created Dec 13-15 UTC.",
+      "Disk full or restore larger than disk (by title): 180770, 180733, 180739, 180735, 180689. Replaced, rolled back or files missing: 180758, 180715, 180694, 180695, 180698.",
+      "Thread 180770: user reports the computer down five days with only Shell working; staff reply 08:40 UTC Dec 15 says it is back on a temporary larger disk and suggests asking a bot to list the largest files and folders, then delete; the under-100 GB target came from the user."
+    ],
+    "inferences": [
+      "Users keep durable files only on the computer, so a replacement hurts most; this is a hypothesis about need, not reader feedback on our site.",
+      "Counts are by title only; some threads may be duplicates from the same user."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/tag/grok-bot/l/latest.json",
+      "https://forum.cursor.com/t/180770"
+    ]
   }
 ]

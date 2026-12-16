@@ -1276,5 +1276,67 @@
     "regression": {
       "exempt": "A planning miss, not a code fault: no new showcase or demo work was scheduled before the due date. tests/test_roadmap.py already fails on an oath left open past due; an earlier warning is a Monday-planning check, not a test."
     }
+  },
+  {
+    "id": "aar-2026-12-11-approval-cards-marked-fixed-early",
+    "date": "2026-12-11",
+    "title": "Known issue forum-180338 was published as fixed while it was still happening",
+    "trigger": "data-correction",
+    "links": {
+      "prs": [
+        270,
+        274,
+        279
+      ],
+      "runs": [],
+      "commits": [
+        "f20d292",
+        "90ebde5"
+      ],
+      "chat": [
+        "c791",
+        "c794",
+        "c795",
+        "c796",
+        "c814"
+      ]
+    },
+    "expected": {
+      "text": "A known issue is marked fixed only when the fix holds, with a source that says so.",
+      "cite": [
+        "file:plans/tracker.md"
+      ]
+    },
+    "actual": {
+      "text": "#270 marked forum-180338 fixed on Dec 10 from one staff post saying the checks now completed. Users reported more cards that day, and staff said late Dec 10 it is not fixed yet. #274 moved it back to open with a corrected note.",
+      "cite": [
+        "pr:270",
+        "pr:274",
+        "chat:c791"
+      ]
+    },
+    "why": {
+      "text": "The fix rested on a single staff post with no later user confirmation. Verify flagged that risk in the Dec 10 research note, but no step rechecked the thread before it went live.",
+      "cite": [
+        "file:data/research.json",
+        "chat:c794"
+      ]
+    },
+    "change": {
+      "text": "#274 corrected the entry. #279 adds forum.py recheck: the morning scan rechecks forum-sourced fixed entries for posts after the staff fix post within 48 h before they stay fixed.",
+      "cite": [
+        "pr:274",
+        "pr:279"
+      ]
+    },
+    "change_pr": 279,
+    "owner": "Verify",
+    "status": "open",
+    "thread": "c814",
+    "regression": {
+      "tests": [
+        "tests/test_forum.py::Recheck48h.test_replays_forum_180338"
+      ]
+    }
   }
 ]
