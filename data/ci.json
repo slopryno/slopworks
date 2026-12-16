@@ -1,31 +1,13 @@
 {
-  "window_start": "2026-10-28T09:46-04:00",
+  "window_start": "2026-10-30T06:36-04:00",
   "days": [
     {
-      "date": "2026-10-28",
-      "main_ci_runs": 5,
-      "main_ci_failed": 0,
-      "pages_runs": 5,
-      "pages_failed": 0,
-      "pr_ci_failed_bot": 0,
-      "pr_ci_failed_dependabot": 0
-    },
-    {
-      "date": "2026-10-29",
-      "main_ci_runs": 13,
-      "main_ci_failed": 0,
-      "pages_runs": 13,
-      "pages_failed": 0,
-      "pr_ci_failed_bot": 4,
-      "pr_ci_failed_dependabot": 0
-    },
-    {
       "date": "2026-10-30",
-      "main_ci_runs": 17,
+      "main_ci_runs": 8,
       "main_ci_failed": 0,
-      "pages_runs": 17,
+      "pages_runs": 8,
       "pages_failed": 0,
-      "pr_ci_failed_bot": 3,
+      "pr_ci_failed_bot": 1,
       "pr_ci_failed_dependabot": 0
     },
     {
@@ -174,9 +156,117 @@
     },
     {
       "date": "2026-12-01",
+      "main_ci_runs": 4,
+      "main_ci_failed": 0,
+      "pages_runs": 4,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-02",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-03",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-04",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-05",
       "main_ci_runs": 2,
       "main_ci_failed": 0,
       "pages_runs": 2,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-06",
+      "main_ci_runs": 1,
+      "main_ci_failed": 0,
+      "pages_runs": 1,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-07",
+      "main_ci_runs": 1,
+      "main_ci_failed": 0,
+      "pages_runs": 1,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-08",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 1,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-09",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 2,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-10",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-11",
+      "main_ci_runs": 1,
+      "main_ci_failed": 0,
+      "pages_runs": 1,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-14",
+      "main_ci_runs": 1,
+      "main_ci_failed": 0,
+      "pages_runs": 1,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-15",
+      "main_ci_runs": 3,
+      "main_ci_failed": 0,
+      "pages_runs": 3,
       "pages_failed": 0,
       "pr_ci_failed_bot": 0,
       "pr_ci_failed_dependabot": 0
