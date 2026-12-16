@@ -273,5 +273,10 @@
     "at": "2026-12-16T05:01-05:00",
     "branch": "bot/data-morning-1216",
     "reason": "this PR is not a visible change, so it does not take --verdict files"
+  },
+  {
+    "at": "2026-12-16T05:14-05:00",
+    "branch": "bot/feature-sweep-cap-1216",
+    "reason": "missing whole-screen verdict from Advisor, Advocate, Analyst, Assistant, Atlas, Comms, Coordinator, Critic, Gamemaster, Lens, Librarian, Polish, Scoutmaster, Shield, Sketch, Strategy, Sweep, Trial (vi"
   }
 ]
