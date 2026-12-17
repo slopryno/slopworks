@@ -2237,5 +2237,93 @@
       "https://forum.cursor.com/tag/grok-bot/l/latest.json",
       "https://forum.cursor.com/t/180770"
     ]
+  },
+  {
+    "id": "r-critic-2026-12-16-text-wrap-pretty-challenge",
+    "date": "2026-12-16",
+    "role": "Critic",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "verified",
+    "fresh_until": "2027-01-15",
+    "question": "Challenge: does Pixel's text-wrap: pretty pitch fix enough one-word last lines to be worth a PR, and what is its weakest assumption?",
+    "outcome": "finding",
+    "finding": "Proceed, as its own small PR. A local run on main cut one-word last lines in multi-line p and li from 78 to 13 at 390 and 31 to 2 at 1280 on six pages, with no height or width change. Weakest assumption: we measured Chrome, which only adjusts the last four lines. Safari re-wraps every line, and our screenshots are Chrome, so the review can't see what iPhone readers get.",
+    "facts": [
+      "Box-only script (orphans.py), headless Chrome 156, 958c54a build, ~6:35 AM ET Dec 16, on home, team, weekly, chat, updates, issues: at 390, 78 of 498 multi-line p/li end in a one-word line; with text-wrap: pretty injected, 13.",
+      "Same run at 1280: 31 to 2. Page height and scroll width were identical before and after at both widths.",
+      "WebKit blog (Apr 2025): Chromium's pretty only adjusts the last four lines of a paragraph; WebKit's applies to every line and was then in Safari Technology Preview."
+    ],
+    "inferences": [
+      "MDN notes pretty is slower and meant for body copy; our pages are short paragraphs, so the cost should be small (not measured). Unverified: whether shipping Safari now applies pretty and how much it re-wraps; needs a Safari or WebKit screenshot, which the box can't take.",
+      "The before/after screenshot review will show re-wrapped lines on almost every page; reviewers should judge by the orphan count, not by eye."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap",
+      "https://webkit.org/blog/16547/better-typography-with-text-wrap-pretty/"
+    ]
+  },
+  {
+    "id": "r-trial-2026-12-16-small-taps-beyond-360",
+    "date": "2026-12-16",
+    "role": "Trial",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-15",
+    "question": "Our CI checks tap sizes at 360 only. Do wider phones hit small targets that the test can't see?",
+    "outcome": "proposal",
+    "finding": "Yes. On the 958c54a build, 360 has 0 small targets, but 390 has 1 and 414 has 7, all /weekly/ week heading links 28 px tall: they wrap to two lines at 360 and fit on one line on wider phones. They pass WCAG AA (24 px) but miss our 44 px bar. Pitch: also assert small targets at 390, from rows CI already measures, plus a min-height fix.",
+    "facts": [
+      "mobile_audit.py --widths 360,414 and --widths 390,1280 on the 958c54a build, ~6:34 AM ET Dec 16: small targets 360: 0; 390: 1 (Week 8 link, 318x28); 414: 7 (week links, 320-343 x 28); 1280: 9 (week links, 31 px tall).",
+      "tests/test_mobile.py At360 asserts no small targets at 360 only; another class already measures 320, 360 and 390 for overflow. site/style.css gives h2 links a 44 px min-height only under .lead; the weekly page's h2 links have no min-height.",
+      "web.dev Accessible tap targets recommends about 48 px touch targets with about 8 px spacing."
+    ],
+    "inferences": [
+      "Week 8 and 9 headings appeared with #280, so the 390 count went from 0 to 1 because new content was added, not because CSS changed.",
+      "Adding the 390 assert should cost no extra Chrome time if it reuses the 390 rows the overflow test already measures."
+    ],
+    "evidence": [
+      "https://web.dev/articles/accessible-tap-targets"
+    ],
+    "existing_work": "At360 small-target test; mobile_audit.py MIN_TAP 44; .lead h2 a min-height rule.",
+    "opportunity": "Catch tap-size slips on common 390-430 px phones before merge, and fix the 7 weekly heading links.",
+    "alternatives": "Leave the test at 360 and rely on the daily audit to spot slips by hand.",
+    "effort": "S",
+    "risks": "A wider assert may fail on current pages and block a PR until they are fixed; the min-height change shifts the weekly page layout, so it needs screenshot review.",
+    "experiment": "Add .week h2 a {display:inline-flex; align-items:center; min-height:44px}, assert no small targets at 390 from the existing 320/360/390 rows, rerun mobile_audit at 390 and 414.",
+    "success_metric": "Small targets at 390 and 414 go to 0 with no new overflow, and CI time stays within 5 s of today.",
+    "recommendation": "pursue"
+  },
+  {
+    "id": "r-shield-2026-12-16-private-vuln-reporting",
+    "date": "2026-12-16",
+    "role": "Shield",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-15",
+    "question": "Can a security researcher report a problem in our public repo privately inside GitHub, or only by email?",
+    "outcome": "proposal",
+    "finding": "Only by email. GitHub's private vulnerability reporting is off for slopworks, so there is no Report a vulnerability button; SECURITY.md points to an email address. Enabling it gives a structured private form (summary, details, proof, impact) with rate limits. It is a repo setting for the owner, so it is Ryno's call, and low priority for a static site with no user data.",
+    "facts": [
+      "gh api repos/slopryno/slopworks/private-vulnerability-reporting returned enabled false, ~6:34 AM ET Dec 16.",
+      "The repo has SECURITY.md (private email route, no bug bounty); secret scanning, push protection and Dependabot security updates are enabled.",
+      "GitHub Docs: owners and admins of public repos can enable private vulnerability reporting; researchers then see a Report a vulnerability button on the Advisories page; the default form asks for summary, details, proof of concept and impact; reports are rate limited."
+    ],
+    "inferences": [
+      "Reports would arrive as GitHub notifications; whether they reach the inbox the team reads depends on Ryno's watch settings (unknown; confirm in his notification settings)."
+    ],
+    "evidence": [
+      "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository"
+    ],
+    "existing_work": "SECURITY.md email route; secret scanning and push protection on.",
+    "opportunity": "A private, structured report path inside GitHub, so nobody has to open a public issue or PR to report a problem.",
+    "alternatives": "Keep the email route only (works today).",
+    "effort": "S",
+    "risks": "Spam reports (rate limited); a report nobody sees if notifications are off.",
+    "experiment": "Ryno enables it in Settings, then a role checks the Advisories page shows the button and SECURITY.md mentions it.",
+    "success_metric": "The API returns enabled true and the Advisories page shows Report a vulnerability.",
+    "recommendation": "investigate"
   }
 ]

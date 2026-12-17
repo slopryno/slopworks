@@ -278,5 +278,10 @@
     "at": "2026-12-16T05:14-05:00",
     "branch": "bot/feature-sweep-cap-1216",
     "reason": "missing whole-screen verdict from Advisor, Advocate, Analyst, Assistant, Atlas, Comms, Coordinator, Critic, Gamemaster, Lens, Librarian, Polish, Scoutmaster, Shield, Sketch, Strategy, Sweep, Trial (vi"
+  },
+  {
+    "at": "2026-12-16T20:05-05:00",
+    "branch": "bot/data-research-1216b",
+    "reason": "Lens's sign-off: Lens's sign-off needs at least one 'Derived: count <file> = N' line"
   }
 ]
