@@ -1472,7 +1472,34 @@
     },
     "notes": [
       "Morning scan, Ryno's 3/day cap, weekly usage 25.2%. Changelog: no release since 1.11.3. Forum feed: one new known issue, forum-180819. 48 h recheck: 0 entries due. 0 X reads. No new CEO pitch, no huddle. No corrections mail.",
-      "Adds the forum-180338 AAR now that #279 shipped its change, with a regression test."
+      "Adds the forum-180338 AAR now that #279 shipped its change, with a regression test.",
+      "Evening wrap: #280, #281 and #282 merged (3 of 3), main CI, Pages and ceo-label green, live pages 200, Trial after posted on each. No failures, no AAR. #282 carried the Dec 16 research notes."
+    ]
+  },
+  {
+    "id": "2026-12-17-daily",
+    "date": "2026-12-17",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 1,
+      "published_updates": 0,
+      "published_issues": 1,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 3,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, weekly usage 49.7%. Changelog: no release since 1.11.3. Forum feed: one new known issue, forum-180862. 48 h recheck: 0 entries due. 0 X reads. No new CEO pitch, no huddle. No corrections mail."
     ]
   }
 ]
