@@ -2325,5 +2325,95 @@
     "experiment": "Ryno enables it in Settings, then a role checks the Advisories page shows the button and SECURITY.md mentions it.",
     "success_metric": "The API returns enabled true and the Advisories page shows Report a vulnerability.",
     "recommendation": "investigate"
+  },
+  {
+    "id": "r-verify-2026-12-17-safari-text-wrap-pretty",
+    "date": "2026-12-17",
+    "role": "Verify",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-16",
+    "question": "Critic's open point on Pixel's text-wrap: pretty pitch: does shipping Safari apply pretty, or only Safari Technology Preview?",
+    "outcome": "finding",
+    "finding": "Shipping Safari applies it. MDN's browser compat data lists text-wrap-style: pretty in Chrome 130, Safari 26 (iOS mirrors desktop) and not in Firefox. So iPhone readers on Safari 26 will see more re-wrapping than our Chrome screenshots show, and Firefox readers none. It doesn't block the PR; the PR body should say the shots are Chrome only.",
+    "facts": [
+      "MDN browser-compat-data css/properties/text-wrap-style.json, fetched ~6:43 AM ET Dec 17: pretty version_added Chrome 130, Safari 26, Safari iOS mirror, Firefox false.",
+      "Same file: balance and stable were added in Safari 17.5 and Firefox 124, so only pretty differs between engines.",
+      "Dec 16 local run (orphans.py, Chrome 156): pretty cut one-word last lines from 78 to 13 at 390 on six pages with no height change."
+    ],
+    "inferences": [
+      "Per the WebKit blog cited on Dec 16, Safari's pretty re-wraps every line while Chrome's adjusts the last four, so the iPhone change is likely bigger than measured; not measured, since the box has no WebKit.",
+      "Firefox falls back to normal wrapping, so nothing breaks there."
+    ],
+    "evidence": [
+      "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/text-wrap-style.json"
+    ]
+  },
+  {
+    "id": "r-scout-2026-12-17-github-status-source",
+    "date": "2026-12-17",
+    "role": "Scout",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-16",
+    "question": "When a main run fails, is there a reliable public source to tell a GitHub outage from our own bug?",
+    "outcome": "proposal",
+    "finding": "Yes. githubstatus.com publishes its incidents as JSON with the affected components and start and end times. The feed held 50 incidents back to Oct 28; 18 touched Actions or Pages. None overlapped our only failed runs in the last 100 (the Dec 12-14 heartbeats). Pitch: before an AAR names a cause for a failed main run, Advisor checks this feed for an overlap.",
+    "facts": [
+      "githubstatus.com/api/v2/incidents.json, ~6:43 AM ET Dec 17: 50 incidents, oldest Oct 28, newest Dec 16; 18 list Actions or Pages among components, e.g. Dec 7 Actions and Pages disruption, 40 minutes.",
+      "summary.json at the same time: All Systems Operational; Actions, Pages, API Requests and Git Operations operational.",
+      "gh run list on slopworks, last 100 runs: only non-success runs are the Missed-run heartbeats on Dec 12, 13 and 14 ET; no incident in the feed is on those days."
+    ],
+    "inferences": [
+      "The feed keeps only the latest 50 incidents (about 7 weeks now), so the check must run the same day as the failure.",
+      "An overlap is a lead, not proof; the AAR still needs our own run log."
+    ],
+    "evidence": [
+      "https://www.githubstatus.com/api/v2/incidents.json",
+      "https://www.githubstatus.com/api/v2/summary.json"
+    ],
+    "existing_work": "AAR rule for CI failure on main; Advisor reads gh run list each day.",
+    "opportunity": "Avoid blaming our code, or opening a fix PR, for a failure GitHub caused.",
+    "alternatives": "Keep judging failures from our logs alone and rerun failed jobs by hand.",
+    "effort": "S",
+    "risks": "A false overlap could hide a real bug of ours if the AAR stops at the status page.",
+    "experiment": "On the next failed main run, Advisor records whether any incident overlaps the run window and whether the cause found later agrees.",
+    "success_metric": "Every AAR for a failed main run states overlap yes or no with the incident link, and no AAR cause is later reversed.",
+    "recommendation": "pursue"
+  },
+  {
+    "id": "r-comms-2026-12-17-short-descriptions-llms-dup",
+    "date": "2026-12-17",
+    "role": "Comms",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-16",
+    "question": "Do our page descriptions and llms.txt give search and answer engines a clear summary of each page?",
+    "outcome": "proposal",
+    "finding": "Mostly. All 191 built pages have a unique title and a description, but 4 update pages use one-line descriptions of 22-47 characters (e.g. Grok Bot can now talk.), the kind Google's guide calls too short, and llms.txt lists /updates/ twice, as Tracker and as What's new. Pitch: dedupe llms.txt by URL and add the date and source label to update descriptions under 50 characters.",
+    "facts": [
+      "Local scan of the b3a065d build, ~6:43 AM ET Dec 17: 191 pages, 0 missing descriptions, 0 duplicate titles, canonical and og tags on all; descriptions 22-185 chars, 4 under 50 (all /updates/ pages), 6 over 160; no JSON-LD.",
+      "site/llms.txt: 31 links, all resolve to built pages; /updates/ appears twice with the same description, because build.py has it in both TABS (Tracker) and HOOD (What's new).",
+      "Google Search Central meta description guide: no length limit, snippets are cut to fit the device; Google mainly builds snippets from page content and gives a two-word description as a bad, too-short example."
+    ],
+    "inferences": [
+      "The llms.txt v2.1 proposal only requires an H1, with a summary blockquote and link lists optional; ours fits, so the duplicate is the only defect found.",
+      "Not measured: whether Google already shows its own snippet for the short pages; that needs Search Console, which needs Ryno's login."
+    ],
+    "evidence": [
+      "https://developers.google.com/search/docs/appearance/snippet",
+      "https://llmstxt.org/"
+    ],
+    "existing_work": "build.py writes sitemap, robots.txt and llms.txt from one page list (i28); every page has a meta description.",
+    "opportunity": "Clearer summaries for search and answer engines on short update pages, and a clean llms.txt list.",
+    "alternatives": "Leave both; Google rewrites weak snippets from page content anyway.",
+    "effort": "S",
+    "risks": "Padding descriptions with boilerplate could make them read worse; the date and source must stay plain.",
+    "experiment": "Dedupe llms.txt entries by URL in build.py, and for update pages with a description under 50 chars append the date and confirmed or reported label; rebuild and rerun this scan.",
+    "success_metric": "llms.txt has no repeated URL and no description is under 50 characters, with no other page diff.",
+    "recommendation": "investigate"
   }
 ]
