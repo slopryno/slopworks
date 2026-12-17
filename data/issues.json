@@ -118,5 +118,19 @@
     "state": "open",
     "staff_reply": true,
     "workaround": "Give a rule meant for every Bot to each Bot. A routine follows the instruction saved with it, so change the routine itself, not only the chat."
+  },
+  {
+    "id": "forum-180862",
+    "date": "2026-12-16",
+    "added": "2026-12-17",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Bot browser fails on every site via PC",
+    "summary": "When a Bot's browser traffic goes out through your PC and that network inspects secure traffic, as some work networks and security software do, every page fails with ERR_FAILED while the shell still works. Staff call it a known issue.",
+    "source": "https://forum.cursor.com/t/180862",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "In the Grok Bot desktop app on your PC, open Settings, then Permissions, and under Network turn off Route Bot's traffic through this computer. Staff confirmed this fixed it."
   }
 ]

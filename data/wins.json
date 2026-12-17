@@ -1,5 +1,32 @@
 [
   {
+    "id": "pr282",
+    "role": "Sweep",
+    "title": "Sweep: Dec 16 research (Critic, Trial, Shield), Wednesday challenge and chat c816-c823",
+    "pr": "https://github.com/slopryno/slopworks/pull/282",
+    "date": "2026-12-16",
+    "merged": "2026-12-16T20:11-05:00",
+    "opened": "2026-12-16T20:08-05:00"
+  },
+  {
+    "id": "pr281",
+    "role": "Forge",
+    "title": "Forge: cap Sweep's standup list under the 250-word details cap; wins.py keeps #175's readable title",
+    "pr": "https://github.com/slopryno/slopworks/pull/281",
+    "date": "2026-12-16",
+    "merged": "2026-12-16T12:45-05:00",
+    "opened": "2026-12-16T12:42-05:00"
+  },
+  {
+    "id": "pr280",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 16 morning scan, forum-180819, the forum-180338 AAR, standup c810-c815",
+    "pr": "https://github.com/slopryno/slopworks/pull/280",
+    "date": "2026-12-16",
+    "merged": "2026-12-16T05:06-05:00",
+    "opened": "2026-12-16T05:03-05:00"
+  },
+  {
     "id": "pr279",
     "role": "Forge",
     "title": "Forge: 48 h recheck of forum-sourced fixed known issues (forum.py recheck)",
