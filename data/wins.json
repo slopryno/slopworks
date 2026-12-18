@@ -1,5 +1,23 @@
 [
   {
+    "id": "pr284",
+    "role": "Sweep",
+    "title": "Sweep: Dec 17 research (Verify, Scout, Comms), Advisor, Polish quick look, chat c830-c838",
+    "pr": "https://github.com/slopryno/slopworks/pull/284",
+    "date": "2026-12-17",
+    "merged": "2026-12-17T20:10-05:00",
+    "opened": "2026-12-17T20:08-05:00"
+  },
+  {
+    "id": "pr283",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 17 morning scan, forum-180862, standup c824-c829",
+    "pr": "https://github.com/slopryno/slopworks/pull/283",
+    "date": "2026-12-17",
+    "merged": "2026-12-17T05:09-05:00",
+    "opened": "2026-12-17T05:01-05:00"
+  },
+  {
     "id": "pr282",
     "role": "Sweep",
     "title": "Sweep: Dec 16 research (Critic, Trial, Shield), Wednesday challenge and chat c816-c823",
