@@ -773,5 +773,16 @@
     "title": "Grok Bot 1.11.3: Apps and OneNote",
     "summary": "Dec 14 release: Bots build and publish web apps from chat, routines can start when Outlook mail arrives, OneNote connects, and X Premium includes a Bot computer.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-12-1",
+    "date": "2026-12-16",
+    "added": "2026-12-18",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.12.1: PR cards, 3D cross-sections",
+    "summary": "Dec 16 release (includes 1.12.0): PR status cards in chat, code-block line wrap, 3D cross-sections, customizable fullscreen exit shortcuts, and cloud agents on Ubuntu or blank machines.",
+    "source": "https://x.ai/changelog/bot"
   }
 ]

@@ -1499,7 +1499,34 @@
       "pitches": 0
     },
     "notes": [
-      "Morning scan, Ryno's 3/day cap, weekly usage 49.7%. Changelog: no release since 1.11.3. Forum feed: one new known issue, forum-180862. 48 h recheck: 0 entries due. 0 X reads. No new CEO pitch, no huddle. No corrections mail."
+      "Morning scan, Ryno's 3/day cap, weekly usage 49.7%. Changelog: no release since 1.11.3. Forum feed: one new known issue, forum-180862. 48 h recheck: 0 entries due. 0 X reads. No new CEO pitch, no huddle. No corrections mail.",
+      "Evening wrap: #283 and #284 merged (2 of 3), main CI, Pages and ceo-label green, live pages 200, Trial after posted on both. No failures, no AAR. #284 carried Dec 17 research. Weekly usage hit 79.5%."
+    ]
+  },
+  {
+    "id": "2026-12-18-daily",
+    "date": "2026-12-18",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 0,
+    "counts": {
+      "posts_screened": 0,
+      "candidates": 4,
+      "published_updates": 1,
+      "published_issues": 3,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 5,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan, Ryno's 3/day cap, weekly usage 81% (over 80% guard). Changelog: Grok Bot 1.12.1 (Dec 16, includes 1.12.0). Forum feed: 3 new issues with staff replies (180922, 180973, 180977). 48 h recheck: 0 due. 0 X reads. No new CEO pitch, no huddle. No corrections mail."
     ]
   }
 ]

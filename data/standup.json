@@ -1222,5 +1222,45 @@
     "did": "Dec 16: tap-size research and Trial after on #280",
     "doing": "Pitch: .week h2 links at 44 px with a 390 assert, next ship slot",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-18-scout",
+    "date": "2026-12-18",
+    "role": "Scout",
+    "did": "Dec 17: forum-180862 and githubstatus.com research",
+    "doing": "Published Grok Bot 1.12.1 and 3 forum issues (180922, 180973, 180977)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-18-verify",
+    "date": "2026-12-18",
+    "role": "Verify",
+    "did": "Dec 17: checked forum-180862 and Safari 26 text-wrap research",
+    "doing": "Verified 1.12.1 changelog, 3 forum staff replies, and 48 h recheck (0 due)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-18-shield",
+    "date": "2026-12-18",
+    "role": "Shield",
+    "did": "Dec 17: privacy pass on forum-180862",
+    "doing": "Privacy pass on 1.12.1 and forum-180922, 180973, 180977",
+    "blockers": "Private vulnerability reporting is Ryno's call"
+  },
+  {
+    "id": "s-2026-12-18-sweep",
+    "date": "2026-12-18",
+    "role": "Sweep",
+    "did": "Dec 17: data PRs #283 and #284",
+    "doing": "Dec 18 data PR: run record, standup, Dec 17 wrap note; usage at 81% (over 80% guard)",
+    "blockers": "Weekly usage 81% with $0 credits until Mon Dec 21"
+  },
+  {
+    "id": "s-2026-12-18-trial",
+    "date": "2026-12-18",
+    "role": "Trial",
+    "did": "Dec 17: Trial after on #283 and #284",
+    "doing": "Preflight on Dec 18 data PR; .week h2 44 px fix still queued for ship slot",
+    "blockers": "none"
   }
 ]

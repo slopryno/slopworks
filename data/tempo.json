@@ -22,11 +22,11 @@
     "data-correction"
   ],
   "mode": "slowed",
-  "clean_prs": 3,
+  "clean_prs": 5,
   "tripped_by": "aar-2026-12-11-approval-cards-marked-fixed-early",
   "trip_pr": 279,
   "trip_at": "2026-12-15T12:35-05:00",
-  "as_of_pr": 282,
+  "as_of_pr": 284,
   "days": [
     {
       "date": "2026-10-18",
@@ -175,6 +175,10 @@
     {
       "date": "2026-12-16",
       "prs": 3
+    },
+    {
+      "date": "2026-12-17",
+      "prs": 2
     }
   ],
   "violations": [],

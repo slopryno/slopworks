@@ -132,5 +132,47 @@
     "state": "open",
     "staff_reply": true,
     "workaround": "In the Grok Bot desktop app on your PC, open Settings, then Permissions, and under Network turn off Route Bot's traffic through this computer. Staff confirmed this fixed it."
+  },
+  {
+    "id": "forum-180922",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Projects with GPT history block Grok Bot",
+    "summary": "Since Dec 15, Grok Bot cannot connect to a Cursor Project if any agent ever ran on an OpenAI GPT model there. Staff say the block follows project history, so switching models does not clear it.",
+    "source": "https://forum.cursor.com/t/180922",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Have Grok Bot create a fresh Project, keep every agent off GPT models, and do not fork, move agents, or hand work over from the old Project."
+  },
+  {
+    "id": "forum-180973",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Local tasks fail with computer not registered",
+    "summary": "On desktop v1.12.1, local commands on Windows or Mac can fail saying the computer is not registered even while it shows online. Staff say a chat state bug causes it and a backend fix is rolling out.",
+    "source": "https://forum.cursor.com/t/180973",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Run local commands from another Bot or a new Bot chat; staff say the bug is tied to that specific chat, not the registered computers."
+  },
+  {
+    "id": "forum-180977",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Point and Chat hides Windows tray icon",
+    "summary": "In desktop 1.12 on Windows 11, turning on the Point and Chat keyboard shortcut makes the system tray icon render blank while its tooltip still works. Staff say it happens with the default black Bot avatar and filed a fix.",
+    "source": "https://forum.cursor.com/t/180977",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Turn off the Point and Chat keyboard shortcut to restore the tray icon; staff confirmed this workaround."
   }
 ]
