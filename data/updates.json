@@ -784,5 +784,49 @@
     "title": "Grok Bot 1.12.1: PR cards, 3D cross-sections",
     "summary": "Dec 16 release (includes 1.12.0): PR status cards in chat, code-block line wrap, 3D cross-sections, customizable fullscreen exit shortcuts, and cloud agents on Ubuntu or blank machines.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-2026-12-15",
+    "date": "2026-12-15",
+    "added": "2026-12-22",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "iPhone 1.31.0: Apple Watch app, Code Mode",
+    "summary": "Dec 15 iPhone release: an Apple Watch app with watch face complications, Similar products on product pages, and routines that run in Code Mode.",
+    "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "changelog-1-13-1",
+    "date": "2026-12-18",
+    "added": "2026-12-22",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.13.1: Read aloud, skill files",
+    "summary": "Dec 18 release (includes 1.13.0): Read aloud for Bot replies, saved skills that keep files, Teams channel routines, and cloud agents on Windows or macOS.",
+    "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "2133975379274551591",
+    "date": "2026-12-18",
+    "added": "2026-12-22",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot works with Apple CarPlay",
+    "summary": "The official @bot account posted that Grok Bot now works with Apple CarPlay. A team member listed CarPlay among the places you can talk to your Bots.",
+    "source": "https://x.com/bot/status/2133975379274551591"
+  },
+  {
+    "id": "changelog-1-14-0",
+    "date": "2026-12-20",
+    "added": "2026-12-22",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot 1.14.0: Bots as Slack teammates",
+    "summary": "Dec 20 release: Bots act as teammates in Slack, tagging the right person and following up, Erase computer wipes a Bot's computer, and attachments send on blocking networks.",
+    "source": "https://x.ai/changelog/bot"
   }
 ]

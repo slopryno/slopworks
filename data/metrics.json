@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-17T20:10-05:00",
-  "newest_day": "2026-12-17",
-  "days_of_history": 42,
-  "ci_window_start": "2026-10-30T14:55-04:00",
+  "as_of": "2026-12-18T05:04-05:00",
+  "newest_day": "2026-12-18",
+  "days_of_history": 43,
+  "ci_window_start": "2026-10-30T20:16-04:00",
   "totals": {
-    "prs": 275,
+    "prs": 276,
     "open_to_merge_min": 2,
     "ci_catches": 17,
     "main_failures": 2,
@@ -18,7 +18,7 @@
   },
   "pace": {
     "mode": "slowed",
-    "clean_prs": 5,
+    "clean_prs": 6,
     "clean_needed": 10
   },
   "days": [
@@ -609,6 +609,20 @@
       "reverts": 0,
       "blocks": 0,
       "refusals": 0
+    },
+    {
+      "date": "2026-12-18",
+      "prs": 1,
+      "open_to_merge_min": 3,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
     }
   ],
   "sprints": [
@@ -689,17 +703,17 @@
     {
       "key": "prs",
       "label": "Merged PRs",
-      "prev": 3,
-      "new": 2,
+      "prev": 2,
+      "new": 1,
       "direction": "down",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 3,
-      "new": 5,
-      "direction": "up",
+      "prev": 5,
+      "new": 3,
+      "direction": "down",
       "verdict": null
     },
     {
@@ -783,7 +797,7 @@
       "target": "Every new tracker item logged within 1 day, and 2 features demoed within 7 days of entry",
       "source": "data/updates.json, data/cases.json",
       "status": "in progress",
-      "now": "8 of 29 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
+      "now": "8 of 33 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
     }
   ]
 }

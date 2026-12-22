@@ -1262,5 +1262,45 @@
     "did": "Dec 17: Trial after on #283 and #284",
     "doing": "Preflight on Dec 18 data PR; .week h2 44 px fix still queued for ship slot",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-22-scout",
+    "date": "2026-12-22",
+    "role": "Scout",
+    "did": "Dec 18: Grok Bot 1.12.1 and 3 forum issues",
+    "doing": "Found 4 updates (iPhone 1.31.0, 1.13.1, CarPlay, 1.14.0) and 5 forum issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-22-verify",
+    "date": "2026-12-22",
+    "role": "Verify",
+    "did": "Dec 18: verified 1.12.1 and 3 forum staff replies",
+    "doing": "Verified changelog releases, CarPlay post, 5 forum staff replies; 48 h recheck (0 due)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-22-shield",
+    "date": "2026-12-22",
+    "role": "Shield",
+    "did": "Dec 18: privacy pass on 1.12.1 and 3 forum issues",
+    "doing": "Privacy pass on 4 updates and 5 forum issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-22-sweep",
+    "date": "2026-12-22",
+    "role": "Sweep",
+    "did": "Dec 18: data PR #285",
+    "doing": "Dec 22 data PR: run record, Dec 19-21 skipped records, standup",
+    "blockers": "Dec 19-21 runs missing; cause not confirmed"
+  },
+  {
+    "id": "s-2026-12-22-trial",
+    "date": "2026-12-22",
+    "role": "Trial",
+    "did": "Dec 18: preflight on #285",
+    "doing": "Preflight on Dec 22 data PR; .week h2 44 px fix still queued",
+    "blockers": "none"
   }
 ]
