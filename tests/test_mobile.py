@@ -88,6 +88,12 @@ class Visual(unittest.TestCase):
     def test_nothing_past_the_right_edge_even_clipped(self):
         self.assertEqual(self.problems("past_right_edge"), {})
 
+    def test_tap_targets_at_least_44px_at_390(self):
+        # Reuse the 390 rows already measured above so CI adds no extra Chrome pass.
+        rows = [r for r in self.rows if r["width"] == 390]
+        self.assertEqual(len(rows), len(mobile_audit.pages()))
+        self.assertEqual({r["page"]: r["small_examples"][:3] for r in rows if r["small_targets"]}, {})
+
 
 @unittest.skipUnless(mobile_audit.chrome() or os.environ.get("CI"), "headless Chrome not installed (required on CI)")
 class VisualDetectorsFire(unittest.TestCase):
