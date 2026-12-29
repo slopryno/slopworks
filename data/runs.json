@@ -1589,7 +1589,108 @@
       "pitches": 0
     },
     "notes": [
-      "Morning scan; Dec 19-21 recorded as skipped. Changelog: iPhone 1.31.0 (Dec 15, missed earlier), 1.13.1, 1.14.0. X: @bot CarPlay. Forum: 5 new issues with staff replies (181159 fixed). 48 h recheck: 0 due. 2 X reads. No new CEO pitch. No corrections mail."
+      "Morning scan; Dec 19-21 recorded as skipped. Changelog: iPhone 1.31.0 (Dec 15, missed earlier), 1.13.1, 1.14.0. X: @bot CarPlay. Forum: 5 new issues with staff replies (181159 fixed). 48 h recheck: 0 due. 2 X reads. No new CEO pitch. No corrections mail.",
+      "Dec 22 evening wrap: #288 (6aed2b1) added text-wrap: pretty and passed CI, Pages and label checks. The ship slot itself left no entry in the box run log.",
+      "Dec 22 evening wrap verified #286, #287 and #288 live and queued the Dec 22 research for the next data PR."
+    ]
+  },
+  {
+    "id": "2026-12-23-daily",
+    "date": "2026-12-23",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 51423735011, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-24-daily",
+    "date": "2026-12-24",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 51656526879, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-25-daily",
+    "date": "2026-12-25",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 51837991002, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-26-daily",
+    "date": "2026-12-26",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 51991807895, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-27-daily",
+    "date": "2026-12-27",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 52154679218, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-28-daily",
+    "date": "2026-12-28",
+    "kind": "daily",
+    "status": "skipped",
+    "x_reads": 0,
+    "counts": {},
+    "notes": [
+      "Skipped day: no Slopworks run is on record. The box run log has no entry between 8:12 PM ET Dec 22 and 4:55 AM ET Dec 29. No evening wrap is on record for this day. Cause not confirmed.",
+      "Not a completed daily run. The Missed-run heartbeat failed that day (Actions run 52410610548, no daily run recorded)."
+    ]
+  },
+  {
+    "id": "2026-12-29-daily",
+    "date": "2026-12-29",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 3,
+    "counts": {
+      "posts_screened": 105,
+      "candidates": 19,
+      "published_updates": 3,
+      "published_issues": 15,
+      "corrected": 0,
+      "dropped_verify": 1,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 126,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan; Dec 23-28 recorded as skipped. Official changelog unchanged since Dec 20. X: 3 posts from @bot. Forum: 15 new issues with staff replies; 181426 fixed. 48 h recheck: 0 due.",
+      "Carries Dec 22 research and the Dec 22 wrap note. No new CEO pitch. No corrections mail."
     ]
   }
 ]

@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-18T05:04-05:00",
-  "newest_day": "2026-12-18",
-  "days_of_history": 43,
-  "ci_window_start": "2026-10-30T20:16-04:00",
+  "as_of": "2026-12-22T13:15-05:00",
+  "newest_day": "2026-12-22",
+  "days_of_history": 44,
+  "ci_window_start": "2026-10-31T11:56-04:00",
   "totals": {
-    "prs": 276,
+    "prs": 279,
     "open_to_merge_min": 2,
-    "ci_catches": 17,
+    "ci_catches": 14,
     "main_failures": 2,
     "reverts": 0,
     "aars": 22,
@@ -18,7 +18,7 @@
   },
   "pace": {
     "mode": "slowed",
-    "clean_prs": 6,
+    "clean_prs": 9,
     "clean_needed": 10
   },
   "days": [
@@ -170,7 +170,7 @@
       "corrections": 0,
       "aars": 1,
       "ci_catches": 0,
-      "ci_recorded": true,
+      "ci_recorded": false,
       "main_failures": 0,
       "reverts": 0,
       "blocks": 0,
@@ -183,7 +183,7 @@
       "escaped": 0,
       "corrections": 0,
       "aars": 0,
-      "ci_catches": 4,
+      "ci_catches": 1,
       "ci_recorded": true,
       "main_failures": 0,
       "reverts": 0,
@@ -623,6 +623,20 @@
       "reverts": 0,
       "blocks": 0,
       "refusals": 0
+    },
+    {
+      "date": "2026-12-22",
+      "prs": 3,
+      "open_to_merge_min": 21,
+      "escaped": 0,
+      "corrections": 0,
+      "aars": 0,
+      "ci_catches": 0,
+      "ci_recorded": true,
+      "main_failures": 0,
+      "reverts": 0,
+      "blocks": 0,
+      "refusals": 0
     }
   ],
   "sprints": [
@@ -703,17 +717,17 @@
     {
       "key": "prs",
       "label": "Merged PRs",
-      "prev": 2,
-      "new": 1,
-      "direction": "down",
+      "prev": 1,
+      "new": 3,
+      "direction": "up",
       "verdict": null
     },
     {
       "key": "open_to_merge_min",
       "label": "Median open to merge, minutes",
-      "prev": 5,
-      "new": 3,
-      "direction": "down",
+      "prev": 3,
+      "new": 21,
+      "direction": "up",
       "verdict": null
     },
     {
@@ -797,7 +811,7 @@
       "target": "Every new tracker item logged within 1 day, and 2 features demoed within 7 days of entry",
       "source": "data/updates.json, data/cases.json",
       "status": "in progress",
-      "now": "8 of 33 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
+      "now": "8 of 36 new tracker items logged within 1 day since Mon Oct 19; 0 of 2 demos."
     }
   ]
 }

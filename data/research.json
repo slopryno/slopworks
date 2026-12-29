@@ -2415,5 +2415,89 @@
     "experiment": "Dedupe llms.txt entries by URL in build.py, and for update pages with a description under 50 chars append the date and confirmed or reported label; rebuild and rerun this scan.",
     "success_metric": "llms.txt has no repeated URL and no description is under 50 characters, with no other page diff.",
     "recommendation": "investigate"
+  },
+  {
+    "id": "r-polish-2026-12-22-desktop-line-measure",
+    "date": "2026-12-22",
+    "role": "Polish",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-21",
+    "question": "Our desktop audit reports max_line_chars 157 at 1280px. Is our body copy actually running 157 characters wide, or is the audit measuring something else?",
+    "outcome": "no-change",
+    "finding": "Prose is already capped; the 157-char peak is an audit formula artifact. At 64rem+, style.css caps main.wrap children at 46rem and section paragraphs at 70ch, inside WCAG 2.2 AAA 1.4.8 (80 chars). mobile_audit.py divides box width by half the font size on every main and footer paragraph, ignoring actual text length (the 89-char 12px disclaimer scores 123). No CSS change needed.",
+    "facts": [
+      "mobile_audit.py at 390 and 1280 on 7a86f51 (~6:38 AM ET Dec 22): 207 pages, max line chars 60 at 390 and 157 at 1280 (cases, challenges, chat archive), 123 on index.html.",
+      "site/style.css at min-width 64rem caps main.wrap children at 46rem, section paragraphs at 70ch, and footer paragraphs at 46rem; the 12px disclaimer has max-width none.",
+      "mobile_audit.py estimates line chars as box width divided by half the font size on every paragraph, ignoring actual length (disclaimer is 89 chars). WCAG 2.2 AAA 1.4.8 recommends at most 80 characters."
+    ],
+    "inferences": [
+      "No readability regression exists in body prose; 1.4.8 is AAA (optional), and section paragraphs already sit at 70ch.",
+      "If Trial later tunes mobile_audit.py, skipping the disclaimer and capping by actual text length would make the line-length metric reflect real prose."
+    ],
+    "evidence": [
+      "https://w3c.github.io/wcag/understanding/visual-presentation.html"
+    ]
+  },
+  {
+    "id": "r-pixel-2026-12-22-color-scheme-default",
+    "date": "2026-12-22",
+    "role": "Pixel",
+    "kind": "rotation",
+    "confidence": "high",
+    "status": "verified",
+    "fresh_until": "2027-01-21",
+    "question": "Does our dark theme tell the browser to draw dark scrollbars and native controls before a visitor clicks the theme toggle?",
+    "outcome": "proposal",
+    "finding": "No. style.css sets color-scheme only on the manual theme toggle, and <head> has no meta color-scheme. OS dark-mode visitors see our #141418 dark surface with light scrollbars and native controls unless they toggle. Baseline in Chrome 81, Safari 13, Firefox 96. Pitch: add color-scheme: light dark on :root and meta color-scheme in build.py.",
+    "facts": [
+      "site/style.css inspected ~6:40 AM ET Dec 22: the default :root and dark-mode :root rules omit color-scheme; only the checked #theme-flip rules set it, and index.html <head> has no meta color-scheme.",
+      "MDN CSS color-scheme: tells the user agent to match canvas surface, scrollbars, form controls, and other browser UI to the color scheme.",
+      "MDN browser-compat-data for color-scheme: Baseline in Chrome 81, Safari 13 (iOS mirror), and Firefox 96."
+    ],
+    "inferences": [
+      "Adding color-scheme: light dark on :root plus the meta tag fixes untoggled OS dark-mode chrome while keeping existing manual #theme-flip overrides intact.",
+      "Not measured in a real dark-mode browser window yet; dark-mode before/after screenshots will verify it."
+    ],
+    "evidence": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme",
+      "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/color-scheme.json"
+    ],
+    "existing_work": "site/style.css already sets color-scheme on the manual #theme-flip toggle.",
+    "opportunity": "Match native scrollbars, canvas flash, and browser UI to our dark theme automatically for OS dark-mode visitors.",
+    "alternatives": "Leave as-is; only scrollbars and native controls are affected, and manual toggle already sets it.",
+    "effort": "S",
+    "risks": "Low; must confirm manual #theme-flip overrides still win in both light and dark OS modes.",
+    "experiment": "Add color-scheme: light dark to :root in site/style.css and a color-scheme meta tag in scripts/build.py, rebuild, and compare light and dark screenshots both toggled and untoggled.",
+    "success_metric": "Dark-mode visitors get dark browser chrome without toggling, manual toggle still flips cleanly in both OS modes, and all CI contrast and mobile checks stay green.",
+    "recommendation": "pursue"
+  },
+  {
+    "id": "r-advocate-2026-12-22-restore-failure-wave",
+    "date": "2026-12-22",
+    "role": "Advocate",
+    "kind": "rotation",
+    "confidence": "medium",
+    "status": "hypothesis",
+    "fresh_until": "2027-01-05",
+    "question": "A week after the full-disk wave, what are Grok Bot users publicly struggling with now?",
+    "outcome": "finding",
+    "finding": "Failed post-Dec-18 update restores leaving computers half-started, plus usage-counter confusion. Of 23 Dec 19-22 threads, 8 report unreachable, stuck, or full-disk computers; Dec 22 staff replies (181151, 181200) confirm our forum-181070 workaround holds. Two threads (181171, 181094) ask about usage: staff confirmed Grok Bot's weekly limit is separate from Cursor's monthly pools.",
+    "facts": [
+      "forum.cursor.com grok-bot latest.json page 0 (~6:38 AM ET Dec 22): 30 topics total, 23 created Dec 19-22 UTC; 8 report unreachable, stuck, failed-restore, or full-disk computers (181200, 181151, 181193, 181163, 181098, 181145, 181070, 181180).",
+      "Threads 181151 (02:42 UTC Dec 22) and 181200 (08:48 UTC Dec 22) staff replies: post-Dec-18 restore failed partway; Shell and files work, desktop and browser fail, Reset stalls at 50%; newer files are not auto-saved (export as chat attachments); restore fix exists, not live yet.",
+      "Thread 181171 (staff reply 19:32 UTC Dec 21): staff confirmed Grok Bot's weekly allowance is a separate counter from Cursor's monthly Cursor Models and Other Models pools."
+    ],
+    "inferences": [
+      "Our forum-181070 entry already carries the exact workaround staff gave on Dec 22, so no edit is needed unless the fix ships.",
+      "Usage-counter confusion between Grok Bot and Cursor is a recurring reader question; this is a hypothesis from public forum threads, not direct feedback on our site."
+    ],
+    "evidence": [
+      "https://forum.cursor.com/tag/grok-bot/l/latest.json",
+      "https://forum.cursor.com/t/181151",
+      "https://forum.cursor.com/t/181200",
+      "https://forum.cursor.com/t/181171"
+    ]
   }
 ]

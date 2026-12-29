@@ -828,5 +828,38 @@
     "title": "Grok Bot 1.14.0: Bots as Slack teammates",
     "summary": "Dec 20 release: Bots act as teammates in Slack, tagging the right person and following up, Erase computer wipes a Bot's computer, and attachments send on blocking networks.",
     "source": "https://x.ai/changelog/bot"
+  },
+  {
+    "id": "2135437161763844393",
+    "date": "2026-12-22",
+    "added": "2026-12-29",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot is now in iMessage",
+    "summary": "The official @bot account announced Grok Bot in iMessage. Users can text their Bot directly or add it to group chats with friends.",
+    "source": "https://x.com/bot/status/2135437161763844393"
+  },
+  {
+    "id": "2135511441415491678",
+    "date": "2026-12-22",
+    "added": "2026-12-29",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "billing",
+    "title": "Doubled weekly limits through January 4",
+    "summary": "The official @bot account announced doubled weekly limits for all Grok Bot users through January 4.",
+    "source": "https://x.com/bot/status/2135511441415491678"
+  },
+  {
+    "id": "2135787538702860373",
+    "date": "2026-12-23",
+    "added": "2026-12-29",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Grok Bot finds more proactive work",
+    "summary": "The official @bot account said Grok Bot now looks across connected tools, finds work to take on, and asks before acting.",
+    "source": "https://x.com/bot/status/2135787538702860373"
   }
 ]
