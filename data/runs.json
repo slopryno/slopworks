@@ -1690,7 +1690,37 @@
     },
     "notes": [
       "Morning scan; Dec 23-28 recorded as skipped. Official changelog unchanged since Dec 20. X: 3 posts from @bot. Forum: 15 new issues with staff replies; 181426 fixed. 48 h recheck: 0 due.",
-      "Carries Dec 22 research and the Dec 22 wrap note. No new CEO pitch. No corrections mail."
+      "Carries Dec 22 research and the Dec 22 wrap note. No new CEO pitch. No corrections mail.",
+      "Dec 29 evening wrap: #289 (f8e5db0) verified live after CI, Pages and label checks passed. The missed-run heartbeat also passed. One PR merged that day."
+    ]
+  },
+  {
+    "id": "2026-12-30-daily",
+    "date": "2026-12-30",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 10,
+    "counts": {
+      "posts_screened": 64,
+      "candidates": 2,
+      "published_updates": 0,
+      "published_issues": 2,
+      "corrected": 0,
+      "dropped_verify": 0,
+      "stripped_privacy": 0,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 68,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 0
+    },
+    "notes": [
+      "Morning scan. Official changelog unchanged since Dec 20. X: first search returned 10 replies; second found no original posts. Forum: 2 new issues; 181070 fixed. 48 h recheck: 0 due.",
+      "Changelog RSS returned 403; read the official changelog page instead. No new CEO pitch. No corrections mail found. GitHub Discussions are disabled, so no discussion post.",
+      "forum-181070 fixed per staff in https://forum.cursor.com/t/181200 and https://forum.cursor.com/t/181581: the restore fix is live.",
+      "48 h recheck on forum-181070 flags a Dec 24 user post in its original thread, before the fix: that user said the computer worked again. The fix evidence is in the two other threads above."
     ]
   }
 ]

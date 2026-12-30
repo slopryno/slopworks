@@ -185,9 +185,10 @@
     "title": "Computer restore fails after automatic update",
     "summary": "Since about Dec 18 some Bot computers were replaced during an automatic update and restoring their saved files did not finish. Shell and files still work, but the screen and browser don't answer. Staff call it a known bug on their side.",
     "source": "https://forum.cursor.com/t/181070",
-    "state": "open",
+    "state": "fixed",
     "staff_reply": true,
-    "workaround": "Don't press Update or Reset; staff say both hit the same restore error. Ask a Bot to send newer files as chat attachments. Staff say a restore fix exists but isn't live yet; a full reset works but wipes saved files."
+    "workaround": "Staff said on Dec 29 that the restore fix is live. Check rebuilt computers for files missing since the last save and copy them back from a backup.",
+    "fixed_date": "2026-12-29"
   },
   {
     "id": "forum-181083",
@@ -450,6 +451,33 @@
     "title": "External browser shows disconnected state",
     "summary": "The hosted External browser window can get stuck showing Browser disconnected. Staff confirmed on Dec 29 that this matches a known bug with the hosted browser viewer.",
     "source": "https://forum.cursor.com/t/181188",
+    "state": "open",
+    "staff_reply": true
+  },
+  {
+    "id": "forum-181563",
+    "date": "2026-12-29",
+    "added": "2026-12-30",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Repetition check can block a Bot's replies",
+    "summary": "A check that stops repetitive replies can discard every text reply from one Bot. Staff call it a known issue on their side, with no fix timeline.",
+    "source": "https://forum.cursor.com/t/181563",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Pause that Bot's routines, create a new Bot and copy over instructions, skills and routines. Keep the old Bot so its history stays. The replacement can sometimes get stuck too."
+  },
+  {
+    "id": "forum-181553",
+    "date": "2026-12-29",
+    "added": "2026-12-30",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Bot replies use previous Enterprise workspace",
+    "summary": "After switching Enterprise workspaces, existing Bots can reply under the old workspace and ask for a paid plan. Staff passed the bug to their team.",
+    "source": "https://forum.cursor.com/t/181553",
     "state": "open",
     "staff_reply": true
   }

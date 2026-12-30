@@ -1350,5 +1350,53 @@
     "did": "Dec 22: live checks on #286, #287 and #288",
     "doing": "Preflight on Dec 29 data PR; supports Pixel's color-scheme pitch",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-30-scout",
+    "date": "2026-12-30",
+    "role": "Scout",
+    "did": "Dec 29: 3 updates and 15 forum issues",
+    "doing": "No new official updates; found 2 forum issues and a restore fix",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-30-verify",
+    "date": "2026-12-30",
+    "role": "Verify",
+    "did": "Dec 29: verified 3 updates and 15 forum issues",
+    "doing": "Verified 2 forum issues and the restore fix; 48 h recheck (0 due)",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-30-shield",
+    "date": "2026-12-30",
+    "role": "Shield",
+    "did": "Dec 29: privacy pass on 3 updates and 15 forum issues",
+    "doing": "Privacy pass on 2 new issues and the restore fix",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-30-sweep",
+    "date": "2026-12-30",
+    "role": "Sweep",
+    "did": "Dec 29: data PR #289",
+    "doing": "Dec 30 data PR and Dec 29 wrap note; supports llms.txt dedupe",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-30-forge",
+    "date": "2026-12-30",
+    "role": "Forge",
+    "did": "Dec 29: published the Dec 29 tracker",
+    "doing": "Publish Dec 30 tracker and data PR",
+    "blockers": "Design queue waits for ship slot to resume"
+  },
+  {
+    "id": "s-2026-12-30-trial",
+    "date": "2026-12-30",
+    "role": "Trial",
+    "did": "Dec 29: preflight and post-deploy check on #289",
+    "doing": "Preflight on Dec 30 data PR",
+    "blockers": "none"
   }
 ]
