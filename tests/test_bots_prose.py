@@ -15,14 +15,9 @@ DATE = re.compile(rf"\b{_MON}\.?\s+(\d{{1,2}})(?:\s*[-\u2013]\s*(?:{_MON}\.?\s+)
 SEASON_WORDS = re.compile(r"avatar|season|halloween|winter|holiday|swap", re.I)
 CAP = re.compile(r"\b\d+\s+(?:merged\s+)?PRs?\s+(?:a|per|each)\s+day\b|\b\d+\s*/\s*day\b", re.I)
 
-# Drift the W7 audit found, fixed by the bots/ cleanup PR (CODEOWNERS). Delete an entry when its line is fixed;
+# Drift the W7 audit found; the bots/ cleanup PR fixed all of it, so the list is empty and must stay that way.
 # test_known_drift_is_still_there fails once an entry is stale, so this list can only shrink.
-KNOWN_DRIFT = {
-    ("bots/sweep.md", "3 merged PRs a day"), ("bots/sweep.md", "3/day"),
-    ("bots/sweep.md", "Oct 1-31"), ("bots/sweep.md", "Nov 14-Dec 31"), ("bots/sweep.md", "Oct 1"),
-    ("bots/sweep.md", "Nov 1"), ("bots/sweep.md", "Nov 14"), ("bots/sweep.md", "Jan 1"),
-    ("bots/polish.md", "Oct 1-31"), ("bots/polish.md", "Nov 14-Dec 31"),
-}
+KNOWN_DRIFT = set()
 
 
 def _md(mon):
