@@ -1,13 +1,13 @@
 {
-  "window_start": "2026-10-31T20:18-04:00",
+  "window_start": "2026-10-31T22:12-04:00",
   "days": [
     {
       "date": "2026-10-31",
       "main_ci_runs": 0,
       "main_ci_failed": 0,
-      "pages_runs": 1,
+      "pages_runs": 0,
       "pages_failed": 0,
-      "pr_ci_failed_bot": 1,
+      "pr_ci_failed_bot": 0,
       "pr_ci_failed_dependabot": 0
     },
     {
@@ -300,6 +300,15 @@
     },
     {
       "date": "2026-12-29",
+      "main_ci_runs": 1,
+      "main_ci_failed": 0,
+      "pages_runs": 1,
+      "pages_failed": 0,
+      "pr_ci_failed_bot": 0,
+      "pr_ci_failed_dependabot": 0
+    },
+    {
+      "date": "2026-12-30",
       "main_ci_runs": 1,
       "main_ci_failed": 0,
       "pages_runs": 1,

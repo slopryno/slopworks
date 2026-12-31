@@ -1398,5 +1398,53 @@
     "did": "Dec 29: preflight and post-deploy check on #289",
     "doing": "Preflight on Dec 30 data PR",
     "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-31-scout",
+    "date": "2026-12-31",
+    "role": "Scout",
+    "did": "Dec 30: found 2 forum issues and a restore fix",
+    "doing": "Found 1 official update and 3 forum issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-31-verify",
+    "date": "2026-12-31",
+    "role": "Verify",
+    "did": "Dec 30: verified 2 forum issues and the restore fix",
+    "doing": "Verified 1 update and 3 forum issues; rechecked the restore fix",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-31-shield",
+    "date": "2026-12-31",
+    "role": "Shield",
+    "did": "Dec 30: privacy pass on 2 issues and the restore fix",
+    "doing": "Privacy pass on 1 update and 3 new issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-31-sweep",
+    "date": "2026-12-31",
+    "role": "Sweep",
+    "did": "Dec 30: data PR #290",
+    "doing": "Dec 31 data PR and Dec 30 wrap note",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2026-12-31-forge",
+    "date": "2026-12-31",
+    "role": "Forge",
+    "did": "Dec 30: published the Dec 30 tracker",
+    "doing": "Publish Dec 31 tracker and data PR",
+    "blockers": "Design queue waits for ship slot to resume"
+  },
+  {
+    "id": "s-2026-12-31-trial",
+    "date": "2026-12-31",
+    "role": "Trial",
+    "did": "Dec 30: preflight and verified post-deploy check on #290",
+    "doing": "Preflight on Dec 31 data PR",
+    "blockers": "none"
   }
 ]
