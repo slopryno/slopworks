@@ -480,5 +480,46 @@
     "source": "https://forum.cursor.com/t/181553",
     "state": "open",
     "staff_reply": true
+  },
+  {
+    "id": "forum-181053",
+    "date": "2026-12-19",
+    "added": "2026-12-31",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "billing",
+    "title": "Team membership overrides personal plan usage",
+    "summary": "Joining a team sends Grok Bot usage to that team instead of a paid personal plan. Staff call it a known bug when the team itself has no plan.",
+    "source": "https://forum.cursor.com/t/181053",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Staff say no setting keeps Bots on a personal plan while on a team. To recover a personal allowance, contact official support."
+  },
+  {
+    "id": "forum-181564",
+    "date": "2026-12-29",
+    "added": "2026-12-31",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Bot computers replaced without notice",
+    "summary": "A Bot's sleeping computer can be replaced and rebuilt from its last save without notice. Staff call this a known issue.",
+    "source": "https://forum.cursor.com/t/181564",
+    "state": "open",
+    "staff_reply": true
+  },
+  {
+    "id": "forum-181585",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Lost work folder permissions block commands",
+    "summary": "If a Bot's cloud computer loses permissions on its work folder, shell commands fail. Staff call it a known issue and describe how to repair that folder.",
+    "source": "https://forum.cursor.com/t/181585",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Staff describe a repair for only the work folder in the source thread. They advised holding off on Update, Recover and Reset if that repair does not help."
   }
 ]

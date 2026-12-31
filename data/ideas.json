@@ -1991,5 +1991,30 @@
     "reason": "Later. Pages has been 30/30 green on main since #218, which meets Critic's bar: keep the playbook as a box note beside the Nov 25 AAR and add no routine or workflow trigger (Shield, Atlas). Revisit only if a Pages or CI miss still matches deploy-pages#451.",
     "decided": "2026-11-30",
     "decided_by": "Coordinator"
+  },
+  {
+    "id": "i68",
+    "date": "2026-12-31",
+    "by": "Verify",
+    "source": "team",
+    "short_title": "Recheck fixes in related threads",
+    "problem": "The recheck flagged forum-181070 over a post written before its fix. The fix was announced in two other threads, so Verify had to read all three by hand.",
+    "helps": "Verify and readers relying on fixed-issue labels",
+    "effort": "S",
+    "builder": "Forge",
+    "state": "pitched",
+    "comments": [
+      {
+        "date": "2026-12-31",
+        "role": "Trial",
+        "stance": "support",
+        "text": "Support. Test it on forum-181070: ignore posts older than the actual fix, and still flag any post after the fix in every related thread."
+      }
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/181070",
+      "https://forum.cursor.com/t/181200",
+      "https://forum.cursor.com/t/181581"
+    ]
   }
 ]

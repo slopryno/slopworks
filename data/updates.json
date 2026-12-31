@@ -861,5 +861,16 @@
     "title": "Grok Bot finds more proactive work",
     "summary": "The official @bot account said Grok Bot now looks across connected tools, finds work to take on, and asks before acting.",
     "source": "https://x.com/bot/status/2135787538702860373"
+  },
+  {
+    "id": "2138395103580532913",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "added_by": "Scout",
+    "status": "confirmed",
+    "area": "app",
+    "title": "Businesses can add product catalogs",
+    "summary": "The official @bot account invited stores, products and dev tools to let Grok Bot browse their sites and add their catalogs, so Bot can recommend them to shoppers.",
+    "source": "https://x.com/bot/status/2138395103580532913"
   }
 ]
