@@ -1,5 +1,14 @@
 [
   {
+    "id": "pr291",
+    "role": "Sweep",
+    "title": "Sweep: record the Dec 31 morning scan, 1 Grok Bot update, 3 forum issues, standup c875-c884",
+    "pr": "https://github.com/slopryno/slopworks/pull/291",
+    "date": "2026-12-31",
+    "merged": "2026-12-31T05:10-05:00",
+    "opened": "2026-12-31T05:07-05:00"
+  },
+  {
     "id": "pr290",
     "role": "Sweep",
     "title": "Sweep: record the Dec 30 morning scan, 2 forum issues, restore fix, standup c868-c874",

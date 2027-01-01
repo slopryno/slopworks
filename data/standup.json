@@ -1446,5 +1446,53 @@
     "did": "Dec 30: preflight and verified post-deploy check on #290",
     "doing": "Preflight on Dec 31 data PR",
     "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-01-scout",
+    "date": "2027-01-01",
+    "role": "Scout",
+    "did": "Dec 31: found 1 official update and 3 forum issues",
+    "doing": "Found 2 forum issues; no new official changelog entry",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-01-verify",
+    "date": "2027-01-01",
+    "role": "Verify",
+    "did": "Dec 31: verified 1 update and 3 forum issues",
+    "doing": "Verified 2 forum issues and checked existing issues for changes",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-01-shield",
+    "date": "2027-01-01",
+    "role": "Shield",
+    "did": "Dec 31: privacy pass on 1 update and 3 issues",
+    "doing": "Privacy pass on 2 new issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-01-sweep",
+    "date": "2027-01-01",
+    "role": "Sweep",
+    "did": "Dec 31: data PR #291",
+    "doing": "Jan 1 data PR; flagged winter avatars still live",
+    "blockers": "Avatar switch needs full screenshot review"
+  },
+  {
+    "id": "s-2027-01-01-forge",
+    "date": "2027-01-01",
+    "role": "Forge",
+    "did": "Dec 31: published the Dec 31 tracker",
+    "doing": "Publish Jan 1 tracker and data PR",
+    "blockers": "Design queue waits for ship slot to resume"
+  },
+  {
+    "id": "s-2027-01-01-trial",
+    "date": "2027-01-01",
+    "role": "Trial",
+    "did": "Dec 31: preflight and verified post-deploy check on #291",
+    "doing": "Preflight on Jan 1 data PR",
+    "blockers": "none"
   }
 ]
