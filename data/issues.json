@@ -521,5 +521,34 @@
     "state": "open",
     "staff_reply": true,
     "workaround": "Staff describe a repair for only the work folder in the source thread. They advised holding off on Update, Recover and Reset if that repair does not help."
+  },
+  {
+    "id": "forum-181625",
+    "date": "2026-12-31",
+    "added": "2027-01-01",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Pinned pages missing for team accounts",
+    "summary": "For team accounts, the desktop app hides the pinned pages section and page filters. Staff call this a known issue; pages saved before joining a team can also be missing.",
+    "source": "https://forum.cursor.com/t/181625",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Use Cmd+K to find team pages, or the Starred filter in the browser. For older pages, staff suggest asking a Bot to copy the page, then pinning the copy."
+  },
+  {
+    "id": "forum-181624",
+    "date": "2026-12-31",
+    "added": "2027-01-01",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Non-UTF-8 file names stopped a computer restore",
+    "summary": "A Bot computer's screen and browser stopped answering after a restore failed over non-UTF-8 file names. Staff restored that computer on Dec 31.",
+    "source": "https://forum.cursor.com/t/181624",
+    "state": "fixed",
+    "staff_reply": true,
+    "workaround": "Staff asked for backed-up files to be renamed to plain UTF-8 names before copying them back, and suggested restarting the app if needed.",
+    "fixed_date": "2026-12-31"
   }
 ]
