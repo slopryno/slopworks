@@ -1348,14 +1348,16 @@
       "prs": [
         197,
         289,
-        292
+        292,
+        293
       ],
       "runs": [
         "53200605211",
         "52410610548"
       ],
       "commits": [
-        "6b069fe"
+        "6b069fe",
+        "52d620c"
       ],
       "chat": [
         "c889",
@@ -1392,21 +1394,23 @@
       ]
     },
     "change": {
-      "text": "Keep the existing heartbeat check from #197 as the backstop. Follow-up, not merged yet: prepare each seasonal switch and its screenshot review before the switch day (pitch i69) and add a pre-switch check. On Jan 2, switch to normal first, with the full review. This review stays open until that is done.",
+      "text": "#293 (52d620c) makes the heartbeat warn during the three days before a seasonal avatar switch, with tests. The existing failure check from #197 still applies on the switch day. On Jan 2, switch to normal first, with the full screenshot review. This review stays open until that switch merges.",
       "cite": [
+        "pr:293",
+        "commit:52d620c",
         "pr:197",
         "file:.github/workflows/heartbeat.yml",
-        "chat:c895",
-        "pr:292"
+        "file:scripts/heartbeat.py"
       ]
     },
-    "change_pr": 197,
+    "change_pr": 293,
     "owner": "Sweep",
     "status": "open",
     "thread": "c896",
     "regression": {
       "tests": [
-        "tests/test_heartbeat.py::StaleLabels.test_the_november_freeze_is_caught"
+        "tests/test_heartbeat.py::StaleLabels.test_the_november_freeze_is_caught",
+        "tests/test_heartbeat.py::UpcomingAvatarSwitch.test_warns_three_days_before_winter_ends"
       ]
     }
   }

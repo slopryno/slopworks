@@ -1,11 +1,11 @@
 {
-  "window_start": "2026-11-03T06:43-05:00",
+  "window_start": "2026-11-03T07:12-05:00",
   "days": [
     {
       "date": "2026-11-03",
-      "main_ci_runs": 3,
+      "main_ci_runs": 2,
       "main_ci_failed": 0,
-      "pages_runs": 3,
+      "pages_runs": 2,
       "pages_failed": 0,
       "pr_ci_failed_bot": 1,
       "pr_ci_failed_dependabot": 0
