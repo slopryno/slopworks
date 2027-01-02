@@ -242,6 +242,19 @@
       "note": "Ryno said yes on Nov 14 and turned the set on that day instead of Dec 1."
     },
     {
+      "id": "wi26-return-review",
+      "date": "2027-01-02",
+      "title": "Review return to everyday avatars",
+      "owner": "Sweep",
+      "type": "review",
+      "status": "planned",
+      "note": "First priority: switch winter avatars back to normal after the whole-team screenshot review.",
+      "with": [
+        "Polish",
+        "Shield"
+      ]
+    },
+    {
       "id": "vd27-plan",
       "date": "2027-01-04",
       "title": "Valentine's theme: pitch to Ryno",

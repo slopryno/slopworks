@@ -1780,7 +1780,9 @@
       "Morning scan. Official changelog unchanged since Dec 20. X: 2 searches, 15 posts read, no new Grok Bot update. Forum: 2 new issues, one open and one fixed for the affected computer.",
       "Changelog RSS returned 403; read the official changelog page instead. No new CEO pitch. No corrections mail found. GitHub Discussions are disabled, so no discussion post.",
       "Avatar check: main and live site still show winter avatars; Jan 1 needs the normal set. Not switched in this run because the switch requires a full whole-team screenshot review.",
-      "Dropped: an individual startup recovery, a beta signup issue outside Grok Bot, an unclear X report about linking Bots, and an unconfirmed report about messages between Grok chat and Grok Bot. 48 h recheck: 0 due."
+      "Dropped: an individual startup recovery, a beta signup issue outside Grok Bot, an unclear X report about linking Bots, and an unconfirmed report about messages between Grok chat and Grok Bot. 48 h recheck: 0 due.",
+      "Jan 1 evening wrap: #292 (6b069fe) verified live after CI, Pages and label checks passed. Missed-run heartbeat 53200605211 failed on stale winter avatars; AAR aar-2027-01-01-stale-winter-avatars. Friday retro recorded.",
+      "GitHub Discussions are still disabled; no evening discussion post."
     ]
   }
 ]

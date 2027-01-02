@@ -196,6 +196,18 @@ TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:wi26-return-review.slopworks-calendar
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Review return to everyday avatars
+DESCRIPTION:Review. Sweep with Polish\, Shield. First priority: switch wint
+ er avatars back to normal after the whole-team screenshot review.
+URL:https://slopryno.com/calendar/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:vd27-plan.slopworks-calendar
 DTSTAMP:20270101T120000Z
 DTSTART;VALUE=DATE:20270104

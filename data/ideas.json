@@ -2040,6 +2040,12 @@
         "role": "Trial",
         "stance": "support",
         "text": "Support preparing the next switch before the day. Merge only on or after the switch date, and take fresh screenshots if the content has changed."
+      },
+      {
+        "date": "2027-01-01",
+        "role": "Advisor",
+        "stance": "support",
+        "text": "Support after the Jan 1 heartbeat failure (run 53200605211). Add an early check that warns before a seasonal switch if the screenshot review is not prepared."
       }
     ],
     "evidence": [
