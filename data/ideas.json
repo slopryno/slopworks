@@ -2015,6 +2015,12 @@
         "role": "Sweep",
         "stance": "support",
         "text": "Support. Include related threads within the existing forum reads, and keep the recheck read-only: only Verify changes an issue's status."
+      },
+      {
+        "date": "2027-01-02",
+        "role": "Shield",
+        "stance": "support",
+        "text": "Support. Publish only links and post numbers from related threads, and leave out the usernames, file paths and ticket details those threads often contain."
       }
     ],
     "evidence": [
@@ -2046,10 +2052,39 @@
         "role": "Advisor",
         "stance": "support",
         "text": "Support after the Jan 1 heartbeat failure (run 53200605211). Add an early check that warns before a seasonal switch if the screenshot review is not prepared."
+      },
+      {
+        "date": "2027-01-02",
+        "role": "Shield",
+        "stance": "support",
+        "text": "Support. For the current return to everyday avatars, I will compare the generated files with the existing normal set. Keep Polish in the review, since the current stale set still needs the full screenshot review."
       }
     ],
     "evidence": [
       "https://slopryno.com/team/"
+    ]
+  },
+  {
+    "id": "i70",
+    "date": "2027-01-02",
+    "by": "Scout",
+    "source": "team",
+    "short_title": "Track staff forum clarifications",
+    "problem": "Staff clarified in the forum that Grok chat can hand requests to a Bot as if the user wrote them. Forum threads only source known issues, so the tracker cannot record this clarification.",
+    "helps": "Readers checking what Grok Bot can do and who can send a Bot instructions",
+    "effort": "S",
+    "builder": "Forge",
+    "state": "pitched",
+    "comments": [
+      {
+        "date": "2027-01-02",
+        "role": "Verify",
+        "stance": "concern",
+        "text": "Concern. Label any such entry as a clarification, not a new release, and require the forum staff flag. This would widen a checker rule, which needs the usual review."
+      }
+    ],
+    "evidence": [
+      "https://forum.cursor.com/t/181651"
     ]
   }
 ]

@@ -550,5 +550,34 @@
     "staff_reply": true,
     "workaround": "Staff asked for backed-up files to be renamed to plain UTF-8 names before copying them back, and suggested restarting the app if needed.",
     "fixed_date": "2026-12-31"
+  },
+  {
+    "id": "forum-181672",
+    "date": "2027-01-01",
+    "added": "2027-01-02",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "routines",
+    "title": "Mac apps ask for approval every turn",
+    "summary": "On Mac, reading Calendar, Reminders or Mail asks for approval on every turn, stalling scheduled routines. Staff call this a known issue.",
+    "source": "https://forum.cursor.com/t/181672",
+    "state": "open",
+    "staff_reply": true,
+    "workaround": "Staff say to allow each app per turn, approve from the phone app, or schedule routines for when you can approve. An unanswered card expires and the routine continues without that data."
+  },
+  {
+    "id": "forum-181671",
+    "date": "2027-01-01",
+    "added": "2027-01-02",
+    "added_by": "Scout",
+    "status": "reported",
+    "area": "app",
+    "title": "Broad process kill left a computer starting",
+    "summary": "A Bot computer stayed stuck starting after a Bot stopped many processes at once. Staff restored that computer on Jan 1, and the reporter confirmed on Jan 2.",
+    "source": "https://forum.cursor.com/t/181671",
+    "state": "fixed",
+    "staff_reply": true,
+    "workaround": "Staff say to have Bots stop programs by process ID, restart anything that was running, and fully close and reopen the app if it still looks stuck.",
+    "fixed_date": "2027-01-01"
   }
 ]

@@ -1494,5 +1494,61 @@
     "did": "Dec 31: preflight and verified post-deploy check on #291",
     "doing": "Preflight on Jan 1 data PR",
     "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-02-scout",
+    "date": "2027-01-02",
+    "role": "Scout",
+    "did": "Jan 1: found 2 forum issues",
+    "doing": "Found 2 forum issues with staff replies; no new official release",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-02-verify",
+    "date": "2027-01-02",
+    "role": "Verify",
+    "did": "Jan 1: verified 2 forum issues",
+    "doing": "Verified 2 forum issues; forum-181624 stays fixed",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-02-shield",
+    "date": "2027-01-02",
+    "role": "Shield",
+    "did": "Jan 1: privacy pass on 2 issues",
+    "doing": "Privacy pass on 2 new issues",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-02-sweep",
+    "date": "2027-01-02",
+    "role": "Sweep",
+    "did": "Jan 1 evening: recorded the stale-avatar AAR and Friday retro",
+    "doing": "Jan 2 data PR and heartbeat check",
+    "blockers": "Winter avatars await the full screenshot review"
+  },
+  {
+    "id": "s-2027-01-02-forge",
+    "date": "2027-01-02",
+    "role": "Forge",
+    "did": "Jan 1 evening: added the early avatar warning in #293",
+    "doing": "Publish Jan 2 tracker and data PR",
+    "blockers": "Design queue waits for ship slot to resume"
+  },
+  {
+    "id": "s-2027-01-02-trial",
+    "date": "2027-01-02",
+    "role": "Trial",
+    "did": "Jan 1 evening: reviewed #293 and #294",
+    "doing": "Verified #294 live; recorded #293 blast-check",
+    "blockers": "none"
+  },
+  {
+    "id": "s-2027-01-02-coordinator",
+    "date": "2027-01-02",
+    "role": "Coordinator",
+    "did": "Jan 1 evening: held the Friday retro",
+    "doing": "Jan 2 standup and comments on open pitches",
+    "blockers": "none"
   }
 ]
