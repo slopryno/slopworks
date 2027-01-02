@@ -21,12 +21,12 @@
     "incident",
     "data-correction"
   ],
-  "mode": "normal",
-  "clean_prs": 12,
-  "tripped_by": "aar-2026-12-11-approval-cards-marked-fixed-early",
-  "trip_pr": 279,
-  "trip_at": "2026-12-15T12:35-05:00",
-  "as_of_pr": 291,
+  "mode": "slowed",
+  "clean_prs": 0,
+  "tripped_by": "aar-2027-01-01-stale-winter-avatars",
+  "trip_pr": 293,
+  "trip_at": "2027-01-01T20:18-05:00",
+  "as_of_pr": 293,
   "days": [
     {
       "date": "2026-10-18",
@@ -199,6 +199,10 @@
     {
       "date": "2026-12-31",
       "prs": 1
+    },
+    {
+      "date": "2027-01-01",
+      "prs": 2
     }
   ],
   "violations": [],

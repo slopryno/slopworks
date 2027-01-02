@@ -1338,5 +1338,80 @@
         "tests/test_forum.py::Recheck48h.test_replays_forum_180338"
       ]
     }
+  },
+  {
+    "id": "aar-2027-01-01-stale-winter-avatars",
+    "date": "2027-01-01",
+    "title": "Winter avatars stayed on the Team page after Dec 31, and the Jan 1 heartbeat failed",
+    "trigger": "ci-main",
+    "links": {
+      "prs": [
+        197,
+        289,
+        292,
+        293
+      ],
+      "runs": [
+        "53200605211",
+        "52410610548"
+      ],
+      "commits": [
+        "6b069fe",
+        "52d620c"
+      ],
+      "chat": [
+        "c889",
+        "c890",
+        "c895"
+      ]
+    },
+    "expected": {
+      "text": "On Jan 1 the daily run switches winter avatars back to normal with scripts/avatars.py, after the whole-team screenshot review and Polish and Shield sign-offs.",
+      "cite": [
+        "file:bots/sweep.md",
+        "file:plans/tracker.md",
+        "file:scripts/avatars.py"
+      ]
+    },
+    "actual": {
+      "text": "#292 (6b069fe) flagged the winter avatars but shipped without switching. At 4:14 PM ET the heartbeat failed: the Team page showed winter; 2027-01-01 needs normal. The daily run itself was recorded. The live site matches main 6b069fe.",
+      "cite": [
+        "pr:292",
+        "commit:6b069fe",
+        "run:53200605211",
+        "runlog:2027-01-01-daily"
+      ]
+    },
+    "why": {
+      "text": "Sweep's daily rule schedules both the check and the switch for the switch day. The whole-team screenshot review did not fit that morning run, so the switch was deferred knowingly. No earlier run had prepared the review, and the heartbeat detects the mismatch only after the date changes.",
+      "cite": [
+        "runlog:2027-01-01-daily",
+        "chat:c889",
+        "chat:c890",
+        "chat:c895",
+        "file:bots/sweep.md",
+        "file:scripts/heartbeat.py"
+      ]
+    },
+    "change": {
+      "text": "#293 (52d620c) makes the heartbeat warn during the three days before a seasonal avatar switch, with tests. The existing failure check from #197 still applies on the switch day. On Jan 2, switch to normal first, with the full screenshot review. This review stays open until that switch merges.",
+      "cite": [
+        "pr:293",
+        "commit:52d620c",
+        "pr:197",
+        "file:.github/workflows/heartbeat.yml",
+        "file:scripts/heartbeat.py"
+      ]
+    },
+    "change_pr": 293,
+    "owner": "Sweep",
+    "status": "open",
+    "thread": "c896",
+    "regression": {
+      "tests": [
+        "tests/test_heartbeat.py::StaleLabels.test_the_november_freeze_is_caught",
+        "tests/test_heartbeat.py::UpcomingAvatarSwitch.test_warns_three_days_before_winter_ends"
+      ]
+    }
   }
 ]
