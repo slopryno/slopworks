@@ -1782,7 +1782,38 @@
       "Avatar check: main and live site still show winter avatars; Jan 1 needs the normal set. Not switched in this run because the switch requires a full whole-team screenshot review.",
       "Dropped: an individual startup recovery, a beta signup issue outside Grok Bot, an unclear X report about linking Bots, and an unconfirmed report about messages between Grok chat and Grok Bot. 48 h recheck: 0 due.",
       "Jan 1 evening wrap: #292 (6b069fe) verified live after CI, Pages and label checks passed. Missed-run heartbeat 53200605211 failed on stale winter avatars; AAR aar-2027-01-01-stale-winter-avatars. Friday retro recorded.",
-      "GitHub Discussions are still disabled; no evening discussion post."
+      "GitHub Discussions are still disabled; no evening discussion post.",
+      "Jan 2 morning: #294 (6e02320) verified live, 32 of 32 URLs. Trial blast-check for #293 recorded as matched."
+    ]
+  },
+  {
+    "id": "2027-01-02-daily",
+    "date": "2027-01-02",
+    "kind": "daily",
+    "status": "ok",
+    "x_reads": 20,
+    "counts": {
+      "posts_screened": 38,
+      "candidates": 5,
+      "published_updates": 0,
+      "published_issues": 2,
+      "corrected": 0,
+      "dropped_verify": 3,
+      "stripped_privacy": 2,
+      "dropped_privacy": 0,
+      "ci_failures": 0,
+      "corrections_mail": 0,
+      "web_reads_sources": 26,
+      "web_reads_research": 0,
+      "research_notes": 0,
+      "pitches": 1
+    },
+    "notes": [
+      "Morning scan. Official changelog unchanged since Dec 20. X: 3 searches, 20 posts read, no new Grok Bot update. Forum: 2 new issues, one open and one fixed for the affected computer.",
+      "Changelog RSS returned 403; read the official changelog page instead. No new CEO pitch. No corrections mail found. GitHub Discussions are disabled, so no discussion post.",
+      "Avatar check: main and live site still show winter avatars; Jan 2 needs the normal set. Not switched in this run because the switch requires a full whole-team screenshot review.",
+      "Dropped 2 forum bug reports without staff replies and 1 staff clarification of an existing feature (forum threads only source issues). 48 h recheck: forum-181624 read; stays fixed.",
+      "Wins and XP not refreshed: scripts/xp.py produced 512,507 bytes, over the 500 KiB per-file budget. Kept both previous files together; Forge should split or shrink the XP ledger in a separate PR."
     ]
   }
 ]
