@@ -43,6 +43,18 @@ class Heartbeat(unittest.TestCase):
         self.assertNotRegex(w, r":\s*write\b")
 
 
+class UpcomingAvatarSwitch(unittest.TestCase):
+    def test_warns_three_days_before_winter_ends(self):
+        import avatars
+        out = heartbeat.upcoming_avatar_switch(datetime.date(2026, 12, 29), "winter", avatars.season_for)
+        self.assertIn("2027-01-01 needs normal", out)
+        self.assertIn("screenshot review", out)
+
+    def test_no_warning_outside_the_window(self):
+        import avatars
+        self.assertIsNone(heartbeat.upcoming_avatar_switch(datetime.date(2026, 12, 28), "winter", avatars.season_for))
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -52,6 +52,19 @@ def stale_labels(record, today, judging, committed, wanted):
     return out
 
 
+def upcoming_avatar_switch(today, committed, season_for, days=3):
+    """Warn before a seasonal avatar switch so the whole-team screenshot review can be prepared in time."""
+    previous = season_for(today)
+    for offset in range(1, days + 1):
+        day = today + datetime.timedelta(days=offset)
+        season = season_for(day)
+        if season != previous:
+            return (f"upcoming avatar switch: {day} needs {season} (now {committed or 'mixed'}); "
+                    "prepare the switch and the whole-team screenshot review before that day (scripts/avatars.py)")
+        previous = season
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--grace", type=float, default=4)
@@ -68,6 +81,11 @@ def main(argv=None):
                          avatars.committed_season(), avatars.season_for(now.date()))
     for s in stale:
         print(f"::error::stale label: {s}")
+    calendar = avatars.load_calendar()
+    upcoming = upcoming_avatar_switch(now.date(), avatars.committed_season(),
+                                      lambda day: avatars.season_for(day, calendar))
+    if upcoming:
+        print(f"::warning::{upcoming}")
     return 0 if ok and not stale else 1
 
 
